@@ -1,0 +1,82 @@
+# Story patterns: where the brand goes in each kind of story
+
+Each pattern gives the anchor, turn, name and echo for a story type our video skills already make.
+They are starting points, not rules: if the story has a better moment, use it and say why in the plan.
+Evidence notes come from reads of our own posted campaign videos (Oct to Dec 2026).
+
+## 1. Character story (animal family, pets, toys, any lovable cast)
+People stay for the character, so the brand serves the character's want.
+- **Anchor:** the product is in the character's world in shot 1 (the bowl, the bed, the toy box, the
+  box on the counter), in brand colour, unaddressed.
+- **Turn:** the character's problem is solved, or made worse and then solved, by what the product does.
+- **Name:** the label turns to camera when the product moves or is picked up.
+- **Echo:** the character ends the story with the product (sleeping on it, drinking from it).
+- Watch for: the product must never upstage the character. The character is the star; the product is
+  the reason the character wins.
+
+## 2. Outsider accuses the product (skit)
+Our best performing member format (15 Oct 2026, median about 1.7K): an outsider accuses the product
+in the first second, catches it working, sides with it.
+- **Anchor:** the product is the thing being accused, so it is in shot from frame 1. It is the
+  subject of suspicion, not of praise, which is why it does not read as an ad. It is not named in
+  the hook ("that thing", "your PC"), so the beat has no brand focus.
+- **Turn:** the outsider catches it doing its job.
+- **Name:** the outsider reads it off the product, or the owner says it while defending it.
+- **Echo:** the outsider now uses it, or defends it to the next doubter.
+
+## 3. Escalation gag (each beat bigger than the last)
+Worked for a brand's 3D mascot (Dec 2026 read).
+- **Anchor:** the product or mascot is in the first, small version of the gag, unnamed.
+- **Turn:** each escalation uses the product more absurdly; the turn is the escalation where it
+  saves the situation instead of making it worse.
+- **Name:** on the product as it gets bigger or more central.
+- **Echo:** the final, biggest beat is the product's.
+
+## 4. Explainer or build (3D cutaway, how-it-works, toon build-up)
+- **Anchor:** the brand's product is the object being built or explained, or the tool or workbench
+  used to build it.
+- **Turn:** the step where the product's part or feature makes the thing work.
+- **Name:** on the part as it locks in, like a part label in a real cutaway.
+- **Echo:** the finished build runs, with the product in shot.
+- Facts must be right: every claim about the product comes from the brief's provable claims.
+
+## 5. Object point of view ("I'm a ...", the object tells its story)
+Object POV won for a live-streaming app (Dec 2026 read).
+- **Anchor:** the product is the narrator, or the narrator's neighbour on the shelf. It talks as a
+  character, never says its brand name in the hook, and does not praise itself.
+- **Turn:** the moment the product gets to do its job in the owner's life.
+- **Name:** the product introduces itself mid-story, like a character would.
+- **Echo:** the product's last line, or its owner's reaction.
+
+## 6. Fact or what-if (true facts, science, history, curiosities)
+Worked for a pet-care brand's pet facts (17 of 17 past 1K views on YouTube).
+- **Anchor:** the brand owns the setting of the fact (a pet-sitter's bag beside the dog in a dog fact,
+  the app open on the phone the presenter holds).
+- **Turn:** the fact's practical meaning, shown with the product ("so this is why the sitter checks ...").
+- **Name:** written on the object, never in the fact itself.
+- **Echo:** the last fact lands with the product in shot.
+- Never bend a fact to fit the brand. If no fact fits, use another pattern.
+
+## 7. Before and after (transformation)
+- **Anchor:** the product is in the "before" shot, unused, in the corner.
+- **Turn:** a character finally uses it.
+- **Name:** at first use.
+- **Echo:** the "after" shot, product in place.
+- Risk: this is the most ad-like pattern. Only use it when the "before" is a real story (a character
+  with a problem), not just a messy room.
+
+## 8. Comment-first formats (pick one, would you buy, guess the number)
+Proven in some categories (a money app's "would you buy this for $X", 7 Dec 2026 research) but they are the
+closest to an ad. Use them only when the story skill chose that format on evidence for this category.
+- Open on a story moment or a character, not on the question. The question comes after the hook.
+- The product being judged is the anchor; the name stays on the product, not in the question.
+- This is the only pattern where a price may appear inside the story, because the price is the format.
+  Write `"pattern": "8. ..."` in the plan; the gate then allows the price.
+
+## Brand devices that work across a series
+
+- **One recurring anchor.** The same object, colour or mascot in shot 1 of every video in a campaign,
+  so recognition builds across hundreds of videos and many creators' accounts.
+- **A sound.** A short brand sound on the product's action (a click, a chime), the same every time.
+- **A running gag.** The character always reaches for the product at the same kind of moment.
+- **A loop seam.** The last shot matches the first, with the anchor in both, so every loop shows it again.

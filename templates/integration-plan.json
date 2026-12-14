@@ -1,0 +1,33 @@
+{
+  "_how": "One per video. Seconds are from the start of the video. Beats must cover 0 to duration_s. brand_focus is true when the beat names, praises, explains or shows off the brand (see PRINCIPLES.md); a product that is only part of the action is false. claims lists every claim made in a spoken line or on screen. caption is the on-screen text of a beat, if any. real_screens is [] when no real screen is shown; otherwise one entry per screen, {file, shown_facts, third_party_names, handled}, listing the facts it shows (times, counts) so captions can be checked against them, any other company names on it, and how they are handled (covered, or cleared by brand). end_card.in_world is true when the lockup sits over the last story frame. changes_to_story holds one {what, why} per change to the original story ([] if none). answers holds seat B, QUESTIONS.md 26 to 50.",
+  "brand": "",
+  "story_source": "",
+  "title": "",
+  "description": "",
+  "duration_s": 0,
+  "hook_end_s": 3,
+  "level": 3,
+  "level_reason": "",
+  "pattern": "",
+  "anchor": { "asset": "", "first_seen_s": 0, "addressed_in_hook": false },
+  "turn": { "at_s": 0, "what": "" },
+  "first_named": { "at_s": 0, "how": "" },
+  "payoff": { "at_s": 0, "brand_role": "caused", "what": "" },
+  "echo": { "at_s": 0, "what": "" },
+  "end_card": { "at_s": null, "text": "", "in_world": true },
+  "real_screens": [],
+  "swap_test": { "replaceable": false, "why": "" },
+  "beats": [
+    { "start_s": 0, "end_s": 3, "story": "", "brand": "", "brand_focus": false, "story_moves": true, "spoken": "", "caption": "", "shot_note": "" }
+  ],
+  "claims": [],
+  "changes_to_story": [],
+  "comment_bait": "",
+  "answers": {
+    "26": "", "27": "", "28": "", "29": "", "30": "",
+    "31": "", "32": "", "33": "", "34": "", "35": "",
+    "36": "", "37": "", "38": "", "39": "", "40": "",
+    "41": "", "42": "", "43": "", "44": "", "45": "",
+    "46": "", "47": "", "48": "", "49": "", "50": ""
+  }
+}

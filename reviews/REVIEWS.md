@@ -1,0 +1,88 @@
+# The two blind reviews (run after the video is rendered)
+
+Both are run by a **fresh agent that did not build the video**. The builder never answers these.
+Answers go into JSON files and through `scripts/check_plan.py`. Each review gets at most two fix
+rounds. Viewer test: if it still fails, go back to SKILL.md step 3 one level shallower or with another
+pattern; if that fails too, do not ship, report to the user. Marketing review: if it still fails, do not
+ship, report to the user; re-run the viewer test too whenever a fix changed the story.
+
+## 1. Viewer test (seat C, questions 51 to 75)
+
+The viewer must meet the brand the way a real viewer does, so this review is **blind** and runs in
+**two turns** to the same agent:
+
+- **Give it:** a copy of the rendered video under a neutral name, e.g. `<work dir>/review/video.mp4`,
+  so no folder or file name carries the brand. If it cannot watch video, a frame sheet (one frame per
+  second, with timestamps) plus the voice-over and on-screen text in order, under the same neutral name.
+- **Never give it:** the brief, the plan, `QUESTIONS.md` (its notes give away the expected answers),
+  the brand name, or the words "brand", "sponsor", "product placement" or "ad" in turn 1.
+
+**Turn 1 (paste, fill the path):**
+
+> You are a regular viewer scrolling Shorts on your phone. Watch this video once: `<path>`. Then, in
+> five plain lines: what happened, the second you would have swiped away (or "watched to the end"),
+> how it made you feel, what you would comment, and anything else you remember from it. No em dashes.
+
+Save the reply as `recap` in the JSON below.
+
+**Turn 2 (send to the same agent after turn 1, as a follow-up message):**
+
+> Now answer these about the same video, in the first person, one or two plain sentences each, honestly.
+> Questions 54, 60 and 68 must start with "Yes" or "No". For 72, write the name exactly as you remember
+> it, or "I don't remember". No em dashes. Reply as JSON: `{"answers": {"51": "...", ..., "75": "..."}}`
+> 51 What's happening here? 52 Why should I care about this character? 53 What's about to happen that I
+> don't want to miss? 54 Is someone trying to sell me something in the first three seconds? 55 Have I seen
+> this exact video before? 56 What does the character want? 57 What's in the way? 58 Is this going
+> somewhere, or stalling? 59 Why is each object in the scene, and does it belong in this world? 60 Did the
+> story stop to show me something? 61 Is any object in the scene doing something interesting? 62 Could I
+> follow this with no sound? 63 Is it funny, cute or surprising enough to keep going? 64 Does it make sense
+> by the rules of its world? 65 Did I guess the ending early? 66 Did the ending pay off the opening? 67 What
+> made the ending happen, and did that feel earned or forced? 68 Did I feel tricked? 69 Would I watch it
+> again? 70 Would I send it to someone, and who? 71 What would I comment? 72 Was there a product or name in
+> it, and what was it called? 73 What does it do? 74 Would I look it up? 75 Do I want more of this character?
+
+Write `{"recap": "<turn 1 reply>", "answers": {...turn 2...}}` to `<work dir>/review/review_viewer.json`.
+
+**Pass:** all 25 answered; 54, 60 and 68 start with "No"; 72 names the brand (whole word). The gate
+also reports whether the unprompted recap named the brand (the strongest recall signal). Run:
+`python scripts/check_plan.py plan.json --brief brief.json --viewer review/review_viewer.json`
+
+**On a fail, fix the beat, not the reviewer:**
+- 54 "Yes" (felt sold to in the first 3 s): the anchor is too central, too close or too lit. Move it
+  back into the set, turn the logo, cut any look or line at it.
+- 60 "Yes" (the story stopped for it): merge the brand beat into an action beat, or cut it.
+- 68 "Yes" (felt tricked): the payoff was not set up. Plant the problem earlier, or drop a level.
+- 72 wrong or blank: hold the label longer at the turn, add one natural spoken mention at the turn,
+  or make the anchor the same asset as the end card.
+
+## 2. Marketing review (seat D, questions 76 to 100)
+
+**Give the reviewer:** the brief, the plan, the rendered video, the viewer review, and the retention
+curve if one exists.
+
+**Brief to paste (fill the paths):**
+
+> You are the brand's marketing manager reviewing a sponsored story video before it goes to the
+> client. Read `<brief.json>`, `<plan.json>`, `<review_viewer.json>`, watch `<video>`, then answer
+> questions 76 to 100 from `QUESTIONS.md`, section D, in one or two plain sentences each. Use numbers
+> from the plan and the retention curve where they exist. Where a number needs data from after
+> posting (81, 82, 84, 86, 90, 92 and the like), write "unknown until posted" and, if the plan states
+> an expectation, quote it as the plan's expectation; never make up a number. Questions 96 and 97 must
+> start with "Yes" or "No". Write `{"answers": {"76": "...", ..., "100": "..."}}` to
+> `<work dir>/review/review_marketing.json`. No em dashes.
+
+**Pass:** all 25 answered; 96 (claims accurate) and 97 (the brand would repost it) start with "Yes".
+Run: `python scripts/check_plan.py plan.json --brief brief.json --marketing review/review_marketing.json`
+
+The marketing answers to 99 and 100 become the report line to the client and the lesson for
+`LESSONS.md`.
+
+**If it fails** (at most two rounds, then report; see SKILL.md step 9):
+| Failure | Fix |
+|---|---|
+| 96: a claim the brief cannot prove | Cut the line or swap in a `provable_claims` line word for word; show the benefit instead of saying it |
+| 96: the product shown doing something it does not do | Re-stage the beat so the feature works as it really does |
+| 96 or 97: other companies' names on a real screen | Cover them before the render, or get the brand to clear them (`real_screens.handled`) |
+| 97: a caption or time that disagrees with the screen | Match the caption to the screen |
+| 97: off-brand look or tone | Re-read the brief's `not_us` (question 25) and `identity`; fix the shot notes |
+| 97: a no-go shown | Remove it; it should have been caught at the gate, so add it to the brief's `no_go` |

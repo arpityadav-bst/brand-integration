@@ -1,0 +1,103 @@
+# Principles: how a brand lives inside a story
+
+## The one rule: seen early, said late
+
+Most viewers leave long before the end, so a brand that only appears at the end is seen by very few.
+A brand that opens the video as a pitch gets swiped away. The answer is to split *being seen* from
+*being addressed*:
+
+- **Seen early.** The brand is physically in the world from the first seconds: the bowl, the backpack,
+  the screen, the sign, the colour of the van. Nobody looks at it, names it or talks about it.
+  Everyone who watches the hook has seen it.
+- **Used in the middle.** The story turns on it. The product does something, in the action, while the
+  story keeps moving. This is where its name first appears, naturally (a label in a close-up, a
+  character saying it the way a person would).
+- **Echoed at the end.** The payoff happens because of it, or with it in shot. The end card is a
+  reminder for those who stayed, never the only brand moment.
+
+A film director with a sponsor works the same way: the sponsor's car is in the opening chase, saves
+the hero in act two, and is parked outside in the last shot. Nobody waits for the credits.
+
+## The four brand moments (every plan names all four)
+
+| Moment | When | What it is | Rule |
+|---|---|---|---|
+| **Anchor** | Inside the hook (by `hook_end_s`, 3 s by default) | The brand asset, visible in the world | Not addressed: not named, praised, pitched or admired in a pack shot. It may be part of the action (accused, used, knocked over, a character) |
+| **Turn** | 35% to 55% of runtime (gate: by 60%) | The story turns on the product doing something | The story never pauses for it |
+| **Name** | At or after the turn, never inside the hook | First time the brand is written or said | Said the way a person would, never a slogan in dialogue |
+| **Echo** | After the payoff, in the last 15% of the story (the end card does not count) | A callback to the anchor | Matches the opening where possible, so a looping viewer sees the anchor again |
+
+**Payoff** comes after the turn and happens because of the product (level 3 or 4) or with it in shot
+(level 1 or 2).
+
+**"Addressed" and "brand focus", defined.** A beat has *brand focus* when it sells or shows off the
+brand: the brand is named, praised, explained, or the camera stops to admire it. A product that is
+simply part of the action (suspected, used, dropped, talking as a character without its brand name)
+is story, not focus. Inside the hook nothing may have brand focus. Outside it, a brand-focus beat must
+also move the story.
+
+An end card is optional and comes after the echo. It may carry the brand's web address; the post's
+title, caption and description never do.
+
+## The four levels of integration
+
+Pick the deepest level the brand allows (`max_level` in the brief) and the story can carry.
+
+1. **In the set.** The brand is part of the world: a poster, a mug, a van, a colour. Weakest recall.
+   Use alone only when the brand allows nothing more.
+2. **A prop.** A character uses the product while doing something else. Better recall; still swappable.
+3. **The plot device.** The story turns on what the product does. Take it out and the story breaks.
+   **This is the default target.**
+4. **A character.** The product or mascot is someone in the story, with wants and a personality. The
+   strongest when the brand has a mascot or the product can carry a face or a voice.
+
+**The swap test:** could any other product take this one's place without changing the story? If yes,
+it is level 1 or 2, whatever the plan says. A level 3 or 4 plan must fail the swap test.
+
+## What makes it feel like an ad (avoid all of these)
+
+- The story stops and the camera admires the product (a pack shot mid-story).
+- A character recites a feature list or a slogan.
+- The brand is named inside the hook.
+- The hook's promise is dropped to make room for the product.
+- The product solves a problem the story never set up.
+- The lovable character is not the one who benefits from the product.
+- A voice-over switches tone from storyteller to announcer.
+- A product or app screen shown on its own, on a plain or dark background, with the character gone
+  from the shot (money-app dry run, 14 Dec 2026: the viewer called it an ad break and would swipe there).
+  Show the screen inside the scene, the character still in shot reacting, for about 3 s at most, zoomed
+  to the one line that matters.
+- A cut to a plain logo card at the end. Keep the end card in the world (the lockup over the last
+  story frame) so the story does not stop for it (money-app dry run, round 3: the viewer said the plain cream card
+  "stopped the story cold" and read as an ad). The gate warns when `end_card.in_world` is not true.
+- A real screen that shows other companies' names (a store, a bank, a card). Clear them with the brand
+  or cover them before the render (money-app dry run: a delivery app's name and a bank card on the real screen failed the
+  marketing review). The gate fails a listed name that is not `covered` or `cleared by brand`.
+- A caption that disagrees with the screen (money-app dry run: "1 AM" over a card reading 11:42 PM, caught by
+  two of three viewers), or a product shown doing something it does not do (a look-back feature staged
+  as a live pop-up). The gate fails a time, an ordinal ("3rd") or a count ("3 purchases") in a caption
+  or spoken line that disagrees with the same kind of fact on a real screen; whether the feature is shown truthfully is checked by the marketing review (question 96).
+- A price, discount or "link in bio" inside the story (the one exception is pattern 8, where the price
+  is the format itself).
+
+## What makes it feel earned (aim for these)
+
+- The problem the product solves is the story's own problem, set up before the product acts.
+- The product is planted early (the anchor) and paid off later (Chekhov's gun).
+- The character people love is the one it helps, or the one who doubted it and came round.
+- The product does something visual and specific, readable with the sound off.
+- The product's real, provable benefit is the cause of the payoff, not a claim on top of it.
+- The ending loops back to the anchor.
+- The payoff makes the product's effect readable: the viewer can say what changed because of it
+  (money-app dry run: a caption "leftovers it is" made the choice clear where eating alone read as
+  "he ate anyway").
+
+## Measuring it
+
+- **Brand-seen rate**: the share of viewers still watching when the anchor is on screen. With a real
+  audience-retention curve (YouTube Studio), `check_plan.py --retention` reports it for the anchor,
+  turn, name and echo. Without a curve, the placement gates stand in for it. Never invent a curve.
+- **Recall**: the share of comments that mention the brand or the product; the blind viewer's answer
+  to "what was the product called?" (question 72).
+- **A/B**: when a campaign allows, post the in-story version against a brand-at-the-end version of
+  the same story and compare views, retention at the brand moments, and brand mentions in comments.
