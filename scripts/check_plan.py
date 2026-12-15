@@ -17,6 +17,7 @@ import sys
 
 from plan_shape import name_re, norm, valid_types
 from screen_checks import check_screens
+from turn_checks import check_turn
 
 EM_DASH = chr(0x2014)
 URL_RE = re.compile(r"https?://|www\.|\b[\w-]+\.(com|ai|org|net|io|co|app|in|us|uk)\b", re.I)
@@ -204,6 +205,7 @@ def check_plan(p, b):
     if hits:
         report("WARN", f"no-go: plan mentions {hits}; check it is not shown the way the brand forbids")
     check_screens(p, gate, report)
+    check_turn(p, gate, report)
     return {"anchor": fs, "turn": ts, "name": ns, "echo": es}
 
 

@@ -35,7 +35,8 @@ Worked for a brand's 3D mascot (Dec 2026 read).
 ## 4. Explainer or build (3D cutaway, how-it-works, toon build-up)
 - **Anchor:** the brand's product is the object being built or explained, or the tool or workbench
   used to build it.
-- **Turn:** the step where the product's part or feature makes the thing work.
+- **Turn:** the step where the product's part or feature visibly makes the thing work. The narrator
+  may explain the build, never the product.
 - **Name:** on the part as it locks in, like a part label in a real cutaway.
 - **Echo:** the finished build runs, with the product in shot.
 - Facts must be right: every claim about the product comes from the brief's provable claims.
@@ -52,7 +53,8 @@ Object POV won for a live-streaming app (Dec 2026 read).
 Worked for a pet-care brand's pet facts (17 of 17 past 1K views on YouTube).
 - **Anchor:** the brand owns the setting of the fact (a pet-sitter's bag beside the dog in a dog fact,
   the app open on the phone the presenter holds).
-- **Turn:** the fact's practical meaning, shown with the product ("so this is why the sitter checks ...").
+- **Turn:** the fact's practical meaning, shown in action with the product (the sitter checking, the
+  thing happening), or said by a character, never explained by the narrator.
 - **Name:** written on the object, never in the fact itself.
 - **Echo:** the last fact lands with the product in shot.
 - Never bend a fact to fit the brand. If no fact fits, use another pattern.

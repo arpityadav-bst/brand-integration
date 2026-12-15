@@ -50,10 +50,14 @@ also reports whether the unprompted recap named the brand (the strongest recall 
 **On a fail, fix the beat, not the reviewer:**
 - 54 "Yes" (felt sold to in the first 3 s): the anchor is too central, too close or too lit. Move it
   back into the set, turn the logo, cut any look or line at it.
-- 60 "Yes" (the story stopped for it): merge the brand beat into an action beat, or cut it.
+- 60 "Yes" (the story stopped for it): re-stage the reveal as action plus a character's reaction line
+  (PRINCIPLES.md, "Stage the turn as action"); otherwise merge the brand beat into an action beat, or
+  cut it. Never cut an explaining line without putting action or a character's line in its place (it
+  cost clarity and fixed nothing, 15 Dec 2026), and never leave a silent, empty beat where a line was.
 - 68 "Yes" (felt tricked): the payoff was not set up. Plant the problem earlier, or drop a level.
-- 72 wrong or blank: hold the label longer at the turn, add one natural spoken mention at the turn,
-  or make the anchor the same asset as the end card.
+- 72 wrong or blank: hold the label longer at the turn (an on-screen label stays within 4 words and
+  1.5 s), add one spoken mention at the turn by a character (never the narrator), or make the anchor
+  the same asset as the end card.
 
 ## 2. Marketing review (seat D, questions 76 to 100)
 

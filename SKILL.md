@@ -52,8 +52,13 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
    - **Anchor** inside the hook (`hook_end_s`, 3 s unless the story skill's evidence says otherwise):
      the `recognition_asset` is in the world, not centred, not named, not praised or admired. It may be
      part of the action (accused, used, knocked over, a character), never the thing being sold.
-   - **Turn** at 35% to 55% of runtime: the product does its job and the story turns on it.
-   - **First name** at the turn: a label in a close-up or a line a person would say. Never in the hook,
+   - **Turn** at 35% to 55% of runtime: the product does its job and the story turns on it. Stage it
+     as action (PRINCIPLES.md, "Stage the turn as action"): a result in the world or the product
+     visibly working, a character's reaction line, a screen with words only as a confirmation of at
+     most 4 words for at most 1.5 s, the narrator never explaining the product. Set
+     `turn.carried_by` to `"action"`; the gate fails anything else.
+   - **First name** at the turn: a label in a close-up or a line a person would say (best: a
+     character, once, as part of the reaction). Never in the hook,
      never a slogan in dialogue, at most two spoken mentions in the whole video.
    - **Payoff** after the turn, happening because of the product (level 3 or 4) or with it in shot
      (level 1 or 2).
@@ -78,7 +83,8 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
    - Title and description: no URL; the brand's address goes in the end card or the bio.
 
 5. **Answer seat B.** Fill `answers` 26 to 50 in the plan, as the director answering the brand. If an
-   answer is weak ("they might not remember us"), change the plan, not the answer.
+   answer is weak ("they might not remember us"), change the plan, not the answer. After any re-cut or
+   fix round, re-read every answer against the new cut (the gate warns when 28 no longer matches).
 
 6. **Gate.** `python scripts/check_plan.py <plan.json> --brief <brief.json>`. Fix every FAIL in the
    plan; read every WARN and either fix it or say in the plan why it stays.

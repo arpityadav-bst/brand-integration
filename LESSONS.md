@@ -3,6 +3,41 @@
 One entry per lesson, newest first: date, what happened (with numbers where they exist), and the rule
 or file it changed. A lesson that changes nothing says why.
 
+## 2026-12-15: two reworked Shorts for an AI app rendered and tested blind (local benchmark, not in the repo)
+- Both reworks put the brand on screen at 0.5 s (originals: 15 s and 18 s) and the turn at 54% and 51%
+  (originals: 61%, 62%). Six fresh blind viewers over three rounds: all finished, all recalled the brand name,
+  all said "No" to 54 and 68. Q60 stayed "Yes" in every round: first the held card, then the spoken
+  explanation line, then the wordless beat left where that line was cut. With the money-app dry run that is
+  q60 failing at the turn in 3 of 3 runs: a level-3 reveal is itself read as "the story stopped".
+- Round 2 cut the spoken name to fix q60; it did not fix q60 and cost clarity (both marketing reviews:
+  viewers remember the word but not what it does). Never cut an explaining line without a replacement.
+- Marketing failed 96 and 97 on both: drawn card (no real screen, no confirmed claims), the PC owner still
+  reads as a kid to viewers, and B's heat payoff leans to the money angle.
+- The plan's answers 28, 29 and 43 went stale after the fix rounds; the reviewer caught it.
+- No rule change yet: the q60 pattern and a stale-answers check are proposed in the report.
+- Then tested the proposal on A (ReworkA2): the twist shown as action (upload bar to "Posted") and said by
+  characters, the narrator silent on the product. q60 "No" for the first time in any run; marketing q96
+  "Yes" for the first time; q97 still "No" for non-staging reasons (last shot, adult owner). Name moved
+  from 55% to 68% of runtime. Rule change applied the same day:
+  - PRINCIPLES.md: new section "Stage the turn as action", a new ad tell, and the 1.5 s screen limit at the turn.
+  - SKILL.md step 4: the turn and first-name bullets; step 5: re-read the answers after a re-cut.
+  - REVIEWS.md: the q60 and q72 fixes.
+  - STORY-PATTERNS.md: patterns 4 and 6 no longer let the narrator explain the product.
+  - Template: turn.carried_by.
+  - scripts/turn_checks.py: FAIL unless carried_by is "action"; WARN when answer 28 misses the first-named second.
+  A blind reader of the changed files found six issues (two clashes, two strays, two gaps), all fixed. The
+  4-word, 1.5 s limit is not machine-checked: captions also carry spoken lines, so a word count would misfire.
+
+## 2026-12-15: two posted Shorts for an AI app scored (local benchmark, not in the repo)
+- Two Shorts that did well on views (both pattern 2, an outsider accuses the PC) were scored blind. Both
+  viewers finished them and recalled the brand name, yet both felt the ad arrive with the brand card at 15 s
+  and 18 s, both said the story stopped for it, and neither could say what the product does or would look
+  it up. The brand first appears at 66% and 70% of runtime: views and brand reach are different scores.
+- The marketing review caught a child lead (the brand's no-children rule) that the gate only warns about as a
+  no_go word; and a heat payoff that fails the swap test.
+- No rule change: both failures are the ones the skill exists to fix. Next evidence needed: a reworked
+  version posted next to the original, with retention curves, to show whether the early anchor costs views.
+
 ## 2026-12-14: first dry run, rounds 2 and 3 and the marketing review
 - Round 2 (app screen inside the scene, 3 s, raccoon in shot): the viewer watched to the end of the
   story and got the payoff, but q60 still read the card as "the ad part". Round 3 (cropped card over his

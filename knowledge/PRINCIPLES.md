@@ -23,9 +23,17 @@ the hero in act two, and is parked outside in the last shot. Nobody waits for th
 | Moment | When | What it is | Rule |
 |---|---|---|---|
 | **Anchor** | Inside the hook (by `hook_end_s`, 3 s by default) | The brand asset, visible in the world | Not addressed: not named, praised, pitched or admired in a pack shot. It may be part of the action (accused, used, knocked over, a character) |
-| **Turn** | 35% to 55% of runtime (gate: by 60%) | The story turns on the product doing something | The story never pauses for it |
-| **Name** | At or after the turn, never inside the hook | First time the brand is written or said | Said the way a person would, never a slogan in dialogue |
+| **Turn** | 35% to 55% of runtime (gate: by 60%) | The story turns on the product doing something | Carried by action, never by a screen to read; the story never pauses for it |
+| **Name** | At or after the turn, never inside the hook | First time the brand is written or said | Said the way a person would (best: a character, once, reacting), never a slogan in dialogue |
 | **Echo** | After the payoff, in the last 15% of the story (the end card does not count) | A callback to the anchor | Matches the opening where possible, so a looping viewer sees the anchor again |
+
+**Stage the turn as action (rule from the turn-staging test, 15 Dec 2026).** The twist is carried by
+something the eye takes in in under a second: a physical result in the world, or the product visibly
+working in motion (a bar filling, a thing moving, a light coming on). A screen with words is only a
+confirmation of what we already saw: at most 4 words, at most 1.5 s. A character voices the twist as a
+reaction, and may say the brand name there, once. The narrator never explains the product. In three
+runs where a card or the narrator delivered the twist, every blind viewer said the story stopped; the
+first cut that staged it as action passed (LESSONS.md, 15 Dec 2026).
 
 **Payoff** comes after the turn and happens because of the product (level 3 or 4) or with it in shot
 (level 1 or 2).
@@ -58,6 +66,8 @@ it is level 1 or 2, whatever the plan says. A level 3 or 4 plan must fail the sw
 
 - The story stops and the camera admires the product (a pack shot mid-story).
 - A character recites a feature list or a slogan.
+- The twist delivered by a card, a notification or a screen full of words the viewer has to read, or
+  explained by the narrator. Both read as a pause, however short (three runs, 15 Dec 2026).
 - The brand is named inside the hook.
 - The hook's promise is dropped to make room for the product.
 - The product solves a problem the story never set up.
@@ -66,7 +76,8 @@ it is level 1 or 2, whatever the plan says. A level 3 or 4 plan must fail the sw
 - A product or app screen shown on its own, on a plain or dark background, with the character gone
   from the shot (money-app dry run, 14 Dec 2026: the viewer called it an ad break and would swipe there).
   Show the screen inside the scene, the character still in shot reacting, for about 3 s at most, zoomed
-  to the one line that matters.
+  to the one line that matters. At the turn the limit is tighter: at most 4 words for at most 1.5 s
+  (see "Stage the turn as action").
 - A cut to a plain logo card at the end. Keep the end card in the world (the lockup over the last
   story frame) so the story does not stop for it (money-app dry run, round 3: the viewer said the plain cream card
   "stopped the story cold" and read as an ad). The gate warns when `end_card.in_world` is not true.

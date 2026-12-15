@@ -15,7 +15,8 @@
  },
  "turn": {
   "at_s": 22,
-  "what": "The box tips over, the fountain rolls out and switches on; the dog freezes, fascinated by the flowing water, and drinks instead of splashing"
+  "what": "The box tips over, the fountain rolls out and switches on; the dog freezes, fascinated by the flowing water, and drinks instead of splashing",
+  "carried_by": "action"
  },
  "first_named": {
   "at_s": 23,
