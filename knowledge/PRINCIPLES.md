@@ -24,7 +24,7 @@ the hero in act two, and is parked outside in the last shot. Nobody waits for th
 |---|---|---|---|
 | **Anchor** | Inside the hook (by `hook_end_s`, 3 s by default) | The brand asset, visible in the world | Not addressed: not named, praised, pitched or admired in a pack shot. It may be part of the action (accused, used, knocked over, a character) |
 | **Turn** | 35% to 55% of runtime (gate: by 60%) | The story turns on the product doing something | Carried by action, never by a screen to read; the story never pauses for it |
-| **Name** | At or after the turn, never inside the hook | First time the brand is written or said | Said the way a person would (best: a character, once, reacting), never a slogan in dialogue |
+| **Name** | At or after the turn, never inside the hook | First time the brand is written or said | Carried by a label, the product's face or the end card, or said once by a character inside a line about what is on screen, during an action; never by the narrator, never a slogan, never the first line or a closing line in the last 15% |
 | **Echo** | After the payoff, in the last 15% of the story (the end card does not count) | A callback to the anchor | Matches the opening where possible, so a looping viewer sees the anchor again |
 
 **Stage the turn as action (rule from the turn-staging test, 15 Dec 2026).** The twist is carried by
@@ -33,7 +33,35 @@ working in motion (a bar filling, a thing moving, a light coming on). A screen w
 confirmation of what we already saw: at most 4 words, at most 1.5 s. A character voices the twist as a
 reaction, and may say the brand name there, once. The narrator never explains the product. In three
 runs where a card or the narrator delivered the twist, every blind viewer said the story stopped; the
-first cut that staged it as action passed (LESSONS.md, 15 Dec 2026).
+first cut that staged it as action passed (LESSONS.md, 15 Dec 2026). The same held in a second skill's
+five brand dry runs (a diorama render skill, Dec 2026):
+- **The product causes the turn; the name only confirms it.** A character stopping because she read the
+  brand name failed ("why did she stop just because it said [the brand] lol").
+- **Stage it as the character's discovery, not a held product close-up.** A macro of the product's
+  working part read as "a product demo" even while it carried the turn.
+- **Name it during a physical action** (mid-tug on the plug), never on a beat where nothing moves.
+- **Show what the line says.** When the voice names the product or a part, it is on screen doing that
+  thing, with a hand on it; the change is big enough to see (centimetres, not millimetres) and held
+  about 1 s. A product screen shows work happening (a list ticking), never a flat screen, which reads as
+  a frozen device.
+- **Pay off the character's want in picture**, not only in the line ("she never actually slept" failed).
+
+**The narrator and the name (one rule, shared with the render skills).** The narrator never names,
+announces or explains the product. The name is carried by a label, the product's face, a title bar or
+the end card, or said once by a character inside a line about what is on screen, during an action.
+Never as a tag line, a line on its own, the first spoken line, a closing line in the last 15% (where
+it reads as a tag line), or a claim beyond `provable_claims`.
+Product verbs are claims too ("picks up a job", "never clocks out"): a general statement of what the
+product does or can do is a `provable_claims` line word for word, or it is cut. A character reacting
+to what is on screen right now ("It's posting his videos?") is not a claim. A product that narrates its
+own story (pattern 5) is a character, not the narrator, and may name itself once, mid-story.
+
+**Turn timing with a render skill.** With a brand, this skill's turn window (35% to 55%, gate 60%) wins
+over a render skill's own engagement rule (one diorama render skill uses 55% to 70% for its
+unbranded videos): an earlier turn means more viewers see the product work. The re-staged test video passed at 54%.
+
+**Check every rule on a brand it was not made for.** A rule tuned on one brand ("only a person may name
+it") forced a stiff line in a story with nobody home. Before a rule goes in, test it on an unseen brand.
 
 **Payoff** comes after the turn and happens because of the product (level 3 or 4) or with it in shot
 (level 1 or 2).
@@ -88,6 +116,8 @@ it is level 1 or 2, whatever the plan says. A level 3 or 4 plan must fail the sw
   two of three viewers), or a product shown doing something it does not do (a look-back feature staged
   as a live pop-up). The gate fails a time, an ordinal ("3rd") or a count ("3 purchases") in a caption
   or spoken line that disagrees with the same kind of fact on a real screen; whether the feature is shown truthfully is checked by the marketing review (question 96).
+- A cutaway with nobody in it, even under 4 s (render-skill dry run: empty street cuts read as stops).
+- A product macro held for its own sake, or the brand name said on a beat where nothing moves.
 - A price, discount or "link in bio" inside the story (the one exception is pattern 8, where the price
   is the format itself).
 

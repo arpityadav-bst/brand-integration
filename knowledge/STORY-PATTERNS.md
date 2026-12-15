@@ -25,7 +25,9 @@ in the first second, catches it working, sides with it.
 - **Echo:** the outsider now uses it, or defends it to the next doubter.
 
 ## 3. Escalation gag (each beat bigger than the last)
-Worked for a brand's 3D mascot (Dec 2026 read).
+Worked for a brand's 3D mascot (Dec 2026 read). A PC-app brand's PM called a cat skit in this shape
+"a good brand integration" (the cat escalates, the punchline is the PC that never moved), and it was the
+only version of that brand to pass the marketing review in a render skill's dry runs (Dec 2026).
 - **Anchor:** the product or mascot is in the first, small version of the gag, unnamed.
 - **Turn:** each escalation uses the product more absurdly; the turn is the escalation where it
   saves the situation instead of making it worse.
@@ -46,7 +48,8 @@ Object POV won for a live-streaming app (Dec 2026 read).
 - **Anchor:** the product is the narrator, or the narrator's neighbour on the shelf. It talks as a
   character, never says its brand name in the hook, and does not praise itself.
 - **Turn:** the moment the product gets to do its job in the owner's life.
-- **Name:** the product introduces itself mid-story, like a character would.
+- **Name:** the product introduces itself mid-story, like a character would (it counts as a character,
+  not the narrator, PRINCIPLES.md), once, never in the hook or as a closing line.
 - **Echo:** the product's last line, or its owner's reaction.
 
 ## 6. Fact or what-if (true facts, science, history, curiosities)
@@ -74,6 +77,24 @@ closest to an ad. Use them only when the story skill chose that format on eviden
 - The product being judged is the anchor; the name stays on the product, not in the question.
 - This is the only pattern where a price may appear inside the story, because the price is the format.
   Write `"pattern": "8. ..."` in the plan; the gate then allows the price.
+
+## Hooks and shapes that hold (from 40 top explainer Shorts, Dec 2026)
+
+- **Hook lines:** a paradox stated as fact; "most people get X wrong"; a myth flipped; a curiosity
+  question in second one. 12 words or fewer, the voice in by 0.4 s, done by about 5 s, setting up two
+  possible outcomes. The anchor deadline stays `hook_end_s` (3 s by default), even if the line runs on. The first frame shows the problem, not the setting, and the hero is already in
+  shot (finished, if it is built later). A static first shot fails.
+- **"You see," pivot** into how the topic works (the narrator never explains the product, pattern 4) (14 of 20 references), then one reveal every few lines and an
+  ironic payoff in the last one or two sentences.
+- **The callback loop:** the hook line comes back as the last line and the end card names it ("One tiny
+  hole stops your shelf from splitting" ... "One tiny hole, and your shelf will not split" ... "PILOT
+  HOLE"). The same early-seen, late-named, echoed shape this skill uses for a brand.
+- **No visible mechanism?** Find the "how" inside the topic: write three angles in one line each and
+  take the one with a real mechanism and a payoff that moves on screen. An abstract product (software,
+  a service) gets a physical stand-in on the set that shows the change.
+- **Numbered fixes:** 3 to 6 fixes, each shown as a change to the same object, with numbered titles.
+- **The ending:** let the failure case play out fully, then give the payoff 5 to 7 s on a slow push-in
+  with a 1 to 2 s button gag; the music resolves on the last word. A rushed ending was a top gap.
 
 ## Brand devices that work across a series
 

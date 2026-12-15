@@ -17,15 +17,13 @@ import sys
 
 from plan_shape import name_re, norm, valid_types
 from screen_checks import check_screens
-from turn_checks import check_turn
+from turn_checks import ad_mentions, check_claims, check_turn
 
 EM_DASH = chr(0x2014)
 URL_RE = re.compile(r"https?://|www\.|\b[\w-]+\.(com|ai|org|net|io|co|app|in|us|uk)\b", re.I)
 PITCH_RE = re.compile("[$\u00a3\u20ac\u20b9]\\s?\\d|\\brs\\.?\\s?\\d|\\d+\\s?% off|\\bdiscount|link in bio|promo code|"
                       "coupon|\\bon sale\\b|\\bsale (?:ends|price)", re.I)
 WEB_RE = re.compile(r"(https?://)?(www\.)?[\w-]+(\.[\w-]+)+/?\S*", re.I)
-CLAIMY_RE = re.compile(r"\b(cures?|best|#1|number one|proven|guaranteed|clinically|recommended|never|always|"
-                       r"can't|cannot|won't|doesn't|does not)\b|\d+\s?%", re.I)
 TURN_GATE = 0.60      # the turn must come by 60% of runtime
 TURN_IDEAL = (0.35, 0.55)
 LEVELS = {1: "in the set", 2: "a prop", 3: "the plot device", 4: "a character"}
@@ -148,9 +146,9 @@ def check_plan(p, b):
         gaps = [(a["end_s"], c["start_s"]) for a, c in zip(beats, beats[1:]) if abs(c["start_s"] - a["end_s"]) > 0.05]
         cover = beats[0]["start_s"] <= 0.05 and abs(beats[-1]["end_s"] - dur) <= 0.5 and not gaps
         gate(cover, "beats: cover 0 to duration with no gaps" + (f" (gaps at {gaps})" if gaps else ""))
-    long_focus = [x["start_s"] for x in beats if x.get("brand_focus") and x["end_s"] - x["start_s"] > 3.5]
+    long_focus = [x["start_s"] for x in beats if x.get("brand_focus") and x["end_s"] - x["start_s"] > 3.0]
     if long_focus:
-        report("WARN", f"beats: brand-focus beat longer than 3.5 s at {long_focus} s; viewers read it as an ad break")
+        report("WARN", f"beats: brand-focus beat longer than 3 s at {long_focus} s; viewers read it as an ad break")
     pauses = [x["start_s"] for x in beats if x.get("brand_focus") and not x.get("story_moves")]
     gate(not pauses, "beats: the story never pauses for the brand" + (f" (pauses at {pauses} s)" if pauses else ""))
     early = [x["start_s"] for x in beats if x.get("brand_focus") and x.get("start_s", 0) < hook]
@@ -165,7 +163,7 @@ def check_plan(p, b):
         gate(ns is None or not before, f"beats: brand name not spoken or captioned before first_named ({ns} s)"
              + (f" (at {before} s)" if before else ""))
         times = sum(len(brand_re.findall(x.get("spoken") or "")) for x in beats)
-        gate(times <= 2, f"beats: brand name spoken {times} times (at most 2)")
+        gate(times <= 1, f"beats: brand name spoken {times} times (at most once, by a character)")
     no_notes = [x["start_s"] for x in beats if x.get("brand") and not x.get("shot_note")]
     gate(not no_notes, "beats: every brand beat has a shot note for the render skill")
     price_ok = str(p.get("pattern", "")).strip().startswith("8")
@@ -186,10 +184,7 @@ def check_plan(p, b):
          + (f" (not in provable_claims: {loose})" if loose else ""))
     if PITCH_RE.search(card):
         report("WARN", "end card: carries a price or offer; only if the brand asked for it")
-    claimy = [x["start_s"] for x in beats
-              if CLAIMY_RE.search(f"{x.get('spoken') or ''} {x.get('caption') or ''}")]
-    if claimy:
-        report("WARN", f"spoken lines or captions at {claimy} s sound like claims; each must be a provable claim")
+    check_claims(p, b, gate, report)
     gate(all(filled(c.get("what")) and filled(c.get("why")) for c in p.get("changes_to_story", [])),
          "changes to the story: each has what and why")
     gate(filled(p.get("comment_bait")), "comment bait: the comment we expect is written down")
@@ -253,6 +248,7 @@ def check_review(path, first, last, must_no=(), must_yes=(), recall=None):
              f"review q72: the viewer recalled the brand name '{recall}'")
         recap = load(path).get("recap") or ""
         report("INFO", f"review: unprompted recap {'names' if name_re(recall).search(recap) else 'does not name'} the brand")
+        ad_mentions(ans, recap, report)
     for s in strings(ans):
         if EM_DASH in s:
             report("FAIL", f"review {first} to {last}: contains an em dash")

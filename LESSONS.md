@@ -3,6 +3,34 @@
 One entry per lesson, newest first: date, what happened (with numbers where they exist), and the rule
 or file it changed. A lesson that changes nothing says why.
 
+## 2026-12-15: learnings from two other video skills merged in (an explainer reel skill and a diorama render skill)
+- 135 learnings from two video sessions (an explainer reel skill and a diorama skill with five brand dry
+  runs) were sorted against this skill: `proposals/2026-12-15-learnings-from-video-sessions.md`.
+- Overlap settled: this skill owns the brand plan whenever a brand is named; the render skill renders it.
+  With a brand, our turn window (35% to 55%) wins over a render skill's own engagement rule; one naming
+  rule for both skills; reviews run once with one fix round (usage cost, Dec 2026).
+- Changed:
+  - PRINCIPLES.md: the turn staging list, "The narrator and the name", product verbs as claims,
+    turn timing with a render skill, test rules on an unseen brand, three new ad tells.
+  - STORY-PATTERNS.md: hooks and shapes that hold; pattern 3 evidence; pattern 5 naming.
+  - SHOT-NOTES.md (new): the anchor, the product at the turn, logos, text, camera, end card, sound.
+  - SKILL.md: one spoken mention, end card contents, a blind script read before render, one fix round,
+    a `speaker` on every beat.
+  - REVIEWS.md: section 0, frame sheets at 2 fps, the ad-mention rule, one fix round.
+  - Checker:
+    - a claim-like sentence naming the brand FAILS unless it holds a provable claim;
+    - the narrator, the first spoken line or a closing line in the last 15% may not name the brand;
+    - the name may be spoken at most once;
+    - a brand-focus beat may last at most 3 s;
+    - viewer answers and the recap calling it an ad are listed (a "No, but it was an ad" no longer
+      passes unread);
+    - an end card held under 2.5 s warns.
+- A blind reader found 18 issues in the merged files; 16 fixed. Two left as rules for people: the turn
+  caption's 4 words (captions carry dialogue, a count would misfire) and product verbs in code (the
+  marketing review's q96 catches them).
+- The closing-line rule first failed the worked example (Mom's reaction line at 74% of runtime). It was
+  narrowed to the last 15%, which is where a name reads as a tag line.
+
 ## 2026-12-15: two reworked Shorts for an AI app rendered and tested blind (local benchmark, not in the repo)
 - Both reworks put the brand on screen at 0.5 s (originals: 15 s and 18 s) and the turn at 54% and 51%
   (originals: 61%, 62%). Six fresh blind viewers over three rounds: all finished, all recalled the brand name,

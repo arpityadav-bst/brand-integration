@@ -14,11 +14,12 @@ step (which makes the video), and it reviews the result.
 
 Files (paths relative to this folder):
 - `knowledge/PRINCIPLES.md`: the rule, the four brand moments, the four levels, ad tells. **Read first.**
-- `knowledge/STORY-PATTERNS.md`: where the brand goes in each kind of story.
+- `knowledge/STORY-PATTERNS.md`: where the brand goes in each kind of story, plus hooks and shapes that hold.
+- `knowledge/SHOT-NOTES.md`: what every brand beat's shot note tells the render skill.
 - `QUESTIONS.md`: the 100 questions in four seats; seats A to D drive steps 1, 5, 8 and 9.
 - `templates/brand-brief.json`, `templates/integration-plan.json`: the two files you fill.
 - `scripts/check_plan.py`: the gate. Nothing renders until it prints `RESULT: PASS`.
-- `reviews/REVIEWS.md`: the two blind reviews and how to fix each failure.
+- `reviews/REVIEWS.md`: the blind script read and the two blind reviews, and how to fix each failure.
 - `LESSONS.md`: what real posts taught us. Read the newest entries before planning.
 - `examples/brook-cat-drama/`: a worked example (made-up brand) that passes the gate.
 
@@ -57,15 +58,15 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
      visibly working, a character's reaction line, a screen with words only as a confirmation of at
      most 4 words for at most 1.5 s, the narrator never explaining the product. Set
      `turn.carried_by` to `"action"`; the gate fails anything else.
-   - **First name** at the turn: a label in a close-up or a line a person would say (best: a
-     character, once, as part of the reaction). Never in the hook,
-     never a slogan in dialogue, at most two spoken mentions in the whole video.
+   - **First name** at the turn: a label, the product's face, or one line by a character about what
+     is on screen, during an action (PRINCIPLES.md, "The narrator and the name"). Never in the hook,
+     never the narrator, never a slogan, at most one spoken mention in the whole video.
    - **Payoff** after the turn, happening because of the product (level 3 or 4) or with it in shot
      (level 1 or 2).
    - **Echo**: a callback to the anchor in the last 15% of the story, before the end card, matching
      the first frame where possible so every loop shows the anchor again. An end card is optional and
-     comes last; each line on it besides the brand name and web address is a provable claim, word for
-     word. Keep it in the world: the lockup over the last story frame (`end_card.in_world`), not a cut
+     comes last: the brand name, the web address and at most 2 provable claims, word for word, timed
+     per `knowledge/SHOT-NOTES.md`. Keep it in the world: the lockup over the last story frame (`end_card.in_world`), not a cut
      to a plain card.
    - **Real screens** (the brand's own app or product screens, never mocked): list each in
      `real_screens` with the facts it shows (times, counts), any other company's name on it (a store,
@@ -77,9 +78,13 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
    - Every beat says whether the brand is in it, whether the brand is the focus, and whether the story
      moves; a beat where the brand is the focus must also move the story. Every brand beat gets a
      `shot_note` the render skill can follow (position in frame, size, how long, lighting, sound).
+   - Every brand beat's `shot_note` covers the points in `knowledge/SHOT-NOTES.md`.
    - Log every change to the original story in `changes_to_story` with the reason.
-   - Only claims from the brief's `provable_claims`, word for word, listed in `claims`. A spoken line
-     that sounds like a claim gets a WARN from the gate: show the benefit instead of saying it.
+   - Only claims from the brief's `provable_claims`, word for word, listed in `claims`. A claim-like
+     sentence that names the brand (or sits in a brand-focus beat) fails the gate unless it holds a
+     provable claim word for word; elsewhere it gets a WARN. Show the benefit instead of saying it. A
+     character reacting to what is on screen is not a claim; a general statement of what the product
+     does or can do is. Set each beat's `speaker` (`narrator` or the character's name).
    - Title and description: no URL; the brand's address goes in the end card or the bio.
 
 5. **Answer seat B.** Fill `answers` 26 to 50 in the plan, as the director answering the brand. If an
@@ -87,7 +92,10 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
    fix round, re-read every answer against the new cut (the gate warns when 28 no longer matches).
 
 6. **Gate.** `python scripts/check_plan.py <plan.json> --brief <brief.json>`. Fix every FAIL in the
-   plan; read every WARN and either fix it or say in the plan why it stays.
+   plan; read every WARN and either fix it or say in the plan why it stays. Then a **blind script read**
+   (`reviews/REVIEWS.md`, section 0): a fresh agent reads only the beats and answers where it would
+   scroll away and where the story stops. Save its reply as `review/review_script.md`, fix what it names
+   before anything is rendered, and name its result in the step 10 report.
 
 7. **Hand off and render.** Give the story skill `plan.json` (its `beats`, with `start_s`, `end_s`,
    `story`, `spoken`, `caption` and `shot_note`, plus `end_card` and `real_screens`) and the brief's
@@ -96,15 +104,15 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
    hand-edit its output to add the brand afterwards.
 
 8. **Viewer test (seat C).** A fresh blind agent per `reviews/REVIEWS.md`, video only, no brand words.
-   Run the gate with `--viewer`. On a fail, fix the beat named in REVIEWS.md and re-render; at most
-   two rounds. If it still fails, go back to step 3 one level shallower (or pick another pattern) and
-   plan again. If that also fails, do not ship: report to the user with the failing answers.
+   Run the gate with `--viewer`. On a fail, fix the beat named in REVIEWS.md and re-render; one fix
+   round. If it still fails, do not ship: report to the user with the failing answers and a proposed
+   re-plan (step 3 one level shallower, or another pattern), and re-plan only on their word.
 
 9. **Marketing review (seat D).** A fresh agent with the brief, plan, video and viewer review. Run the
    gate with `--marketing`. All three passes (plan, viewer, marketing) are needed before the video is
    reported done. On a marketing fail, fix what the reviewer names (REVIEWS.md lists the usual fixes),
-   re-render, and re-run the marketing review; re-run the viewer test too if the story changed. At most
-   two rounds; if it still fails, do not ship: report to the user with the failing answers.
+   re-render, and re-run the marketing review; re-run the viewer test too if the story changed. One fix
+   round; if it still fails, do not ship: report to the user with the failing answers.
 
 10. **Report.** Tell the user in a few lines: level and pattern, the seconds of the anchor, turn, first
     name and echo, the three viewer "no" answers and whether the viewer recalled the name, and the

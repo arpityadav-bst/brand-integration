@@ -1,5 +1,5 @@
 {
-  "_how": "One per video. Seconds are from the start of the video. Beats must cover 0 to duration_s. brand_focus is true when the beat names, praises, explains or shows off the brand (see PRINCIPLES.md); a product that is only part of the action is false. claims lists every claim made in a spoken line or on screen. caption is the on-screen text of a beat, if any. real_screens is [] when no real screen is shown; otherwise one entry per screen, {file, shown_facts, third_party_names, handled}, listing the facts it shows (times, counts) so captions can be checked against them, any other company names on it, and how they are handled (covered, or cleared by brand). turn.carried_by is 'action' when the twist is a result in the world, the product visibly working or a character's line, and 'screen' when a card, notification or screen of words or the narrator delivers it; the gate fails anything but 'action' (PRINCIPLES.md, Stage the turn as action). end_card.in_world is true when the lockup sits over the last story frame. changes_to_story holds one {what, why} per change to the original story ([] if none). answers holds seat B, QUESTIONS.md 26 to 50.",
+  "_how": "One per video. Seconds are from the start of the video. Beats must cover 0 to duration_s. brand_focus is true when the beat names, praises, explains or shows off the brand (see PRINCIPLES.md); a product that is only part of the action is false. claims lists every claim made in a spoken line or on screen. caption is the on-screen text of a beat, if any. speaker is 'narrator' or the character's name for the beat's spoken line; the gate fails the brand name in a narrator line, the first spoken line, or a spoken line in the last 15%. real_screens is [] when no real screen is shown; otherwise one entry per screen, {file, shown_facts, third_party_names, handled}, listing the facts it shows (times, counts) so captions can be checked against them, any other company names on it, and how they are handled (covered, or cleared by brand). turn.carried_by is 'action' when the twist is a result in the world, the product visibly working or a character's line, and 'screen' when a card, notification or screen of words or the narrator delivers it; the gate fails anything but 'action' (PRINCIPLES.md, Stage the turn as action). end_card.in_world is true when the lockup sits over the last story frame. changes_to_story holds one {what, why} per change to the original story ([] if none). answers holds seat B, QUESTIONS.md 26 to 50.",
   "brand": "",
   "story_source": "",
   "title": "",
@@ -18,7 +18,7 @@
   "real_screens": [],
   "swap_test": { "replaceable": false, "why": "" },
   "beats": [
-    { "start_s": 0, "end_s": 3, "story": "", "brand": "", "brand_focus": false, "story_moves": true, "spoken": "", "caption": "", "shot_note": "" }
+    { "start_s": 0, "end_s": 3, "story": "", "brand": "", "brand_focus": false, "story_moves": true, "speaker": "", "spoken": "", "caption": "", "shot_note": "" }
   ],
   "claims": [],
   "changes_to_story": [],

@@ -1,10 +1,21 @@
-# The two blind reviews (run after the video is rendered)
+# The blind script read and the two blind reviews
 
-Both are run by a **fresh agent that did not build the video**. The builder never answers these.
-Answers go into JSON files and through `scripts/check_plan.py`. Each review gets at most two fix
-rounds. Viewer test: if it still fails, go back to SKILL.md step 3 one level shallower or with another
-pattern; if that fails too, do not ship, report to the user. Marketing review: if it still fails, do not
+The script read runs before the render, the two reviews after it. Each is run by a **fresh agent that did not build the video**. The builder never answers these.
+Answers go into JSON files and through `scripts/check_plan.py`. Each review gets one fix round (kept
+light on purpose: review loops burned usage in Dec 2026). Viewer test: if it still fails, do not ship;
+report to the user with a proposed re-plan (SKILL.md step 3 one level shallower, or another pattern). Marketing review: if it still fails, do not
 ship, report to the user; re-run the viewer test too whenever a fix changed the story.
+
+## 0. Blind script read (before any render)
+
+A fresh agent gets only the beats (seconds, story, spoken line, caption, what is on screen), never the
+brief, the plan's other fields or the brand questions. It is cheap and catches q60 before money is spent.
+
+> Here is the script of a short vertical video, beat by beat. Read it as a viewer scrolling Shorts.
+> Line by line: where would you scroll away, and why? Where does the story stop to show you something?
+> Is any line not backed by what is on screen at that moment? Plain lines, no em dashes.
+
+Fix every stop and every scroll-away point it names, then render. It does not replace the viewer test.
 
 ## 1. Viewer test (seat C, questions 51 to 75)
 
@@ -12,8 +23,10 @@ The viewer must meet the brand the way a real viewer does, so this review is **b
 **two turns** to the same agent:
 
 - **Give it:** a copy of the rendered video under a neutral name, e.g. `<work dir>/review/video.mp4`,
-  so no folder or file name carries the brand. If it cannot watch video, a frame sheet (one frame per
-  second, with timestamps) plus the voice-over and on-screen text in order, under the same neutral name.
+  so no folder or file name carries the brand. If it cannot watch video, frame sheets at two frames per
+  second (one per second hides a 1.6 s card), with timestamps, plus the voice-over and on-screen text in
+  order, under the same neutral name. Stills miss motion faults (shaking, sliding, a squeezed frame):
+  the builder watches the phone copy at full speed before the review.
 - **Never give it:** the brief, the plan, `QUESTIONS.md` (its notes give away the expected answers),
   the brand name, or the words "brand", "sponsor", "product placement" or "ad" in turn 1.
 
@@ -44,7 +57,11 @@ Save the reply as `recap` in the JSON below.
 Write `{"recap": "<turn 1 reply>", "answers": {...turn 2...}}` to `<work dir>/review/review_viewer.json`.
 
 **Pass:** all 25 answered; 54, 60 and 68 start with "No"; 72 names the brand (whole word). The gate
-also reports whether the unprompted recap named the brand (the strongest recall signal). Run:
+also reports whether the unprompted recap named the brand (the strongest recall signal), and lists any
+answer that calls the video an ad. Read each: noticing it is sponsored once the brand is named, at or
+after the turn, is the design working. But a 60 or 68 that starts "No" and says the whole video felt
+like an ad, or that it felt sold to before the name (render-skill dry run: "an obvious ad" passed
+unread), counts as "Yes". Run:
 `python scripts/check_plan.py plan.json --brief brief.json --viewer review/review_viewer.json`
 
 **On a fail, fix the beat, not the reviewer:**
@@ -55,9 +72,9 @@ also reports whether the unprompted recap named the brand (the strongest recall 
   cut it. Never cut an explaining line without putting action or a character's line in its place (it
   cost clarity and fixed nothing, 15 Dec 2026), and never leave a silent, empty beat where a line was.
 - 68 "Yes" (felt tricked): the payoff was not set up. Plant the problem earlier, or drop a level.
-- 72 wrong or blank: hold the label longer at the turn (an on-screen label stays within 4 words and
-  1.5 s), add one spoken mention at the turn by a character (never the narrator), or make the anchor
-  the same asset as the end card.
+- 72 wrong or blank: make the label bigger or turn it to camera at the turn (within 4 words and
+  1.5 s), add a character's mention at the turn only if no one says the name yet (never the narrator),
+  or make the anchor the same asset as the end card.
 
 ## 2. Marketing review (seat D, questions 76 to 100)
 
@@ -81,7 +98,7 @@ Run: `python scripts/check_plan.py plan.json --brief brief.json --marketing revi
 The marketing answers to 99 and 100 become the report line to the client and the lesson for
 `LESSONS.md`.
 
-**If it fails** (at most two rounds, then report; see SKILL.md step 9):
+**If it fails** (one fix round, then report; see SKILL.md step 9):
 | Failure | Fix |
 |---|---|
 | 96: a claim the brief cannot prove | Cut the line or swap in a `provable_claims` line word for word; show the benefit instead of saying it |
