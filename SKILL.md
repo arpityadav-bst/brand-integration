@@ -28,13 +28,14 @@ Files (paths relative to this folder):
 - `knowledge/SHOT-NOTES.md`: what every brand beat's shot note tells the render skill.
 - `QUESTIONS.md`: the 100 questions in four seats; seats A to D drive steps 1, 5, 8 and 9.
 - `templates/brand-brief.json`, `templates/integration-plan.json`: the two files you fill.
-- `scripts/check_plan.py`: the gate. Nothing renders until it prints `RESULT: PASS`.
+- `scripts/check_plan.py`: the gate. Nothing renders until it prints `RESULT: PASS`, and nothing is done until it passes with `--final`. The other
+  scripts are its helpers.
 - `reviews/REVIEWS.md`: the blind script read and the two blind reviews, and how to fix each failure.
 - `LESSONS.md`: what real posts taught us. Read the newest entries before planning.
 - `examples/brook-cat-drama/`: a worked example (made-up brand) that passes the gate.
 
 The **work dir** is one folder per brand campaign, wherever the calling skill keeps its projects:
-`brief.json` (one per brand), one `plan.json` per video, and `review/` for the two review files.
+`brief.json` (one per brand), and for each video its own folder with `plan.json` and `review/` (the script read and all its reviews).
 Paths in the steps below are relative to it unless they start with `scripts/` or `templates/`.
 
 # Step-by-step instructions
@@ -56,6 +57,8 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
      A version that changes the look is a fail even if the brand sits well.
    - **A new video** (`"scouted"`, or `"script"` when no trend came with it): read `knowledge/NEW-VIDEOS.md`. Take the brand, the model
      videos and the idea or script, write the trend's recipe in `scout` and lock what made it work. The script is then built around the idea.
+   - **Only a product ending is wanted** on a finished video: follow "A finished video that only lacks this" in `knowledge/WHAT-IT-IS.md` and
+     skip the rest of these steps.
    Either way the version you were given is kept untouched: it is the champion in step 4b.
 
    **2a. What already works here? Read `knowledge/ALREADY-WORKING.md`.** The brand's own published videos and their views, by format, before any
@@ -147,7 +150,7 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
    to the one chosen.
 
 8. **Viewer test (seat C).** A fresh blind agent per `reviews/REVIEWS.md`, video only, no brand words.
-   Run the gate with `--viewer`. On an `awareness` campaign a wrong or unsure 73b is a fail too, even when the script prints PASS. On a fail, fix the beat named in REVIEWS.md and re-render; one fix
+   Run the gate with `--viewer`. On an `awareness` campaign a wrong or unsure 73b is a fail too, even when the script prints PASS (`--final` fails on it). On a fail, fix the beat named in REVIEWS.md and re-render; one fix
    round. If it still fails, do not ship: report to the user with the failing answers and a proposed
    re-plan (the next idea in the jury's ranking, or another pattern; never the same idea watered down to a label), and re-plan only on their word.
    **An existing video** also gets the same-maker check (REVIEWS.md, section 3) and the "better, not worse" test
@@ -159,7 +162,10 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
    re-render, and re-run the marketing review; re-run the viewer test too if the story changed. One fix
    round; if it still fails, do not ship: report to the user with the failing answers.
 
-10. **Report.** Tell the user in a few lines: level and pattern, the seconds of the anchor, turn, first
+10. **Is it really done?** Run the gate once more on the finished video, with everything:
+    `python scripts/check_plan.py <plan.json> --brief <brief.json> --viewer <review_viewer.json> --marketing <review_marketing.json> --final`.
+    It fails when a step was skipped: the script read, the same-maker check, the voice check, or 73b on an `awareness` campaign. Only a PASS here is "done".
+    **Report.** Tell the user in a few lines: level and pattern, the seconds of the anchor, turn, first
     name and echo, the three viewer "no" answers, whether the viewer recalled the name, and the answer to
     question 99, and whether the viewer knew what kind of thing it is (73b). For an existing video, also what changed, whether it got better, and where the original still wins. After posting, when a retention curve exists, re-run the gate with
     `--retention <curve.csv>` and add what it shows (and brand mentions in the comments) to

@@ -19,7 +19,8 @@ from idea_checks import check_idea
 from plan_shape import name_re, norm, valid_types
 from remake_checks import check_remake, check_weave, count_card_claims
 from screen_checks import check_screens
-from review_checks import check_review
+from final_checks import check_final
+from review_checks import check_review, clean_review
 from turn_checks import check_claims, check_turn
 from version_checks import check_versions
 from what_checks import check_what_and_opening, kept_opening, kind_line, shown_early
@@ -103,9 +104,10 @@ def check_plan(p, b):
 
     # Anchor: seen early
     fs = anchor.get("first_seen_s")
-    gate(filled(anchor.get("asset")) and fs is not None and fs <= hook,
+    gate(filled(anchor.get("asset")), "anchor: the asset is named")
+    gate(fs is not None and fs <= hook,
          f"anchor: '{anchor.get('asset', '')}' seen at {fs} s, inside the hook (by {hook} s)",
-         warn_only=p.get("format") == "audio mention" or kept_opening(p))
+         warn_only=p.get("format") == "audio mention" or kept_opening(p, fs))
     gate(anchor.get("addressed_in_hook") is False, "anchor: not addressed inside the hook")
 
     # Name: said late, never inside the hook
@@ -190,7 +192,7 @@ def check_plan(p, b):
     if PITCH_RE.search(card):
         report("WARN", "end card: carries a price or offer; only if the brand asked for it")
     check_claims(p, b, gate, report)
-    gate(all(filled(c.get("what")) and filled(c.get("why")) for c in p.get("changes_to_story", [])),
+    gate(all(filled(c.get("what")) and filled(c.get("why")) for c in p.get("changes_to_story") or []),
          "changes to the story: each has what and why")
     gate(filled(p.get("comment_bait")), "comment bait: the comment we expect is written down")
     ans = p.get("answers", {})
@@ -202,7 +204,7 @@ def check_plan(p, b):
     gate(not URL_RE.search(copy), "copy: no URL in the title or description")
     gate(not (brand_re and brand_re.search(str(p.get("title", "")))), "copy: no brand name in the title")
     text = " ".join(strings(p)).lower()
-    hits = [t for t in b.get("no_go", []) if t and t.lower() in text]
+    hits = [t for t in b.get("no_go") or [] if t and t.lower() in text]
     if hits:
         report("WARN", f"no-go: plan mentions {hits}; check it is not shown the way the brand forbids")
     check_screens(p, gate, report)
@@ -243,9 +245,10 @@ def check_retention(path, moments):
 
 
 def review(path, first, last, **kw):
-    doc = load(path)
+    doc = clean_review(load(path), gate)
     check_review(doc, first, last, gate, report, **kw)
     gate(not any(EM_DASH in s for s in strings(doc)), f"review {first} to {last}: no em dashes")
+    return doc["answers"]
 
 
 def main():
@@ -256,6 +259,7 @@ def main():
     ap.add_argument("--retention")
     ap.add_argument("--viewer")
     ap.add_argument("--marketing")
+    ap.add_argument("--final", action="store_true", help="is the video really done? needs --viewer and --marketing")
     a = ap.parse_args()
     global BASE
     BASE = os.path.dirname(os.path.abspath(a.brief))
@@ -272,10 +276,13 @@ def main():
     moments = check_plan(plan, brief)
     if a.retention:
         check_retention(a.retention, moments)
+    seen = {}
     if a.viewer:
-        review(a.viewer, 51, 75, must_no=(54, 60, 68), recall=plan.get("brand"), brief=brief)
+        seen = review(a.viewer, 51, 75, must_no=(54, 60, 68), recall=plan.get("brand"), brief=brief)
     if a.marketing:
         review(a.marketing, 76, 100, must_yes=(96, 97))
+    if a.final:
+        check_final(plan, brief, a.viewer, a.marketing, seen, gate)
     failed = results.count("FAIL")
     print(f"RESULT: {'PASS' if not failed else 'FAIL'} ({failed} fail, {results.count('WARN')} warn)")
     sys.exit(1 if failed else 0)

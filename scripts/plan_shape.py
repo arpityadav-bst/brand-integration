@@ -46,7 +46,7 @@ def valid_types(p, b):
     for k in ("changes_to_story", "real_screens"):
         if isinstance(p.get(k), list) and not all(isinstance(x, dict) for x in p[k]):
             errs.append(f"plan.{k} entries must be objects")
-    for i, s in enumerate(p.get("real_screens") or []):
+    for i, s in enumerate(p["real_screens"] if isinstance(p.get("real_screens"), list) else []):
         for k in ("shown_facts", "third_party_names"):
             if isinstance(s, dict) and not (isinstance(s.get(k, []), list) and all(isinstance(v, str) for v in s.get(k, []))):
                 errs.append(f"plan.real_screens[{i}].{k} must be a list of text")
@@ -55,8 +55,16 @@ def valid_types(p, b):
                                  and isinstance(card.get("text", ""), str)):
         errs.append("plan.end_card must be an object with a numeric or null at_s and text")
     for i, x in enumerate(beats if isinstance(beats, list) else []):
-        if isinstance(x, dict) and not all(isinstance(x.get(k) or "", str) for k in ("story", "spoken", "caption", "shot_note", "brand")):
-            errs.append(f"plan.beats[{i}] story, spoken, caption, shot_note and brand must be text")
+        if isinstance(x, dict) and not all(isinstance(x.get(k) or "", str) for k in ("story", "spoken", "caption", "shot_note", "brand", "speaker")):
+            errs.append(f"plan.beats[{i}] story, spoken, caption, shot_note, brand and speaker must be text")
+    if p.get("level") is not None and (not isinstance(p["level"], int) or isinstance(p["level"], bool)):
+        errs.append("plan.level must be a whole number")
+    if isinstance(p.get("slot"), dict) and not isinstance(p["slot"].get("job", ""), (str, type(None))):
+        errs.append("plan.slot.job must be text")
+    for k in ("no_go", "assumed"):
+        v = b.get(k)
+        if v is not None and not (isinstance(v, list) and all(isinstance(x, str) for x in v)):
+            errs.append(f"brief.{k} must be a list of text")
     ident = b.get("identity") or {}
     if not isinstance(ident, dict):
         errs.append("brief.identity must be an object")

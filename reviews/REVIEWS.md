@@ -78,6 +78,7 @@ unread), counts as "Yes". Run:
   (PRINCIPLES.md, "Stage the turn as action"); otherwise merge the brand beat into an action beat, or
   cut it. Never cut an explaining line without putting action or a character's line in its place (it
   cost clarity and fixed nothing, 15 Dec 2026), and never leave a silent, empty beat where a line was.
+- 60 "Yes" about the product ending: shorten it or let it move more, once. Still "Yes": report it.
 - 60 "No", but it dragged somewhere: not a fail, a pace note (PACE.md).
 - 73b wrong or unsure: `knowledge/WHAT-IT-IS.md`. On an `awareness` campaign fix it before the video is reported done. An invented thing the viewer
   takes for a real feature: clear it up (`joke_as_claim`).
@@ -134,5 +135,7 @@ rate), in either order, and nothing else:
 
 **Pass:** it says yes, and the only differences are ones in `beat_map`. Fix any other difference and run it again once.
 Save the reply as `review/review_same_maker.md`. Report its preference honestly, including when it prefers the original.
+
+All files of one video sit in the same `review/` folder: `check_plan.py --final` looks for them there.
 
 To score the original, run section 1 on it too, with its own fresh agent and the same questions.

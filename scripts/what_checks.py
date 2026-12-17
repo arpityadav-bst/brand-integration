@@ -123,9 +123,10 @@ def check_what_and_opening(p, b, gate, report):
     check_voice(p, b, gate, report)
 
 
-def kept_opening(p):
-    """A finished video or winning script whose strong opening stays: the brand may come in just after it (WARN)."""
-    return block(p, "opening").get("kept_or_new") == "kept"
+def kept_opening(p, seen):
+    """A strong opening (7 or more) stays: the brand may come in just after it, by 10 s (WARN instead of FAIL)."""
+    o = block(p, "opening")
+    return o.get("kept_or_new") == "kept" and num(o.get("current_stay")) and o["current_stay"] >= 7 and num(seen) and seen <= 10
 
 
 def shown_early(p, beat):
@@ -143,12 +144,15 @@ def kind_line(line, b, p):
     return bool(kind) and re.sub(r"^(?:is )?(?:a|an|the) ", "", rest) == kind or plain in cleared
 
 
+def kind_known(ans, b):
+    a = str(ans.get("73b") or "").replace("\u2019", "'")
+    return any(re.search(rf"\b{re.escape(k)}s?\b", a, re.I) for k in words(b.get("kind_words"))) and not UNSURE.search(a)
+
+
 def review_what(ans, b, gate, report):
     """73b: does the viewer know what kind of thing it is? Fails only when the campaign is for awareness."""
     if "campaign_goal" not in b:
         return
     a = str(ans.get("73b") or "").replace("\u2019", "'")
-    kinds = words(b.get("kind_words"))
     report("INFO", f"review q73b, read it yourself, the check only looks for a kind word: '{a[:110]}'")
-    knows = any(re.search(rf"\b{re.escape(k)}s?\b", a, re.I) for k in kinds) and not UNSURE.search(a)
-    gate(knows, f"review q73b: the viewer knows what kind of thing it is ('{a[:70]}')", warn_only=PROVISIONAL or b.get("campaign_goal") != "awareness")
+    gate(kind_known(ans, b), f"review q73b: the viewer knows what kind of thing it is ('{a[:70]}')", warn_only=PROVISIONAL or b.get("campaign_goal") != "awareness")

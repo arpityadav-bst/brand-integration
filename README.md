@@ -8,7 +8,7 @@ The brand has to earn its place with a clever idea: if a rival's name fits just 
 **Two ways to start:** a finished video (keeps its style and cast), or a new one (a brand plus trending videos, an idea or a script).
 Any video-making skill can call it ("run brand integration"). Then it:
 
-1. fills a brand brief from 25 intake questions, including the campaign's goal: awareness, comments or views,
+1. fills a brand brief from 25 intake questions, plus the campaign's goal: awareness, comments or views,
 2. reads what already gets views in that brand's own campaign, then the video or the trend: why people watch, and what must not change,
 3. finds the idea: three minds work apart (smart, clever, crazy), weak ideas are killed, a fresh jury ranks the rest, you pick,
 4. writes the plan around it: the brand is seen early, the story turns on it, it is named once, it comes back at the end,

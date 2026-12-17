@@ -1,6 +1,6 @@
 # What is it? (the viewer must know the name and what kind of thing it is)
 
-Two videos passed every check, and viewers remembered the name, but did not know it was the name of a game. A name nobody can place sends nobody anywhere.
+Two videos passed the plan and viewer checks, then failed the marketing review: viewers remembered the name, but did not know it was the name of a game. A name nobody can place sends nobody anywhere.
 
 ## The campaign goal decides how clear it must be (brief: `campaign_goal`)
 | Goal | What the viewer leaves with | 73b, "what kind of thing is it?" |
@@ -9,7 +9,8 @@ Two videos passed every check, and viewers remembered the name, but did not know
 | `comments` | the name; the kind is a bonus | worth knowing |
 | `views` | a good story; the name is a bonus | worth knowing |
 
-The script prints a WARN for a wrong 73b for now (see the end). On an `awareness` campaign the builder treats that WARN as a fail.
+The script prints a WARN for a wrong 73b for now (see the end). On an `awareness` campaign the builder treats that WARN as a fail, and `--final` fails on it. A right answer in other words: add the
+word to `kind_words`.
 Brief: `product_kind` (one or two plain words: "mobile game") and `kind_words` (words that count as understanding it: "game"). Pick words a wrong answer would not
 hold. The script only looks for the word, so read every 73b answer yourself.
 
@@ -28,7 +29,8 @@ earlier (2, 3, or 4 in a silent video). Using both did not score higher with peo
 
 ## Saying what it is turns jokes into claims (plan: `joke_as_claim`)
 As long as nobody knows it is a game, "added [a silly thing] to my base" is a joke. Say it is a game and viewers believe the game has it. List every
-invented thing shown or said: `{thing, real_feature, cleared_by}`, with the exact words on screen or in the line as `cleared_by`. If it is not real, change it or clear it up inside
+invented thing shown or said: `{thing, real_feature, cleared_by}`, with the exact clearing sentence as `cleared_by`. On the end card it is a
+sentence of its own, with a full stop before it: there, `cleared_by` is only "[Silly thing] not included." If it is not real, change it or clear it up inside
 the joke ("[Name], a [kind]. [Silly thing] not included."). Check captions, title and description the same way.
 
 ## The name must be heard right (brief: `heard_as`, plan: `voice_check.heard`)
@@ -55,7 +57,8 @@ Never a full remake for this.
 
 For the product ending alone, the story is untouched, so there is no plan file, idea search, 4b or 4c. Do this: fill the brief; check the original for
 jokes that now read as claims; make the ending; watch it once with sound; then the viewer test (54, 60, 68 "No", 72 and 73b right), the same-maker check
-(the ending is the only difference allowed) and the marketing review. Read the answers by hand against those rules. Anything that touches the story itself is an
+(the ending is the only difference allowed) and the marketing review (take the plan out of its prompt, "no plan" where a
+question needs one; 96 and 97 must be "Yes"). Read the answers by hand against those rules. Anything that touches the story itself is an
 ordinary edit: REMAKES.md and the full gate.
 
 ## How sure are we

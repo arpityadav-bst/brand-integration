@@ -14,6 +14,15 @@ def filled(v):
     return v not in (None, "", [], {})
 
 
+def clean_review(doc, gate):
+    """Answers and recap as text, so a wrongly shaped file gives a FAIL line instead of a crash."""
+    ok = isinstance(doc, dict) and isinstance(doc.get("answers"), dict)
+    gate(ok, "review: the file is {answers: {question: text}}")
+    ans = doc["answers"] if ok else {}
+    recap = doc.get("recap") if isinstance(doc, dict) else None
+    return {"recap": recap if isinstance(recap, str) else "", "answers": {k: v if isinstance(v, str) else "" for k, v in ans.items()}}
+
+
 def check_review(doc, first, last, gate, report, must_no=(), must_yes=(), recall=None, brief=None):
     ans = doc.get("answers", {})
     missing = [str(q) for q in range(first, last + 1) if not filled(ans.get(str(q)))]

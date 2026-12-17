@@ -7,7 +7,7 @@ A clever opening that loses them has failed. The opening you already have is the
 
 ## Steps
 0. **Does it need a new one?** One fresh reader scores the first 10 s as it is (text check below). A strong claim or question that scores
-   7 or more: keep those seconds, and let the brand sit in the set, or come in right after them (the gate then warns instead of failing the anchor; a late anchor is the price of a strong hook). "Leave it alone" is always an allowed answer.
+   7 or more: keep those seconds, and let the brand sit in the set, or come in right after them, by 10 s (the gate then warns instead of failing the anchor; a late anchor is the price of a strong hook). "Leave it alone" is always an allowed answer.
    Otherwise go on.
 1. **Ideas.** The three minds of IDEAS.md, fresh, get the ending and the first 10 s. Two openings each, or "leave it".
 2. **Would you stay? Text check.** One fresh reader gets the first 10 s of every option, **the current opening hidden among them**. No ending, no
