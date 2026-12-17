@@ -15,15 +15,19 @@ import os
 import re
 import sys
 
+from idea_checks import check_idea
 from plan_shape import name_re, norm, valid_types
+from remake_checks import check_remake, check_weave, count_card_claims
 from screen_checks import check_screens
 from turn_checks import ad_mentions, check_claims, check_turn
+from version_checks import check_versions
 
 EM_DASH = chr(0x2014)
 URL_RE = re.compile(r"https?://|www\.|\b[\w-]+\.(com|ai|org|net|io|co|app|in|us|uk)\b", re.I)
 PITCH_RE = re.compile("[$\u00a3\u20ac\u20b9]\\s?\\d|\\brs\\.?\\s?\\d|\\d+\\s?% off|\\bdiscount|link in bio|promo code|"
                       "coupon|\\bon sale\\b|\\bsale (?:ends|price)", re.I)
-WEB_RE = re.compile(r"(https?://)?(www\.)?[\w-]+(\.[\w-]+)+/?\S*", re.I)
+WEB_RE = re.compile(r"(https?://)?(www\.)?[\w-]+(\.[\w-]+)*\.[a-z]{2,}(/\S*)?", re.I)
+URL_TAIL = re.compile(r"\s*[|,:]?\s+(?:https?://)?(?:www\.)?[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?:/\S*)?$", re.I)
 TURN_GATE = 0.60      # the turn must come by 60% of runtime
 TURN_IDEAL = (0.35, 0.55)
 LEVELS = {1: "in the set", 2: "a prop", 3: "the plot device", 4: "a character"}
@@ -98,7 +102,8 @@ def check_plan(p, b):
     # Anchor: seen early
     fs = anchor.get("first_seen_s")
     gate(filled(anchor.get("asset")) and fs is not None and fs <= hook,
-         f"anchor: '{anchor.get('asset', '')}' seen at {fs} s, inside the hook (by {hook} s)")
+         f"anchor: '{anchor.get('asset', '')}' seen at {fs} s, inside the hook (by {hook} s)",
+         warn_only=p.get("format") == "audio mention")
     gate(anchor.get("addressed_in_hook") is False, "anchor: not addressed inside the hook")
 
     # Name: said late, never inside the hook
@@ -110,7 +115,8 @@ def check_plan(p, b):
     ts = turn.get("at_s")
     if ts is not None and dur:
         frac = ts / dur
-        gate(frac <= TURN_GATE and ts >= hook, f"turn: at {ts} s ({frac:.0%} of runtime), gate is by {TURN_GATE:.0%}")
+        gate(frac <= TURN_GATE and ts >= hook, f"turn: at {ts} s ({frac:.0%} of runtime), gate is by {TURN_GATE:.0%}",
+             warn_only=bool(p.get("source_video")) and ts >= hook)
         if not TURN_IDEAL[0] <= frac <= TURN_IDEAL[1]:
             report("WARN", f"turn: {frac:.0%} is outside the ideal {TURN_IDEAL[0]:.0%} to {TURN_IDEAL[1]:.0%}")
     else:
@@ -123,21 +129,17 @@ def check_plan(p, b):
     # Payoff and echo
     role = payoff.get("brand_role")
     need_role = ("caused",) if (level or 0) >= 3 else ("caused", "present")
-    gate(role in need_role, f"payoff: brand role is '{role}' (level {level} needs {' or '.join(need_role)})")
+    audio = p.get("format") == "audio mention"
+    gate(audio or role in need_role, f"payoff: brand role is '{role}' (level {level} needs {' or '.join(need_role)})")
     ps = payoff.get("at_s")
     gate(ps > ts, f"payoff: at {ps} s, after the turn ({ts} s)")
     es = echo.get("at_s")
     story_end = (p.get("end_card") or {}).get("at_s") or dur
-    gate(filled(echo.get("what")) and es >= max(ts, ps) and es >= 0.85 * story_end and es < story_end,
+    gate(audio or filled(echo.get("what")) and es >= max(ts, ps) and es >= 0.85 * story_end and es < story_end,
          f"echo: at {es} s, after the payoff and in the last 15% of the story (before the end card at {story_end} s)")
 
-    # Swap test
-    swap = p.get("swap_test", {})
-    gate(filled(swap.get("why")), "swap test: answered with a reason")
-    if (level or 0) >= 3:
-        gate(swap.get("replaceable") is False, "swap test: product cannot be swapped out at level 3 or 4")
-    elif swap.get("replaceable"):
-        report("WARN", "swap test: any product could take this place; consider a deeper level")
+    check_idea(p, gate, report)
+    check_versions(p, gate, report)
 
     # Beats: cover the runtime, never pause the story for the brand, no brand focus in the hook
     beats = sorted(p.get("beats", []), key=lambda x: x.get("start_s", 0))
@@ -176,7 +178,7 @@ def check_plan(p, b):
     bad = [c for c in (p.get("claims") or []) if norm(c) not in allowed]
     gate(not bad, "claims: every listed claim is in the brief's provable_claims" + (f" (not proven: {bad})" if bad else ""))
     card = (p.get("end_card") or {}).get("text") or ""
-    card_lines = [s.strip(" .!?") for s in re.split(r"(?<=[.!?])\s+|\n", card)]
+    card_lines = [URL_TAIL.sub("", s).strip(" .!?|,:") for s in re.split(r"(?<=[.!?])\s+|\n", card)]
     card_lines = [s for s in card_lines if norm(s) and not WEB_RE.fullmatch(s.strip())
                   and (not brand_re or brand_re.sub("", s).strip(" ,:.!?"))]
     loose = [s.strip() for s in card_lines if norm(s) not in allowed]
@@ -195,12 +197,15 @@ def check_plan(p, b):
     # Copy rules
     copy = f"{p.get('title', '')} {p.get('description', '')}"
     gate(not URL_RE.search(copy), "copy: no URL in the title or description")
+    gate(not (brand_re and brand_re.search(str(p.get("title", "")))), "copy: no brand name in the title")
     text = " ".join(strings(p)).lower()
     hits = [t for t in b.get("no_go", []) if t and t.lower() in text]
     if hits:
         report("WARN", f"no-go: plan mentions {hits}; check it is not shown the way the brand forbids")
     check_screens(p, gate, report)
     check_turn(p, gate, report)
+    check_weave(p, count_card_claims(card, allowed), gate, report)
+    check_remake(p, gate, report)
     return {"anchor": fs, "turn": ts, "name": ns, "echo": es}
 
 
@@ -259,6 +264,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("plan")
     ap.add_argument("--brief", required=True)
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap.add_argument("--retention")
     ap.add_argument("--viewer")
     ap.add_argument("--marketing")

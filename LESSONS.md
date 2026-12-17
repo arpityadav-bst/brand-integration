@@ -3,9 +3,52 @@
 One entry per lesson, newest first: date, what happened (with numbers where they exist), and the rule
 or file it changed. A lesson that changes nothing says why.
 
+## 2026-12-17: new videos, checking ourselves, pace
+- The designer asked: does it work from a scout's notes and a script, not only a finished video? It half did. Added `NEW-VIDEOS.md` (recipe, locked
+  and free parts), `BETTER.md` (given version against ours, blind, then a third from the best of both), `PACE.md` (their note: things change
+  fast, no pause) and `scripts/version_checks.py`. A blind reader found 10 clashes with older rules; all fixed.
+- First test, a scouted script for a survival game: ours beat the given script 3 to 0, the third version beat ours 3 to 0.
+- What won: things planted in the first 3 s (a star, a red hat, a lunchbox) and paid off at the end. What lost: a roll call of three
+  jokes in the middle, and a payoff resting on a photo people would miss. Both rounds found faults the writer did not see.
+- Open: the story can need the brand's rule while its name is still swappable. The judges are asked about it every time now.
+
+## 2026-12-17: the skill had no step that finds an idea
+- The designer saw the dog's age edit and said it only labels a character, nothing clever. Correct: every rule was about not feeling
+  like an ad, and the gate passed a plan that said openly that another sitting service could take the brand's place.
+- Added `knowledge/IDEAS.md` (read the video, read the brand, three minds, kill round, jury), step 2b, `scripts/idea_checks.py`. A
+  swappable brand now fails at every level. Old lines that pushed fact videos to labels and mentions were removed.
+- First run, four posted videos, 24 ideas from three agents, 14 put to a fresh jury with the old label version hidden among them: the
+  label scored 2 of 10, the best idea per video 8, 8, 7 and 9. One AI jury, read as text; nothing has been made or posted.
+- Two minds that never met found the same trick twice, so a good pun is not proof of a good idea: one of those scored 5, the other 4.
+- Colour and shape tricks came last everywhere; a character wanting something came first.
+
+## 2026-12-17: first edit of a posted video (a dog fact Short for a pet-sitter app, audio mention)
+- Better than the posted version on three counts: the blind viewer of the original left at 44 s ("turned into a pet sitter
+  ad"), both viewers of the edit watched to the end; all recalled the name; the final same-maker check preferred the edit.
+- Still fails q60 after the one fix round, so by the rule it does not ship. Cause both times: the name sat inside a number
+  ("this twelve year old, with his [brand]") and nothing said what it is. A hop by the dog on that line did not help.
+- Working rule, one case only, not yet a gate: in a fact video do not put the name inside a fact. Put it where the subject
+  needs the product, in a line that says what it is for, and let the early tag do the "seen early" part.
+- Editing a finished file works: reuse the video's own letters and props, keep untouched pixels untouched, look at every
+  frame where something enters, leaves or wipes (the testers found a sliver and a lifted floor line we had missed).
+- Changed: replaced by the entry above; the re-plan was dropped because it was still a label.
+
+## 2026-12-17: research sweep, existing videos first, three formats
+- Why: two reworks had new art and new characters, so their scores mixed the look with the brand. The product lead then asked for the brand to go
+  into existing videos ("better not worse") and for the ways of adding a brand to be written down.
+- Looked at about 25 searches of public skills and some 20 studies and reports (`knowledge/EVIDENCE.md`, with what was only read as a summary).
+- Added: `FORMATS.md` (in the story, audio mention, creator style), `REMAKES.md` (edit first, patch, remake last; keep the style; find
+  the slot; better, not worse), `EVIDENCE.md`, glimpses of about 1 s, one message, the name-off test, the real doubt, a sound for the
+  product, a same-maker check.
+- Removed or reversed: the product popping in on its spoken word; the product alone and large mid-screen; two claims on the end card; the
+  owner defending the product; the brand name in the title; logos laid over the story.
+- Checker: new checks for format, message, name-off test and existing videos; fixed five holes a blind reader found (voice-over or
+  missing speaker, closing lines, "No, the whole video was an ad", "#1", brand plus web address on one line).
+- Not proven: audio mention and creator style have had no blind viewer test; no version has been posted against its original.
+
 ## 2026-12-15: learnings from two other video skills merged in (an explainer reel skill and a diorama render skill)
 - 135 learnings from two video sessions (an explainer reel skill and a diorama skill with five brand dry
-  runs) were sorted against this skill: `proposals/2026-12-15-learnings-from-video-sessions.md`.
+  runs) were sorted against this skill.
 - Overlap settled: this skill owns the brand plan whenever a brand is named; the render skill renders it.
   With a brand, our turn window (35% to 55%) wins over a render skill's own engagement rule; one naming
   rule for both skills; reviews run once with one fix round (usage cost, Dec 2026).

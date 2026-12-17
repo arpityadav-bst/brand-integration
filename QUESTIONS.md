@@ -72,7 +72,7 @@ Four seats, 25 questions each. Every question is there to decide something in th
 
 **Our role in the story**
 36. What is our role: in the set, a prop, the plot turn, or a character? → integration level
-37. Does the story need us, or could you swap in any product? → test: if swapping is easy, go one level deeper
+37. Does the story need us, or could you swap in any product? → test: if a rival fits, the idea is dead: back to IDEAS.md
 38. Is the product shown working, or just shown? → action beats product
 39. Does the character people love end up using us? → brand sits with the hero
 40. What did you change in the original story to fit us, and why? → change log in the plan

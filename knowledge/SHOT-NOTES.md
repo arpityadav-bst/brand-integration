@@ -9,16 +9,19 @@ note still names them so nothing is left to memory.
 - In the set from the first seconds: off-centre, not named, not looked at, not lit as a pack shot.
 
 ## The product at the turn, name and payoff
-- Appears on its own word: 0 to 3 frames before it, with a quick pop, never before it is mentioned.
+- Was already in the scene. It never pops in from nowhere or appears on its spoken word.
 - Is used: a hand on it, doing the thing the line says. Floating products and self-placing parts read as wrong.
-- Is big: 30% to 70% of the frame, on the middle third, never a speck, never cut by the frame edge, never
-  so close it stops reading as itself.
+- Reads on a phone without being put on display: the product and the hand or face using it share the frame,
+  together filling 30% to 70% of it, the product a little off-centre. Never a speck, never cut by the frame
+  edge, never alone in the middle (it reads as a product shot).
 - Contrasts with the set: a product the colour of the table vanishes.
 - Stays the same in every shot (model, colour, size).
 - Its change is big enough to see and held about 1 s.
 
 ## Logos, labels, captions
-- Logos and labels come only from the brand's files, as overlays or flat decals; never drawn by a model.
+- Logos and labels come only from the brand's files, never drawn by a model, and sit on an object in the
+  scene, following its angle and movement. The only one laid over the picture is the end card's.
+- Outside the turn, a readable mark is on screen about 1 s at a time (PRINCIPLES.md, "Glimpses, not displays").
 - A logo or sign in a lit 3D scene has an unlit face, or it turns grey and unreadable.
 - The render waits until every logo and texture has loaded (one test showed a blank plate, another a
   pale flash in the hook).
@@ -29,7 +32,7 @@ note still names them so nothing is left to memory.
 - Exact product names on screen; metaphors belong in the voice, with "like".
 
 ## Camera and pacing at the brand beats
-- No hold longer than 3 s; framing changes often, by camera moves more than hard cuts. Two cuts in one
+- No hold longer than 3 s (a payoff that keeps moving is not a hold, PACE.md); framing changes often, by camera moves more than hard cuts. Two cuts in one
   second read as a stutter.
 - Push in to the turn; no empty cutaways (nobody in shot) near it.
 - The hero never leaves the screen while the voice talks about it.
@@ -37,13 +40,14 @@ note still names them so nothing is left to memory.
 ## End card
 - Starts about 0.65 s after the last word and holds at least 2.5 s over a moving frame (a card up for
   about 1 s failed a marketing review; the gate warns under 2.5 s).
-- The brand name, the web address and at most 2 provable claims, word for word; never over an actor, the product or the last caption; on
+- The brand name, the web address and at most one provable claim, word for word; never over an actor, the product or the last caption; on
   one shot only (jumping between two shots reads as a stutter).
 
 ## Sound and voice
 - Mix to -14 LUFS (a first mix came out at -23); music about 18 dB under the voice and ducked.
-- A whoosh on camera moves, a soft thud on the turn, a lift in the music at the payoff. A short brand
-  sound on the product's action, the same every time, if the brand has one.
+- A whoosh on camera moves, a soft thud on the turn, a lift in the music at the payoff. One short
+  sound belongs to the product: soft under the anchor, clear at the turn, the same in every video. It should
+  sound like the object (a click, a hum, a chime), not a jingle.
 - Lock picture timing before the sound, and the script before any paid voice.
 - If text-to-speech mispronounces the brand, respell it in the voice file only; the plan's `spoken`
   and the captions keep the real spelling, so the gate still sees the name.

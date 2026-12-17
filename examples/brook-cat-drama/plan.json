@@ -1,205 +1,340 @@
 {
- "brand": "Brook",
- "story_source": "AI 3D cat family drama, examples/brook-cat-drama/story-in.md",
- "title": "Who flooded the kitchen? 🐾",
- "description": "A story. Characters are AI-generated. #cats #catsofyoutube #pets #funnyanimals",
- "duration_s": 46,
- "hook_end_s": 3,
- "level": 3,
- "level_reason": "The fountain's weighted base and flowing water solve the story's own problem (the splashing dog); max_level 4 was allowed but the cast already has a star, the kitten, and a talking fountain would upstage it",
- "pattern": "1. Character story",
- "anchor": {
-  "asset": "Unopened brook-blue Brook box on the kitchen counter, back left, logo three-quarters turned",
-  "first_seen_s": 0,
-  "addressed_in_hook": false
- },
- "turn": {
-  "at_s": 22,
-  "what": "The box tips over, the fountain rolls out and switches on; the dog freezes, fascinated by the flowing water, and drinks instead of splashing",
-  "carried_by": "action"
- },
- "first_named": {
-  "at_s": 23,
-  "how": "The Brook label faces the camera for one second as the fountain rolls to a stop"
- },
- "payoff": {
-  "at_s": 34,
-  "brand_role": "caused",
-  "what": "Morning: the floor is dry because the weighted fountain resisted the dog's paws; the kitten is proven innocent"
- },
- "echo": {
-  "at_s": 41,
-  "what": "The kitten drinks from the fountain where the steel bowl used to be; the last frame matches the opening angle with the fountain where the tipped bowl was, so the loop cuts from the fountain straight back to the box on the counter"
- },
- "end_card": {
-  "at_s": 44,
-  "text": "Brook. Weighted base resists tipping.",
-  "in_world": true
- },
- "swap_test": {
-  "replaceable": false,
-  "why": "The story turns on two things only this product does: water that moves (which distracts the dog) and a weighted base that resists tipping (which keeps the floor dry). A generic bowl would be splashed again."
- },
- "beats": [
-  {
-   "start_s": 0,
-   "end_s": 3,
-   "story": "Flooded kitchen, tipped steel bowl, Mom gasps, kitten in the puddle",
-   "brand": "Brook box on the counter in the background",
-   "brand_focus": false,
-   "story_moves": true,
-   "spoken": "Again?!",
-   "shot_note": "Box back left on the counter, behind the kitten, in the focus plane, never centred, logo three-quarters turned",
-   "caption": "",
-   "speaker": "Mom"
+  "brand": "Brook",
+  "origin": "script",
+  "version": "The hypnotised dog, with the paw tap",
+  "scout": null,
+  "source_video": null,
+  "comparisons": [
+    {
+      "stage": "script",
+      "champion": "Who flooded the kitchen (as handed over)",
+      "challenger": "The hypnotised dog",
+      "winner": "The hypnotised dog",
+      "judges": [
+        {
+          "read_first": "Who flooded the kitchen (as handed over)",
+          "pick": "The hypnotised dog"
+        },
+        {
+          "read_first": "The hypnotised dog",
+          "pick": "The hypnotised dog"
+        },
+        {
+          "read_first": "The hypnotised dog",
+          "pick": "Who flooded the kitchen (as handed over)"
+        }
+      ],
+      "kept_from_loser": "Mom's gasp as the very first sound"
+    },
+    {
+      "stage": "script",
+      "champion": "The hypnotised dog",
+      "challenger": "The hypnotised dog, with the paw tap",
+      "winner": "The hypnotised dog, with the paw tap",
+      "judges": [
+        {
+          "read_first": "The hypnotised dog",
+          "pick": "The hypnotised dog, with the paw tap"
+        },
+        {
+          "read_first": "The hypnotised dog, with the paw tap",
+          "pick": "The hypnotised dog, with the paw tap"
+        },
+        {
+          "read_first": "The hypnotised dog, with the paw tap",
+          "pick": "The hypnotised dog, with the paw tap"
+        }
+      ],
+      "kept_from_loser": "Nothing, it was the same story with fewer beats"
+    }
+  ],
+  "story_source": "AI 3D cat family drama, examples/brook-cat-drama/story-in.md",
+  "title": "Who flooded the kitchen? 🐾",
+  "description": "A story. Characters are AI-generated. #cats #catsofyoutube #pets #funnyanimals",
+  "duration_s": 46,
+  "hook_end_s": 3,
+  "format": "in story",
+  "level": 3,
+  "level_reason": "The fountain's weighted base and flowing water solve the story's own problem (the splashing dog); max_level 4 was allowed but the cast already has a star, the kitten, and a talking fountain would upstage it",
+  "pattern": "1. Character story",
+  "message": "It's a water fountain the dog can't tip over.",
+  "idea": {
+    "video_type": "character story",
+    "engine": "Who flooded the kitchen?",
+    "open_door": "The dog splashes every bowl it meets",
+    "brand_only_truths": [
+      "It is the only fountain with a weighted base (true in this made-up example)",
+      "Its ring glows brook blue the second the water moves",
+      "It is named after a small stream"
+    ],
+    "stands_on": "It is the only fountain with a weighted base (true in this made-up example)",
+    "retell": "The dog who floods the kitchen every night gets hypnotised by a Brook and forgets to splash",
+    "feeling": {
+      "what": "laugh, then relief for the kitten",
+      "at_s": 22
+    },
+    "swap_rival": "PawStream, a made-up rival fountain with a light plastic base",
+    "swap_breaks": "The dog paws at the water, tips it over, and the kitchen floods again, so the kitten is never cleared",
+    "delete_loses": "The dog freezing mid-splash, and the kitten's proof of innocence",
+    "banned_obvious": [
+      "The owner buys a fountain",
+      "The cat drinks and looks happy",
+      "Before and after of a wet floor"
+    ],
+    "minds": {
+      "smart": "The dog splashes because still water is boring",
+      "clever": "The hiding place is the solution",
+      "crazy": "The dog is hypnotised by a tiny stream"
+    },
+    "jury": {
+      "ranking": [
+        "The hypnotised dog",
+        "The box was the answer all along",
+        "The kitten goes to court"
+      ],
+      "chosen": "The hypnotised dog"
+    }
   },
-  {
-   "start_s": 3,
-   "end_s": 10,
-   "story": "Mom blames the kitten and sends it to the corner",
-   "brand": "Box still on the counter in the wide shot",
-   "brand_focus": false,
-   "story_moves": true,
-   "spoken": "Straight to your corner.",
-   "shot_note": "Keep the box in the wide; no cut to it",
-   "caption": "",
-   "speaker": "Mom"
+  "anchor": {
+    "asset": "Unopened brook-blue Brook box on the kitchen counter, back left, logo three-quarters turned",
+    "first_seen_s": 0,
+    "addressed_in_hook": false
   },
-  {
-   "start_s": 10,
-   "end_s": 18,
-   "story": "Night: the kitten climbs the counter, nudges the Brook box down to the floor and hides behind it, facing the bowl",
-   "brand": "The box becomes the kitten's hiding spot",
-   "brand_focus": false,
-   "story_moves": true,
-   "spoken": "",
-   "shot_note": "Kitten peeks over the box top; box side with no logo faces camera",
-   "caption": ""
+  "turn": {
+    "at_s": 22,
+    "what": "The box tips over, the fountain rolls out and switches on; the dog freezes, fascinated by the flowing water, and drinks instead of splashing",
+    "carried_by": "action"
   },
-  {
-   "start_s": 18,
-   "end_s": 22,
-   "story": "The dog tiptoes in and paws the steel bowl; water sprays; the kitten jumps and knocks the box over",
-   "brand": "Box tips",
-   "brand_focus": false,
-   "story_moves": true,
-   "spoken": "",
-   "shot_note": "Splash in slow motion, box falls in the foreground",
-   "caption": ""
+  "first_named": {
+    "at_s": 23,
+    "how": "The Brook label faces the camera for one second as the fountain rolls to a stop"
   },
-  {
-   "start_s": 22,
-   "end_s": 25,
-   "story": "The box tips, the fountain rolls out, the kitten's paw hits the button and it glows; the Brook label faces camera for one second at 23 s",
-   "brand": "Turn and first name: label faces camera for one second at 23 s",
-   "brand_focus": true,
-   "story_moves": true,
-   "spoken": "",
-   "shot_note": "Glowing ring lights up the dog's face; soft trickle sound; label readable on a phone for a full second",
-   "caption": ""
+  "payoff": {
+    "at_s": 34,
+    "brand_role": "caused",
+    "what": "Morning: the floor is dry because the weighted fountain resisted the dog's paws; the kitten is proven innocent"
   },
-  {
-   "start_s": 25,
-   "end_s": 27,
-   "story": "The water starts to flow; the dog freezes, fascinated, and sniffs it",
-   "brand": "",
-   "brand_focus": false,
-   "story_moves": true,
-   "spoken": "",
-   "shot_note": "Close on the dog's face lit by the glow",
-   "caption": ""
+  "echo": {
+    "at_s": 41,
+    "what": "The kitten drinks from the fountain where the steel bowl used to be; the last frame matches the opening angle with the fountain where the tipped bowl was, so the loop cuts from the fountain straight back to the box on the counter"
   },
-  {
-   "start_s": 27,
-   "end_s": 30,
-   "story": "The dog paws the fountain twice; it stays where it is",
-   "brand": "Weighted base resisting the paws, shown not said",
-   "brand_focus": true,
-   "story_moves": true,
-   "spoken": "",
-   "shot_note": "Two paw swipes, fountain stays put, water keeps flowing",
-   "caption": ""
+  "end_card": {
+    "at_s": 43.5,
+    "text": "Brook. Weighted base resists tipping.",
+    "in_world": true
   },
-  {
-   "start_s": 30,
-   "end_s": 34,
-   "story": "He gives up and drinks, tail wagging",
-   "brand": "",
-   "brand_focus": false,
-   "story_moves": true,
-   "spoken": "",
-   "shot_note": "Medium shot, the fountain in the corner of frame",
-   "caption": ""
+  "swap_test": {
+    "replaceable": false,
+    "why": "The story turns on two things only this product does: water that moves (which distracts the dog) and a weighted base that resists tipping (which keeps the floor dry). A generic bowl would be splashed again."
   },
-  {
-   "start_s": 34,
-   "end_s": 41,
-   "story": "Morning: dry floor, the dog asleep beside the fountain; Mom understands and hugs the kitten",
-   "brand": "Payoff with the fountain in shot",
-   "brand_focus": false,
-   "story_moves": true,
-   "spoken": "Did the Brook do that?",
-   "shot_note": "Mom says the line while nosing the empty box aside; fountain in the middle ground, not centred",
-   "caption": "",
-   "speaker": "Mom"
+  "name_off_test": {
+    "good_story": true,
+    "why": "Who flooded the kitchen, and the kitten being cleared, works with a plain blue fountain and no label; the label only tells you which one it is"
   },
-  {
-   "start_s": 41,
-   "end_s": 46,
-   "story": "The kitten drinks from the fountain and looks at the camera; end card",
-   "brand": "Echo, then end card",
-   "brand_focus": false,
-   "story_moves": true,
-   "spoken": "",
-   "shot_note": "Match the opening angle; end card from 44 s: the Brook lockup over the last story frame",
-   "caption": ""
-  }
- ],
- "claims": [
-  "Weighted base resists tipping",
-  "Flowing water encourages pets to drink"
- ],
- "changes_to_story": [
-  {
-   "what": "The kitten hides behind the Brook box instead of the bin",
-   "why": "Plants the product in the middle of the story without anyone looking at it"
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 3,
+      "story": "Flooded kitchen, tipped steel bowl, Mom gasps, kitten in the puddle",
+      "brand": "Brook box on the counter in the background",
+      "brand_focus": false,
+      "story_moves": true,
+      "spoken": "Again?!",
+      "shot_note": "Box back left on the counter, behind the kitten, in the focus plane, never centred, logo three-quarters turned",
+      "caption": "",
+      "speaker": "Mom",
+      "changes_s": [
+        0,
+        1.5
+      ]
+    },
+    {
+      "start_s": 3,
+      "end_s": 10,
+      "story": "Mom blames the kitten and sends it to the corner",
+      "brand": "",
+      "brand_focus": false,
+      "story_moves": true,
+      "spoken": "Straight to your corner.",
+      "shot_note": "Keep the box in the wide; no cut to it",
+      "caption": "",
+      "speaker": "Mom",
+      "changes_s": [
+        3,
+        5.5,
+        8
+      ]
+    },
+    {
+      "start_s": 10,
+      "end_s": 18,
+      "story": "Night: the kitten climbs the counter, nudges the Brook box down to the floor and hides behind it, facing the bowl",
+      "brand": "The box becomes the kitten's hiding spot",
+      "brand_focus": false,
+      "story_moves": true,
+      "spoken": "",
+      "shot_note": "Kitten peeks over the box top; box side with no logo faces camera",
+      "caption": "",
+      "changes_s": [
+        10,
+        12.5,
+        15
+      ]
+    },
+    {
+      "start_s": 18,
+      "end_s": 22,
+      "story": "The dog tiptoes in and paws the steel bowl; water sprays; the kitten jumps and knocks the box over",
+      "brand": "Box tips",
+      "brand_focus": false,
+      "story_moves": true,
+      "spoken": "",
+      "shot_note": "Splash in slow motion, box falls in the foreground",
+      "caption": "",
+      "changes_s": [
+        18,
+        20,
+        21.5
+      ]
+    },
+    {
+      "start_s": 22,
+      "end_s": 25,
+      "story": "The box tips, the fountain rolls out, the kitten's paw hits the button and it glows; the Brook label faces camera for one second at 23 s",
+      "brand": "Turn and first name: label faces camera for one second at 23 s",
+      "brand_focus": true,
+      "story_moves": true,
+      "spoken": "",
+      "shot_note": "Glowing ring lights up the dog's face; soft trickle sound; label readable on a phone for a full second",
+      "caption": "",
+      "changes_s": [
+        22,
+        23.5
+      ]
+    },
+    {
+      "start_s": 25,
+      "end_s": 27,
+      "story": "The water starts to flow; the dog freezes, fascinated, and sniffs it",
+      "brand": "",
+      "brand_focus": false,
+      "story_moves": true,
+      "spoken": "",
+      "shot_note": "Close on the dog's face lit by the glow",
+      "caption": "",
+      "changes_s": [
+        25,
+        26
+      ]
+    },
+    {
+      "start_s": 27,
+      "end_s": 30,
+      "story": "The dog paws the fountain twice; it stays where it is",
+      "brand": "Weighted base resisting the paws, shown not said",
+      "brand_focus": true,
+      "story_moves": true,
+      "spoken": "",
+      "shot_note": "Two paw swipes, fountain stays put, water keeps flowing",
+      "caption": "",
+      "changes_s": [
+        27,
+        28.5
+      ]
+    },
+    {
+      "start_s": 30,
+      "end_s": 34,
+      "story": "He gives up and drinks, tail wagging",
+      "brand": "",
+      "brand_focus": false,
+      "story_moves": true,
+      "spoken": "",
+      "shot_note": "Medium shot, the fountain in the corner of frame",
+      "caption": "",
+      "changes_s": [
+        30,
+        32
+      ]
+    },
+    {
+      "start_s": 34,
+      "end_s": 41,
+      "story": "Morning: dry floor, the dog asleep beside the fountain; Mom understands and hugs the kitten",
+      "brand": "Payoff with the fountain in shot",
+      "brand_focus": false,
+      "story_moves": true,
+      "spoken": "Did the Brook do that?",
+      "shot_note": "Mom says the line while nosing the empty box aside; fountain in the middle ground, not centred",
+      "caption": "",
+      "speaker": "Mom",
+      "changes_s": [
+        34,
+        37
+      ],
+      "hold": "The hug: the kitten is forgiven, so the story finally breathes"
+    },
+    {
+      "start_s": 41,
+      "end_s": 46,
+      "story": "The kitten drinks from the fountain and looks at the camera; end card",
+      "brand": "Echo, then end card",
+      "brand_focus": false,
+      "story_moves": true,
+      "spoken": "",
+      "shot_note": "Match the opening angle; end card from 43.5 s: the Brook lockup over the last story frame",
+      "caption": "",
+      "changes_s": [
+        41,
+        43
+      ]
+    }
+  ],
+  "claims": [
+    "Weighted base resists tipping",
+    "Flowing water encourages pets to drink"
+  ],
+  "changes_to_story": [
+    {
+      "what": "The kitten hides behind the Brook box instead of the bin",
+      "why": "Plants the product in the middle of the story without anyone looking at it"
+    },
+    {
+      "what": "The dog is stopped by the fountain, not caught by the family",
+      "why": "The product's real benefit becomes the reason the story resolves"
+    },
+    {
+      "what": "The splash tray ending is replaced by the dog asleep beside the fountain",
+      "why": "The payoff lands on the product and keeps the warm ending"
+    }
+  ],
+  "comment_bait": "Which of your pets is the real culprit?",
+  "answers": {
+    "26": "At 0 s, the box is on the counter in the opening shot",
+    "27": "Everyone who sees the opening frame, so close to all viewers; no retention curve yet",
+    "28": "Written at 23 s (label), said once at 35 s",
+    "29": "The box or the fountain is part of the set in most shots, but the logo or label is only readable three times before the end card: turned away in the opening, held for one second at 23 s, and small in the morning shot",
+    "30": "The label is held for one full second at close-up size",
+    "31": "No: nobody names, praises or shows off the product before 22 s; the kitten only uses the box as a hiding place, and the blind viewer test checks it",
+    "32": "The flooded kitchen and the blamed kitten; it is a mystery first",
+    "33": "It keeps moving; every brand beat is also a story beat",
+    "34": "Yes, the whole turn is visual: glow, flow, the dog freezing",
+    "35": "Yes, the product explains itself by what it does",
+    "36": "Level 3, the plot device",
+    "37": "No, only moving water and a weighted base resolve this story",
+    "38": "Shown working: flowing water and a base that will not tip",
+    "39": "Yes, the kitten, who also drinks from it in the last shot",
+    "40": "Three changes, listed in changes_to_story with reasons",
+    "41": "They saw the blue box in a cosy kitchen; no name yet",
+    "42": "On us: the dry floor happens because of the fountain",
+    "43": "The label at the turn, the spoken line at 35 s and the end card guard against it",
+    "44": "Which pet is the real culprit; some will name the fountain",
+    "45": "Pet water bowls are usually sold with product demos; this is a story",
+    "46": "Yes, a 25.5 s cut from 18 s to 43.5 s keeps the turn, name and payoff",
+    "47": "The blue box or fountain appears in shot 1 of every episode",
+    "48": "Swap the culprit and the pet each time: a parrot, a puppy, a raccoon at the door",
+    "49": "Hold the label longer and move the spoken name to the turn",
+    "50": "Brand mentions in the comments and searches for the name"
   },
-  {
-   "what": "The dog is stopped by the fountain, not caught by the family",
-   "why": "The product's real benefit becomes the reason the story resolves"
-  },
-  {
-   "what": "The splash tray ending is replaced by the dog asleep beside the fountain",
-   "why": "The payoff lands on the product and keeps the warm ending"
-  }
- ],
- "comment_bait": "Which of your pets is the real culprit?",
- "answers": {
-  "26": "At 0 s, the box is on the counter in the opening shot",
-  "27": "Everyone who sees the opening frame, so close to all viewers; no retention curve yet",
-  "28": "Written at 23 s (label), said once at 35 s",
-  "29": "In shot in 7 of 8 beats, about 40 s in total; addressed only in two beats, both while the story moves",
-  "30": "The label is held for one full second at close-up size",
-  "31": "No: nobody names, praises or shows off the product before 22 s; the kitten only uses the box as a hiding place, and the blind viewer test checks it",
-  "32": "The flooded kitchen and the blamed kitten; it is a mystery first",
-  "33": "It keeps moving; every brand beat is also a story beat",
-  "34": "Yes, the whole turn is visual: glow, flow, the dog freezing",
-  "35": "Yes, the product explains itself by what it does",
-  "36": "Level 3, the plot device",
-  "37": "No, only moving water and a weighted base resolve this story",
-  "38": "Shown working: flowing water and a base that will not tip",
-  "39": "Yes, the kitten, who also drinks from it in the last shot",
-  "40": "Three changes, listed in changes_to_story with reasons",
-  "41": "They saw the blue box in a cosy kitchen; no name yet",
-  "42": "On us: the dry floor happens because of the fountain",
-  "43": "The label at the turn, the spoken line at 35 s and the end card guard against it",
-  "44": "Which pet is the real culprit; some will name the fountain",
-  "45": "Pet water bowls are usually sold with product demos; this is a story",
-  "46": "Yes, a 25 s cut from 18 s to 43 s keeps the turn, name and payoff",
-  "47": "The blue box or fountain appears in shot 1 of every episode",
-  "48": "Swap the culprit and the pet each time: a parrot, a puppy, a raccoon at the door",
-  "49": "Hold the label longer and move the spoken name to the turn",
-  "50": "Brand mentions in the comments and searches for the name"
- },
- "real_screens": []
+  "real_screens": []
 }

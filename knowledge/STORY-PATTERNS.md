@@ -20,9 +20,11 @@ in the first second, catches it working, sides with it.
 - **Anchor:** the product is the thing being accused, so it is in shot from frame 1. It is the
   subject of suspicion, not of praise, which is why it does not read as an ad. It is not named in
   the hook ("that thing", "your PC"), so the beat has no brand focus.
+- **The accusation is the buyer's real worry** (it wastes power, it is spying, it is a toy), from someone with a fair
+  reason to say it, and what they catch answers exactly that.
 - **Turn:** the outsider catches it doing its job.
-- **Name:** the outsider reads it off the product, or the owner says it while defending it.
-- **Echo:** the outsider now uses it, or defends it to the next doubter.
+- **Name:** the outsider reads it off the product, or someone says it while reacting to what it just did.
+- **Echo:** the outsider is now using it. Nobody argues for it.
 
 ## 3. Escalation gag (each beat bigger than the last)
 Worked for a brand's 3D mascot (Dec 2026 read). A PC-app brand's PM called a cat skit in this shape
@@ -54,11 +56,12 @@ Object POV won for a live-streaming app (Dec 2026 read).
 
 ## 6. Fact or what-if (true facts, science, history, curiosities)
 Worked for a pet-care brand's pet facts (17 of 17 past 1K views on YouTube).
-- **Anchor:** the brand owns the setting of the fact (a pet-sitter's bag beside the dog in a dog fact,
-  the app open on the phone the presenter holds).
+- **Idea first:** the brand is the fact's next surprise (IDEAS.md), what the fact means once the video leaves the chart and
+  meets a real life. A logo on a bag or a tag on a character is not an idea.
+- **Anchor:** something from that surprise, planted early and not explained (a sound, an odd object).
 - **Turn:** the fact's practical meaning, shown in action with the product (the sitter checking, the
   thing happening), or said by a character, never explained by the narrator.
-- **Name:** written on the object, never in the fact itself.
+- **Name:** at the surprise, never inside a fact or a number.
 - **Echo:** the last fact lands with the product in shot.
 - Never bend a fact to fit the brand. If no fact fits, use another pattern.
 
@@ -100,6 +103,7 @@ closest to an ad. Use them only when the story skill chose that format on eviden
 
 - **One recurring anchor.** The same object, colour or mascot in shot 1 of every video in a campaign,
   so recognition builds across hundreds of videos and many creators' accounts.
-- **A sound.** A short brand sound on the product's action (a click, a chime), the same every time.
+- **A sound.** A short sound on the product's action (a click, a chime), the same every time.
+- **A recurring cast.** The same characters across a campaign build recognition without showing more logo.
 - **A running gag.** The character always reaches for the product at the same kind of moment.
 - **A loop seam.** The last shot matches the first, with the anchor in both, so every loop shows it again.

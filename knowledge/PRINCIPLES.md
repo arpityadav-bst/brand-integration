@@ -24,7 +24,7 @@ the hero in act two, and is parked outside in the last shot. Nobody waits for th
 |---|---|---|---|
 | **Anchor** | Inside the hook (by `hook_end_s`, 3 s by default) | The brand asset, visible in the world | Not addressed: not named, praised, pitched or admired in a pack shot. It may be part of the action (accused, used, knocked over, a character) |
 | **Turn** | 35% to 55% of runtime (gate: by 60%) | The story turns on the product doing something | Carried by action, never by a screen to read; the story never pauses for it |
-| **Name** | At or after the turn, never inside the hook | First time the brand is written or said | Carried by a label, the product's face or the end card, or said once by a character inside a line about what is on screen, during an action; never by the narrator, never a slogan, never the first line or a closing line in the last 15% |
+| **Name** | At or after the turn, never inside the hook | First time the brand is said, captioned, or held readable to camera. A small logo on an object in the background is the anchor, not the name | Carried by a label, the product's face or the end card, or said once by a character inside a line about what is on screen, during an action; never by the narrator, never a slogan, never the first line or a closing line in the last 15% |
 | **Echo** | After the payoff, in the last 15% of the story (the end card does not count) | A callback to the anchor | Matches the opening where possible, so a looping viewer sees the anchor again |
 
 **Stage the turn as action (rule from the turn-staging test, 15 Dec 2026).** The twist is carried by
@@ -35,7 +35,8 @@ reaction, and may say the brand name there, once. The narrator never explains th
 runs where a card or the narrator delivered the twist, every blind viewer said the story stopped; the
 first cut that staged it as action passed (LESSONS.md, 15 Dec 2026). The same held in a second skill's
 five brand dry runs (a diorama render skill, Dec 2026):
-- **The product causes the turn; the name only confirms it.** A character stopping because she read the
+- **The product causes the turn; the name only confirms it,** unless the idea is a real joke inside the name
+  (IDEAS.md) that the viewer gets without reading a logo. A character stopping because she read the
   brand name failed ("why did she stop just because it said [the brand] lol").
 - **Stage it as the character's discovery, not a held product close-up.** A macro of the product's
   working part read as "a product demo" even while it carried the turn.
@@ -47,7 +48,7 @@ five brand dry runs (a diorama render skill, Dec 2026):
 - **Pay off the character's want in picture**, not only in the line ("she never actually slept" failed).
 
 **The narrator and the name (one rule, shared with the render skills).** The narrator never names,
-announces or explains the product. The name is carried by a label, the product's face, a title bar or
+announces or explains the product (one exception: the audio mention format, FORMATS.md). The name is carried by a label, the product's face, a title bar or
 the end card, or said once by a character inside a line about what is on screen, during an action.
 Never as a tag line, a line on its own, the first spoken line, a closing line in the last 15% (where
 it reads as a tag line), or a claim beyond `provable_claims`.
@@ -63,7 +64,10 @@ unbranded videos): an earlier turn means more viewers see the product work. The 
 **Check every rule on a brand it was not made for.** A rule tuned on one brand ("only a person may name
 it") forced a stiff line in a story with nobody home. Before a rule goes in, test it on an unseen brand.
 
-**Payoff** comes after the turn and happens because of the product (level 3 or 4) or with it in shot
+**Hidden is not the same as natural.** A brand nobody can name afterwards has failed too. Prefer one spoken mention by a
+character at the turn, heard while the product is in view (EVIDENCE.md, [7] and [9]). If no line fits, use the label.
+
+**Payoff** ends on a feeling (relief, a laugh, warmth), not on information. It comes after the turn and happens because of the product (level 3 or 4) or with it in shot
 (level 1 or 2).
 
 **"Addressed" and "brand focus", defined.** A beat has *brand focus* when it sells or shows off the
@@ -75,20 +79,40 @@ also move the story.
 An end card is optional and comes after the echo. It may carry the brand's web address; the post's
 title, caption and description never do.
 
+## Glimpses, not displays (research sweep, 17 Dec 2026)
+
+Seeing a brand makes some viewers leave, and more of them when it sits in the middle of the screen, set apart from
+the scene. Making it bigger does not persuade anyone (EVIDENCE.md). So, outside the turn:
+- A readable logo or label is on screen for about 1 s at a time, off-centre, on a real object, and nobody looks at it.
+  The object itself (the PC, the box) may stay in the set; it is the mark that comes and goes.
+- Never a logo, badge or watermark laid over the picture during the story.
+- Some beats have no brand at all. A few short sightings do more than one long one.
+
+**One message.** The viewer should leave able to say one thing the product does. A second selling point is a second video.
+
+**Let the doubter say the real doubt.** When someone in the story is sceptical, give them the worry a real buyer has
+("that thing runs all night?"), with a fair reason for it. What they then see answers it; nobody argues the case. Another
+person noticing the result beats the owner praising the product.
+
 ## The four levels of integration
 
 Pick the deepest level the brand allows (`max_level` in the brief) and the story can carry.
 
 1. **In the set.** The brand is part of the world: a poster, a mug, a van, a colour. Weakest recall.
    Use alone only when the brand allows nothing more.
-2. **A prop.** A character uses the product while doing something else. Better recall; still swappable.
+2. **A prop.** A character uses the product while doing something else. Better recall; only worth it when the idea makes the prop matter.
 3. **The plot device.** The story turns on what the product does. Take it out and the story breaks.
    **This is the default target.**
 4. **A character.** The product or mascot is someone in the story, with wants and a personality. The
    strongest when the brand has a mascot or the product can carry a face or a voice.
 
 **The swap test:** could any other product take this one's place without changing the story? If yes,
-it is level 1 or 2, whatever the plan says. A level 3 or 4 plan must fail the swap test.
+the idea is dead, at every level: go back to `IDEAS.md`. A brand can sit lightly in a video (level 1 or 2) and still be
+impossible to swap, when the moment is built on something only that brand has, such as its name.
+
+**The name-off test** is its partner: cover the name and logo, and the video must still be worth watching. The story
+leans on what the product *does*, or on a real joke inside its name (`IDEAS.md`, "the name is the plot"). Saying the name
+louder or more often is not that.
 
 ## What makes it feel like an ad (avoid all of these)
 
@@ -100,6 +124,9 @@ it is level 1 or 2, whatever the plan says. A level 3 or 4 plan must fail the sw
 - The hook's promise is dropped to make room for the product.
 - The product solves a problem the story never set up.
 - The lovable character is not the one who benefits from the product.
+- A logo, badge or watermark floating over the story, or the mark held mid-screen outside the turn.
+- More than one selling point.
+- A character whose only job is to bring, explain or recommend the product.
 - A voice-over switches tone from storyteller to announcer.
 - A product or app screen shown on its own, on a plain or dark background, with the character gone
   from the shot (money-app dry run, 14 Dec 2026: the viewer called it an ad break and would swipe there).
@@ -127,6 +154,7 @@ it is level 1 or 2, whatever the plan says. A level 3 or 4 plan must fail the sw
 - The product is planted early (the anchor) and paid off later (Chekhov's gun).
 - The character people love is the one it helps, or the one who doubted it and came round.
 - The product does something visual and specific, readable with the sound off.
+- Someone else notices the result, and nobody has to explain it.
 - The product's real, provable benefit is the cause of the payoff, not a claim on top of it.
 - The ending loops back to the anchor.
 - The payoff makes the product's effect readable: the viewer can say what changed because of it

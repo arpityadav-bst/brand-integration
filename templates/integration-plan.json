@@ -1,33 +1,129 @@
 {
-  "_how": "One per video. Seconds are from the start of the video. Beats must cover 0 to duration_s. brand_focus is true when the beat names, praises, explains or shows off the brand (see PRINCIPLES.md); a product that is only part of the action is false. claims lists every claim made in a spoken line or on screen. caption is the on-screen text of a beat, if any. speaker is 'narrator' or the character's name for the beat's spoken line; the gate fails the brand name in a narrator line, the first spoken line, or a spoken line in the last 15%. real_screens is [] when no real screen is shown; otherwise one entry per screen, {file, shown_facts, third_party_names, handled}, listing the facts it shows (times, counts) so captions can be checked against them, any other company names on it, and how they are handled (covered, or cleared by brand). turn.carried_by is 'action' when the twist is a result in the world, the product visibly working or a character's line, and 'screen' when a card, notification or screen of words or the narrator delivers it; the gate fails anything but 'action' (PRINCIPLES.md, Stage the turn as action). end_card.in_world is true when the lockup sits over the last story frame. changes_to_story holds one {what, why} per change to the original story ([] if none). answers holds seat B, QUESTIONS.md 26 to 50.",
+  "_how": "One per video. Seconds are from the start of the video. Beats must cover 0 to duration_s. brand_focus is true when the beat names, praises, explains or shows off the brand (see PRINCIPLES.md); a product that is only part of the action is false. claims lists every claim made in a spoken line or on screen. brand says what shows or does the brand in that beat (a readable mark, or the product acting); leave it empty when the product is merely in the room. caption is the on-screen text of a beat, if any. speaker is 'narrator' or the character's name for the beat's spoken line; the gate fails the brand name in a narrator line, the first spoken line, or a spoken line in the last 15% of the story, or a line with no speaker. real_screens is [] when no real screen is shown; otherwise one entry per screen, {file, shown_facts, third_party_names, handled}, listing the facts it shows (times, counts) so captions can be checked against them, any other company names on it, and how they are handled (covered, or cleared by brand). turn.carried_by is 'action' when the twist is a result in the world, the product visibly working or a character's line, and 'screen' when a card, notification or screen of words or the narrator delivers it; the gate fails anything but 'action' (PRINCIPLES.md, Stage the turn as action). end_card.in_world is true when the lockup sits over the last story frame. changes_to_story holds one {what, why} per change to the original story ([] if none). answers holds seat B, QUESTIONS.md 26 to 50. message is the one thing the product does, as a viewer would repeat it. name_off_test.good_story is true when the story is still worth watching with the brand name and logo covered. source_video is null unless an existing video is being remade; then it is {ref, how_made, route (edit, patch or remake), style: {cast, sets, look, camera, captions, voice, sound}}, slot is {job, before, after} with job one of proof, argued over, tool, in hand, set dressing or spoken line (audio mention), and beat_map has one {original_s, original, action, new} per original beat, action one of keep, detail, change, cut, add (knowledge/REMAKES.md). format is in story, audio mention or creator (knowledge/FORMATS.md); turn.carried_by is 'line' only for an audio mention. idea is the chosen idea from knowledge/IDEAS.md: stands_on repeats one of brand_only_truths word for word, retell holds the brand name, swap_rival is a named rival and swap_breaks what stops working with it, delete_loses the moment that dies without the brand, banned_obvious the first 3 ideas, jury.ranking the ideas as the fresh jury ranked them, best first, and jury.chosen the one picked. origin is existing video, scouted or script. scout is null unless origin is scouted; then {models: [link with numbers], engine, recipe, locked: [{what, kept}], rhythm_s (seconds between new things in the model, or null)} (NEW-VIDEOS.md). comparisons has one {stage (script or video), champion, challenger, winner, judges: [{read_first, pick}], kept_from_loser} per round and version is the name of the version that won (BETTER.md). Each beat's changes_s lists the seconds something new happens in it, and hold says why a beat stands still (PACE.md).",
   "brand": "",
   "story_source": "",
+  "origin": "",
+  "version": "",
+  "scout": null,
+  "comparisons": [],
+  "source_video": null,
+  "slot": null,
+  "beat_map": [],
   "title": "",
   "description": "",
   "duration_s": 0,
   "hook_end_s": 3,
+  "format": "in story",
   "level": 3,
   "level_reason": "",
   "pattern": "",
-  "anchor": { "asset": "", "first_seen_s": 0, "addressed_in_hook": false },
-  "turn": { "at_s": 0, "what": "", "carried_by": "" },
-  "first_named": { "at_s": 0, "how": "" },
-  "payoff": { "at_s": 0, "brand_role": "caused", "what": "" },
-  "echo": { "at_s": 0, "what": "" },
-  "end_card": { "at_s": null, "text": "", "in_world": true },
+  "message": "",
+  "idea": {
+    "video_type": "",
+    "engine": "",
+    "open_door": "",
+    "brand_only_truths": [],
+    "stands_on": "",
+    "retell": "",
+    "feeling": {
+      "what": "",
+      "at_s": 0
+    },
+    "swap_rival": "",
+    "swap_breaks": "",
+    "delete_loses": "",
+    "banned_obvious": [],
+    "minds": {
+      "smart": "",
+      "clever": "",
+      "crazy": ""
+    },
+    "jury": {
+      "ranking": [],
+      "chosen": ""
+    }
+  },
+  "anchor": {
+    "asset": "",
+    "first_seen_s": 0,
+    "addressed_in_hook": false
+  },
+  "turn": {
+    "at_s": 0,
+    "what": "",
+    "carried_by": ""
+  },
+  "first_named": {
+    "at_s": 0,
+    "how": ""
+  },
+  "payoff": {
+    "at_s": 0,
+    "brand_role": "caused",
+    "what": ""
+  },
+  "echo": {
+    "at_s": 0,
+    "what": ""
+  },
+  "end_card": {
+    "at_s": null,
+    "text": "",
+    "in_world": true
+  },
   "real_screens": [],
-  "swap_test": { "replaceable": false, "why": "" },
+  "swap_test": {
+    "replaceable": false,
+    "why": ""
+  },
+  "name_off_test": {
+    "good_story": null,
+    "why": ""
+  },
   "beats": [
-    { "start_s": 0, "end_s": 3, "story": "", "brand": "", "brand_focus": false, "story_moves": true, "speaker": "", "spoken": "", "caption": "", "shot_note": "" }
+    {
+      "start_s": 0,
+      "end_s": 3,
+      "story": "",
+      "brand": "",
+      "brand_focus": false,
+      "story_moves": true,
+      "speaker": "",
+      "spoken": "",
+      "caption": "",
+      "shot_note": "",
+      "changes_s": [],
+      "hold": ""
+    }
   ],
   "claims": [],
   "changes_to_story": [],
   "comment_bait": "",
   "answers": {
-    "26": "", "27": "", "28": "", "29": "", "30": "",
-    "31": "", "32": "", "33": "", "34": "", "35": "",
-    "36": "", "37": "", "38": "", "39": "", "40": "",
-    "41": "", "42": "", "43": "", "44": "", "45": "",
-    "46": "", "47": "", "48": "", "49": "", "50": ""
+    "26": "",
+    "27": "",
+    "28": "",
+    "29": "",
+    "30": "",
+    "31": "",
+    "32": "",
+    "33": "",
+    "34": "",
+    "35": "",
+    "36": "",
+    "37": "",
+    "38": "",
+    "39": "",
+    "40": "",
+    "41": "",
+    "42": "",
+    "43": "",
+    "44": "",
+    "45": "",
+    "46": "",
+    "47": "",
+    "48": "",
+    "49": "",
+    "50": ""
   }
 }

@@ -3,7 +3,7 @@
 The script read runs before the render, the two reviews after it. Each is run by a **fresh agent that did not build the video**. The builder never answers these.
 Answers go into JSON files and through `scripts/check_plan.py`. Each review gets one fix round (kept
 light on purpose: review loops burned usage in Dec 2026). Viewer test: if it still fails, do not ship;
-report to the user with a proposed re-plan (SKILL.md step 3 one level shallower, or another pattern). Marketing review: if it still fails, do not
+report to the user with a proposed re-plan (the jury's next idea or another pattern, never the same idea watered down to a label). Marketing review: if it still fails, do not
 ship, report to the user; re-run the viewer test too whenever a fix changed the story.
 
 ## 0. Blind script read (before any render)
@@ -15,7 +15,10 @@ brief, the plan's other fields or the brand questions. It is cheap and catches q
 > Line by line: where would you scroll away, and why? Where does the story stop to show you something?
 > Is any line not backed by what is on screen at that moment? Plain lines, no em dashes.
 
-Fix every stop and every scroll-away point it names, then render. It does not replace the viewer test.
+The judges in `knowledge/BETTER.md` already read the winning script; if they also answered these three questions, this read is done.
+
+Fix every stop and every scroll-away point it names, then render. For an existing video, fix only the points in beats you
+changed or added, and report the rest: they belong to the original. It does not replace the viewer test.
 
 ## 1. Viewer test (seat C, questions 51 to 75)
 
@@ -76,6 +79,9 @@ unread), counts as "Yes". Run:
   1.5 s), add a character's mention at the turn only if no one says the name yet (never the narrator),
   or make the anchor the same asset as the end card.
 
+Also compare 73 with the plan's `message`. If the viewer says something else, or cannot say, the result at the turn is
+not clear enough: change what happens on screen, not the words.
+
 ## 2. Marketing review (seat D, questions 76 to 100)
 
 **Give the reviewer:** the brief, the plan, the rendered video, the viewer review, and the retention
@@ -107,3 +113,17 @@ The marketing answers to 99 and 100 become the report line to the client and the
 | 97: a caption or time that disagrees with the screen | Match the caption to the screen |
 | 97: off-brand look or tone | Re-read the brief's `not_us` (question 25) and `identity`; fix the shot notes |
 | 97: a no-go shown | Remove it; it should have been caught at the gate, so add it to the brief's `no_go` |
+
+## 3. Same-maker check (existing videos only)
+
+A fresh agent gets the original and the new version as neutral files (`one.mp4`, `two.mp4`, or frame sheets at the same frame
+rate), in either order, and nothing else:
+
+> Here are two short videos. Were they made by the same person, in the same style, with the same characters? List every
+> difference you see in: characters, places, drawing style, colours, camera, captions, voice, music, what happens. Then
+> say which one you would rather watch, and why. Plain lines, no em dashes.
+
+**Pass:** it says yes, and the only differences are ones in `beat_map`. Fix any other difference and run it again once.
+Save the reply as `review/review_same_maker.md`. Report its preference honestly, including when it prefers the original.
+
+To score the original, run section 1 on it too, with its own fresh agent and the same questions.

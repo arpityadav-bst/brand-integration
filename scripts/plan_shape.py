@@ -3,11 +3,11 @@ import re
 
 
 def norm(s):
-    return re.sub(r"[^a-z0-9%$ ]", "", str(s).lower()).strip()
+    return re.sub(r"[^\w%$ ]", "", str(s).lower()).strip()
 
 
 def name_re(brand):
-    return re.compile(r"\b" + re.escape(brand) + r"\b", re.I) if brand else None
+    return re.compile(r"(?<!\w)" + re.escape(brand) + r"(?!\w)", re.I) if brand else None
 
 
 def num(v):
