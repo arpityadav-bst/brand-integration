@@ -10,22 +10,47 @@
   "recognition_asset": "A rounded fountain in bright brook blue with a glowing ring",
   "recognisable_without_logo": true,
   "scene_colour": "brook blue",
-  "brand_devices": ["the glowing ring", "a soft trickle sound when it turns on"],
+  "brand_devices": [
+    "the glowing ring",
+    "a soft trickle sound when it turns on"
+  ],
   "natural_home": "Kitchen floor, beside the pet's food",
   "use_situation": "Homes with a pet that knocks over or splashes its bowl",
   "buyer": "Pet owners aged 25 to 45",
   "user": "Cats and dogs",
   "surprising_fact": "Many cats prefer moving water to still water",
   "customer_line": "Finally a bowl the dog leaves alone",
-  "worlds_allowed": ["animated animals", "3D", "cartoon", "real homes"],
+  "worlds_allowed": [
+    "animated animals",
+    "3D",
+    "cartoon",
+    "real homes"
+  ],
   "doubt_ok": true,
   "joke_ok": true,
   "max_level": 4,
-  "no_go": ["dirty water", "a pet in pain", "a broken fountain"],
+  "no_go": [
+    "dirty water",
+    "a pet in pain",
+    "a broken fountain"
+  ],
   "next_action": "Remember the name and search it",
-  "provable_claims": ["Weighted base resists tipping", "Flowing water encourages pets to drink"],
+  "provable_claims": [
+    "Weighted base resists tipping",
+    "Flowing water encourages pets to drink"
+  ],
   "timely_hook": "",
   "proven_videos": [],
   "not_us": "Clinical, vet-office style, or anything that looks cheap",
-  "assumed": []
+  "assumed": [],
+  "campaign_goal": "views",
+  "product_kind": "pet water fountain",
+  "kind_words": [
+    "fountain",
+    "water bowl"
+  ],
+  "heard_as": [
+    "Brook",
+    "the Brook"
+  ]
 }

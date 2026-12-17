@@ -3,6 +3,17 @@
 One entry per lesson, newest first: date, what happened (with numbers where they exist), and the rule
 or file it changed. A lesson that changes nothing says why.
 
+## 2026-12-17: the opening, "what is it?", and what already works
+- Four remakes with endings the designer loved all brought the brand in late. New openings were made for all four. Two were worse than the old ones and were dropped.
+  Why they got made matters more than that they failed: the old opening was not in the vote, and nobody was asked "would you stay?" before building. Added `OPENINGS.md`, step 4c.
+- Two client videos passed the plan and viewer checks, then failed the marketing review: viewers knew the name, not that it was a game. Added
+  `WHAT-IT-IS.md`, `campaign_goal`, question 73b. 2 s of the real product after the story told people best; a product shot inside the story did not.
+- Once viewers knew it was a game, all three took a joke in it for a real feature. Added `joke_as_claim`.
+- The designer asked what already works in the campaign; the skill had never asked. Added `ALREADY-WORKING.md`, step 2a.
+- The voice twice said a name wrong and nobody noticed until a transcript did. Added `voice_check`.
+- The rule "no brand name in the title" was questioned and stays: titles with the name had fewer views in one large campaign (other causes not ruled out).
+- Open: small AI-viewer tests, so 73b and invented things only warn for now.
+
 ## 2026-12-17: new videos, checking ourselves, pace
 - The designer asked: does it work from a scout's notes and a script, not only a finished video? It half did. Added `NEW-VIDEOS.md` (recipe, locked
   and free parts), `BETTER.md` (given version against ours, blind, then a third from the best of both), `PACE.md` (their note: things change
@@ -136,9 +147,7 @@ or file it changed. A lesson that changes nothing says why.
 ## 2026-12-14: skill created
 - Built from the product lead's ask (brand at the end reaches 5 to 10% of viewers) and the designer's brief (opening on
   the brand sounds salesy; stay with the story, show the brand as early as possible).
-- Starting evidence, from reads of our own posted Shorts: the "outsider accuses the PC"
-  skit won with the product in shot from second 1 (median about 1.7K, 15 Oct); a 3D mascot brand's
-  escalation gags and ad parodies worked while feature guides flopped (7 Dec); a pet-care brand's facts
-  passed 1K 17 of 17 on YouTube (7 Dec).
+- Starting evidence, from reads of our own posted Shorts: a skit where an outsider accuses the product won with the product in shot from second 1;
+  gags and ad parodies worked while feature guides flopped; a pet-care brand's facts did well every time.
 - Not yet proven: no video has been made and posted with this skill. The first real retention curves
   and comment counts go here.

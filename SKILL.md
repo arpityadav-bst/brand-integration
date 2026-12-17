@@ -20,6 +20,9 @@ Files (paths relative to this folder):
 - `knowledge/NEW-VIDEOS.md`: no video yet: from a scout's notes, an idea or a script to a script built around the idea.
 - `knowledge/REMAKES.md`: when the video already exists: edit first, keep its style, find the slot, change little.
 - `knowledge/BETTER.md`: the version we were given against ours, so nothing is replaced by something worse.
+- `knowledge/ALREADY-WORKING.md`: what already gets views in this brand's own campaign.
+- `knowledge/OPENINGS.md`: the first seconds: does it need a new opening, and does the new one beat the old one.
+- `knowledge/WHAT-IT-IS.md`: the campaign goal, making clear what the product is, where the name goes when posting.
 - `knowledge/PACE.md`: something new every few seconds, no dead air.
 - `knowledge/EVIDENCE.md`: the outside research behind the rules, and what is not settled.
 - `knowledge/SHOT-NOTES.md`: what every brand beat's shot note tells the render skill.
@@ -36,23 +39,27 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
 
 # Step-by-step instructions
 
-1. **Brand brief (seat A).** If `<work dir>/brief.json` exists for this brand, reuse it. Otherwise copy
+1. **Brand brief (seat A).** If `<work dir>/brief.json` exists for this brand, reuse it (an older one: add the four new fields below). Otherwise copy
    `templates/brand-brief.json` and answer questions 1 to 25 from what the user gave you and the brand's
    own site. Decide reasonable answers yourself and list their keys in `assumed`. Ask the user only
-   for what you cannot find or safely decide, in one message: usually what the product must never be
+   for what you cannot find or safely decide, in one message: usually the campaign's goal (`campaign_goal`), what the product must never be
    shown doing (20), which claims are provable (22), and how far the story may bend (19). An empty
    `provable_claims` means the video makes no claims at all. Fill `identity` (brand colours by role,
    fonts, logo files for light and dark backgrounds) from the brand's own site or kit: this skill owns
    them, and the render skill applies them to captions, the end card and props. Only real logo files,
-   never redrawn.
+   never redrawn. Fill `campaign_goal`, `product_kind`, `kind_words` and `heard_as` (`knowledge/WHAT-IT-IS.md`).
 
-2. **Get the story.** Two starting points, one middle. Write it in `origin`.
+2. **Get the story.** Copy `templates/integration-plan.json` to `plan.json`; every step from here fills a part of it. Two starting points, one
+   middle. Write it in `origin`.
    - **A finished video** (`"existing video"`): read `knowledge/REMAKES.md`. Keep its art style, cast, voice and length, take its beats
      from the video, fill `source_video.ref`, `how_made` and `style`. The route, `slot` and `beat_map` wait until the idea is chosen (2b).
      A version that changes the look is a fail even if the brand sits well.
    - **A new video** (`"scouted"`, or `"script"` when no trend came with it): read `knowledge/NEW-VIDEOS.md`. Take the brand, the model
      videos and the idea or script, write the trend's recipe in `scout` and lock what made it work. The script is then built around the idea.
    Either way the version you were given is kept untouched: it is the champion in step 4b.
+
+   **2a. What already works here? Read `knowledge/ALREADY-WORKING.md`.** The brand's own published videos and their views, by format, before any
+   idea. Fill `already_working`, or write why there is nothing to read.
 
    **2b. Find the idea. Read `knowledge/IDEAS.md` and do all of it** before choosing anything below: read the video, read the
    brand for 15 odd truths, run the three minds (smart, clever, crazy) as separate fresh agents, put every idea through the
@@ -67,7 +74,7 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
    Then the **name-off test** (`name_off_test`): cover the name and logo; is it still a story worth watching?
    And write `message`: the one thing the product does, as a viewer would repeat it. One per video.
 
-4. **Weave (write the plan).** Copy `templates/integration-plan.json` and fill it:
+4. **Weave (write the plan).** Fill the rest of `plan.json`:
    - **Anchor** inside the hook (`hook_end_s`, 3 s unless the story skill's evidence says otherwise):
      the `recognition_asset` is in the world, not centred, not named, not praised or admired. It may be
      part of the action (accused, used, knocked over, a character), never the thing being sold.
@@ -88,6 +95,8 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
      comes last: the brand name, the web address (each on its own line) and at most one provable claim, word for word, timed
      per `knowledge/SHOT-NOTES.md`. Keep it in the world: the lockup over the last story frame (`end_card.in_world`), not a cut
      to a plain card.
+   - **What it is** (`what_it_is`, `knowledge/WHAT-IT-IS.md`): how the viewer learns what kind of thing the name is. List every invented thing in `joke_as_claim`.
+     The surest way, 2 s of the real product after the story, is the one end card that may leave the story's world.
    - **Real screens** (the brand's own app or product screens, never mocked): list each in
      `real_screens` with the facts it shows (times, counts), any other company's name on it (a store,
      a bank, a card) and how that is handled: `covered` before the render, or `cleared by brand`.
@@ -106,12 +115,16 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
      statement naming the brand gets a WARN to check by hand, and telling the viewer to try, get or visit it fails. Show the benefit instead of saying it. A
      character reacting to what is on screen is not a claim; a general statement of what the product
      does or can do is. Set each beat's `speaker` (`narrator` or the character's name).
-   - Title and description: no URL, and no brand name in the title; the brand's address goes in the end card or the bio.
+   - Title and description: no URL, and no brand name in the title, whatever the goal; the brand's address goes in the end card or the bio. Where the
+     name goes instead, and Instagram captions: `knowledge/WHAT-IT-IS.md`.
    - **Pace** (`knowledge/PACE.md`): something new about every 3 s, listed in each beat's `changes_s`; at most one `hold`.
 
    **4b. Is it better? Read `knowledge/BETTER.md` and do it.** The script you were given against yours: three fresh judges, both reading
    orders. Then a third version from the best of both, which must beat the winner. Two rounds at most, then stop. The given version may
    win; then keep it. Fill `comparisons` and `version`. The one question for each other step is in that file too.
+
+   **4c. The opening. Read `knowledge/OPENINGS.md` and do it**, on the version that won 4b. Keeping the current opening is a good answer; a new one is
+   used only if fresh viewers would rather stay for it. Fill `opening`.
 
 5. **Answer seat B.** Fill `answers` 26 to 50 in the plan, as the director answering the brand. If an
    answer is weak ("they might not remember us"), change the plan, not the answer. After any re-cut or
@@ -126,14 +139,15 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
 7. **Hand off and render.** Give the story skill `plan.json` (its `beats`, with `start_s`, `end_s`,
    `story`, `spoken`, `caption` and `shot_note`, plus `end_card` and `real_screens`) and the brief's
    `identity` and logo files. It renders the way it always does, mapping the identity colours, fonts
-   and logos onto its own end card, captions and props; with no identity it keeps its own look. Do not
+   and logos onto its own end card, captions and props; with no identity it keeps its own look. After the voice is made and before the
+   render, check that the name is heard right (`voice_check`, `knowledge/WHAT-IT-IS.md`) and run the gate again. Do not
    hand-edit a new video to add the brand afterwards. **An existing video** follows `source_video.route`
    instead: `edit` needs only a video and sound editor; `patch` and `remake` use the video skill whose look is
    closest, and captions keep the original's look. **A scouted video with no story skill** goes to the video skill whose look is closest
    to the one chosen.
 
 8. **Viewer test (seat C).** A fresh blind agent per `reviews/REVIEWS.md`, video only, no brand words.
-   Run the gate with `--viewer`. On a fail, fix the beat named in REVIEWS.md and re-render; one fix
+   Run the gate with `--viewer`. On an `awareness` campaign a wrong or unsure 73b is a fail too, even when the script prints PASS. On a fail, fix the beat named in REVIEWS.md and re-render; one fix
    round. If it still fails, do not ship: report to the user with the failing answers and a proposed
    re-plan (the next idea in the jury's ranking, or another pattern; never the same idea watered down to a label), and re-plan only on their word.
    **An existing video** also gets the same-maker check (REVIEWS.md, section 3) and the "better, not worse" test
@@ -147,7 +161,7 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
 
 10. **Report.** Tell the user in a few lines: level and pattern, the seconds of the anchor, turn, first
     name and echo, the three viewer "no" answers, whether the viewer recalled the name, and the answer to
-    question 99. For an existing video, also what changed, whether it got better, and where the original still wins. After posting, when a retention curve exists, re-run the gate with
+    question 99, and whether the viewer knew what kind of thing it is (73b). For an existing video, also what changed, whether it got better, and where the original still wins. After posting, when a retention curve exists, re-run the gate with
     `--retention <curve.csv>` and add what it shows (and brand mentions in the comments) to
     `LESSONS.md`.
 

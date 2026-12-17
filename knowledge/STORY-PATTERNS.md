@@ -15,7 +15,7 @@ People stay for the character, so the brand serves the character's want.
   the reason the character wins.
 
 ## 2. Outsider accuses the product (skit)
-Our best performing member format (15 Oct 2026, median about 1.7K): an outsider accuses the product
+Our best performing member format: an outsider accuses the product
 in the first second, catches it working, sides with it.
 - **Anchor:** the product is the thing being accused, so it is in shot from frame 1. It is the
   subject of suspicion, not of praise, which is why it does not read as an ad. It is not named in
@@ -55,7 +55,7 @@ Object POV won for a live-streaming app (Dec 2026 read).
 - **Echo:** the product's last line, or its owner's reaction.
 
 ## 6. Fact or what-if (true facts, science, history, curiosities)
-Worked for a pet-care brand's pet facts (17 of 17 past 1K views on YouTube).
+Worked for a pet-care brand's pet facts.
 - **Idea first:** the brand is the fact's next surprise (IDEAS.md), what the fact means once the video leaves the chart and
   meets a real life. A logo on a bag or a tag on a character is not an idea.
 - **Anchor:** something from that surprise, planted early and not explained (a sound, an odd object).

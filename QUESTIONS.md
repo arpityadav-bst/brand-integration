@@ -107,7 +107,7 @@ Four seats, 25 questions each. Every question is there to decide something in th
 57. What's in the way? → the obstacle is clear
 58. Is this going somewhere, or stalling? → pacing
 59. Why is that object in the scene, and does it belong in this world? → placement feels natural
-60. Did the story just stop to show me a product? → must be "no"
+60. Did the story just stop to show me the product or its name? → must be "no" (a slow part elsewhere is a pace note, not a fail)
 61. Is the object in the scene doing something interesting? → product in action
 62. Can I follow this with no sound? → visual storytelling
 63. Is it funny, cute or surprising enough to keep going? → the emotional engine
@@ -125,6 +125,7 @@ Four seats, 25 questions each. Every question is there to decide something in th
 **After the video**
 72. What was the product called? → unaided recall
 73. What does it do? → understanding
+73b. What kind of thing is it? → the name means something (WHAT-IT-IS.md)
 74. Would I look it up? → intent
 75. Do I want to see more of this character? → series potential
 
@@ -133,7 +134,7 @@ Four seats, 25 questions each. Every question is there to decide something in th
 ## D. Marketing manager asks (review gate and client report)
 
 **Goal and audience**
-76. What is this video for: recall, curiosity, search, comments, or action? → one primary goal per video
+76. What is this video for: awareness, comments or views? → the brief's `campaign_goal`, one per video
 77. Who is the viewer we want, and is the story built for them? → audience fit
 78. Does the hook work for the posting creator's audience, not only for the brand's? → creator fit
 79. Does the video suit the platform it's posted on (Shorts, Reels, TikTok)? → platform fit

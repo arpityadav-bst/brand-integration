@@ -22,9 +22,9 @@ the hero in act two, and is parked outside in the last shot. Nobody waits for th
 
 | Moment | When | What it is | Rule |
 |---|---|---|---|
-| **Anchor** | Inside the hook (by `hook_end_s`, 3 s by default) | The brand asset, visible in the world | Not addressed: not named, praised, pitched or admired in a pack shot. It may be part of the action (accused, used, knocked over, a character) |
+| **Anchor** | Inside the hook (by `hook_end_s`, 3 s by default) | The brand asset, visible in the world | When a strong current opening is kept (OPENINGS.md), right after it at the latest. Not addressed: not named, praised, pitched or admired in a pack shot. It may be part of the action (accused, used, knocked over, a character) |
 | **Turn** | 35% to 55% of runtime (gate: by 60%) | The story turns on the product doing something | Carried by action, never by a screen to read; the story never pauses for it |
-| **Name** | At or after the turn, never inside the hook | First time the brand is said, captioned, or held readable to camera. A small logo on an object in the background is the anchor, not the name | Carried by a label, the product's face or the end card, or said once by a character inside a line about what is on screen, during an action; never by the narrator, never a slogan, never the first line or a closing line in the last 15% |
+| **Name** | At or after the turn, never inside the hook | First time the brand is said, captioned, or held readable to camera. A small logo on an object in the background is the anchor, not the name. One exception, on screen only: an object that is part of the opening's mystery (OPENINGS.md) | Carried by a label, the product's face or the end card, or said once by a character inside a line about what is on screen, during an action; never by the narrator, never a slogan, never the first line or a closing line in the last 15% |
 | **Echo** | After the payoff, in the last 15% of the story (the end card does not count) | A callback to the anchor | Matches the opening where possible, so a looping viewer sees the anchor again |
 
 **Stage the turn as action (rule from the turn-staging test, 15 Dec 2026).** The twist is carried by
@@ -120,7 +120,7 @@ louder or more often is not that.
 - A character recites a feature list or a slogan.
 - The twist delivered by a card, a notification or a screen full of words the viewer has to read, or
   explained by the narrator. Both read as a pause, however short (three runs, 15 Dec 2026).
-- The brand is named inside the hook.
+- The brand is named inside the hook, or greeted ("Hi, [brand]!").
 - The hook's promise is dropped to make room for the product.
 - The product solves a problem the story never set up.
 - The lovable character is not the one who benefits from the product.
@@ -135,7 +135,8 @@ louder or more often is not that.
   (see "Stage the turn as action").
 - A cut to a plain logo card at the end. Keep the end card in the world (the lockup over the last
   story frame) so the story does not stop for it (money-app dry run, round 3: the viewer said the plain cream card
-  "stopped the story cold" and read as an ad). The gate warns when `end_card.in_world` is not true.
+  "stopped the story cold" and read as an ad). The gate warns when `end_card.in_world` is not true. The one exception is
+  about 2 s of the real product after the story (`end_card.kind: "product"`, WHAT-IT-IS.md).
 - A real screen that shows other companies' names (a store, a bank, a card). Clear them with the brand
   or cover them before the render (money-app dry run: a delivery app's name and a bank card on the real screen failed the
   marketing review). The gate fails a listed name that is not `covered` or `cleared by brand`.

@@ -35,7 +35,7 @@ Not benefits. Raw material. Write at least 15 short true things, then star those
 Mark any you are not sure of. Only true ones may reach the screen as facts; jokes must be plainly jokes.
 
 ## 3. Three minds, apart
-Three fresh agents, none sees the others' ideas. Each gets the two reads above, the tools below and one of these briefs:
+Three fresh agents, none sees the others' ideas. Each gets the two reads above, the strongest format from step 2a, the tools below and one of these briefs:
 - **Smart:** finds a truth. "What is really going on between this video and this brand that nobody has said?"
 - **Clever:** finds the trick. "Which word, sound, shape, rule or habit in both can be made the same thing?"
 - **Crazy:** breaks the world, keeps a straight face. "What is the most ridiculous true consequence, played completely seriously?"

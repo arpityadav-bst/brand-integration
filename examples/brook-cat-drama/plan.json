@@ -336,5 +336,26 @@
     "49": "Hold the label longer and move the spoken name to the turn",
     "50": "Brand mentions in the comments and searches for the name"
   },
-  "real_screens": []
+  "real_screens": [],
+  "platform": "youtube",
+  "already_working": {
+    "none_because": "Made-up brand with no published videos."
+  },
+  "opening": {
+    "kept_or_new": "kept",
+    "current_stay": 8,
+    "new_stay": null,
+    "on_screen_name": false,
+    "swipe_points": []
+  },
+  "what_it_is": {
+    "how": "visible use",
+    "text": "The fountain switches on and the dog drinks from it",
+    "at_s": 25,
+    "early": ""
+  },
+  "joke_as_claim": [],
+  "voice_check": {
+    "heard": []
+  }
 }

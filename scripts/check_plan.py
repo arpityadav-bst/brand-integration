@@ -19,8 +19,10 @@ from idea_checks import check_idea
 from plan_shape import name_re, norm, valid_types
 from remake_checks import check_remake, check_weave, count_card_claims
 from screen_checks import check_screens
-from turn_checks import ad_mentions, check_claims, check_turn
+from review_checks import check_review
+from turn_checks import check_claims, check_turn
 from version_checks import check_versions
+from what_checks import check_what_and_opening, kept_opening, kind_line, shown_early
 
 EM_DASH = chr(0x2014)
 URL_RE = re.compile(r"https?://|www\.|\b[\w-]+\.(com|ai|org|net|io|co|app|in|us|uk)\b", re.I)
@@ -103,7 +105,7 @@ def check_plan(p, b):
     fs = anchor.get("first_seen_s")
     gate(filled(anchor.get("asset")) and fs is not None and fs <= hook,
          f"anchor: '{anchor.get('asset', '')}' seen at {fs} s, inside the hook (by {hook} s)",
-         warn_only=p.get("format") == "audio mention")
+         warn_only=p.get("format") == "audio mention" or kept_opening(p))
     gate(anchor.get("addressed_in_hook") is False, "anchor: not addressed inside the hook")
 
     # Name: said late, never inside the hook
@@ -142,6 +144,7 @@ def check_plan(p, b):
     check_versions(p, gate, report)
 
     # Beats: cover the runtime, never pause the story for the brand, no brand focus in the hook
+    card_at = (p.get("end_card") or {}).get("at_s") or dur
     beats = sorted(p.get("beats", []), key=lambda x: x.get("start_s", 0))
     gate(len(beats) >= 4, f"beats: {len(beats)} beats (at least 4)")
     if beats:
@@ -151,17 +154,17 @@ def check_plan(p, b):
     long_focus = [x["start_s"] for x in beats if x.get("brand_focus") and x["end_s"] - x["start_s"] > 3.0]
     if long_focus:
         report("WARN", f"beats: brand-focus beat longer than 3 s at {long_focus} s; viewers read it as an ad break")
-    pauses = [x["start_s"] for x in beats if x.get("brand_focus") and not x.get("story_moves")]
+    pauses = [x["start_s"] for x in beats if x.get("brand_focus") and not x.get("story_moves") and x["start_s"] < card_at]
     gate(not pauses, "beats: the story never pauses for the brand" + (f" (pauses at {pauses} s)" if pauses else ""))
     early = [x["start_s"] for x in beats if x.get("brand_focus") and x.get("start_s", 0) < hook]
     gate(not early, "beats: no brand focus inside the hook" + (f" (at {early} s)" if early else ""))
     brand_re = name_re(p.get("brand"))
     if brand_re:
         said = [x["start_s"] for x in beats if brand_re.search(x.get("spoken") or "")]
-        shown = [x["start_s"] for x in beats if brand_re.search(x.get("caption") or "")]
+        shown = [x["start_s"] for x in beats if brand_re.search(x.get("caption") or "") and not shown_early(p, x)]
         gate(not [s for s in said + shown if s < hook], "beats: brand name not spoken or captioned inside the hook")
         before = [x["start_s"] for x in beats if x["end_s"] <= (ns or 0) - 0.05
-                  and brand_re.search(f"{x.get('spoken') or ''} {x.get('caption') or ''}")]
+                  and brand_re.search(f"{x.get('spoken') or ''} {'' if shown_early(p, x) else x.get('caption') or ''}")]
         gate(ns is None or not before, f"beats: brand name not spoken or captioned before first_named ({ns} s)"
              + (f" (at {before} s)" if before else ""))
         times = sum(len(brand_re.findall(x.get("spoken") or "")) for x in beats)
@@ -181,7 +184,7 @@ def check_plan(p, b):
     card_lines = [URL_TAIL.sub("", s).strip(" .!?|,:") for s in re.split(r"(?<=[.!?])\s+|\n", card)]
     card_lines = [s for s in card_lines if norm(s) and not WEB_RE.fullmatch(s.strip())
                   and (not brand_re or brand_re.sub("", s).strip(" ,:.!?"))]
-    loose = [s.strip() for s in card_lines if norm(s) not in allowed]
+    loose = [s.strip() for s in card_lines if norm(s) not in allowed and not kind_line(s, b, p)]
     gate(not loose, "end card: every line besides the brand name is a provable claim word for word"
          + (f" (not in provable_claims: {loose})" if loose else ""))
     if PITCH_RE.search(card):
@@ -206,6 +209,7 @@ def check_plan(p, b):
     check_turn(p, gate, report)
     check_weave(p, count_card_claims(card, allowed), gate, report)
     check_remake(p, gate, report)
+    check_what_and_opening(p, b, gate, report)
     return {"anchor": fs, "turn": ts, "name": ns, "echo": es}
 
 
@@ -238,26 +242,10 @@ def check_retention(path, moments):
         gate(moments["turn"] <= half, f"retention: the turn comes before half the viewers have left ({half} s)")
 
 
-def check_review(path, first, last, must_no=(), must_yes=(), recall=None):
-    ans = load(path).get("answers", {})
-    missing = [str(q) for q in range(first, last + 1) if not filled(ans.get(str(q)))]
-    gate(not missing, f"review {first} to {last}: all answered" + (f" (missing {', '.join(missing)})" if missing else ""))
-    for q in must_no:
-        a = (ans.get(str(q)) or "").strip().lower()
-        gate(re.match(r"no\b", a) is not None, f"review q{q}: answer is no ('{a[:60]}')")
-    for q in must_yes:
-        a = (ans.get(str(q)) or "").strip().lower()
-        gate(re.match(r"yes\b", a) is not None, f"review q{q}: answer is yes ('{a[:60]}')")
-    if recall:
-        gate(name_re(recall).search(ans.get("72") or "") is not None,
-             f"review q72: the viewer recalled the brand name '{recall}'")
-        recap = load(path).get("recap") or ""
-        report("INFO", f"review: unprompted recap {'names' if name_re(recall).search(recap) else 'does not name'} the brand")
-        ad_mentions(ans, recap, report)
-    for s in strings(ans):
-        if EM_DASH in s:
-            report("FAIL", f"review {first} to {last}: contains an em dash")
-            break
+def review(path, first, last, **kw):
+    doc = load(path)
+    check_review(doc, first, last, gate, report, **kw)
+    gate(not any(EM_DASH in s for s in strings(doc)), f"review {first} to {last}: no em dashes")
 
 
 def main():
@@ -285,9 +273,9 @@ def main():
     if a.retention:
         check_retention(a.retention, moments)
     if a.viewer:
-        check_review(a.viewer, 51, 75, must_no=(54, 60, 68), recall=plan.get("brand"))
+        review(a.viewer, 51, 75, must_no=(54, 60, 68), recall=plan.get("brand"), brief=brief)
     if a.marketing:
-        check_review(a.marketing, 76, 100, must_yes=(96, 97))
+        review(a.marketing, 76, 100, must_yes=(96, 97))
     failed = results.count("FAIL")
     print(f"RESULT: {'PASS' if not failed else 'FAIL'} ({failed} fail, {results.count('WARN')} warn)")
     sys.exit(1 if failed else 0)

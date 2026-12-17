@@ -21,7 +21,7 @@ def time_matches(t, facts):
 
 def check_screens(p, gate, report):
     card = p.get("end_card") or {}
-    if card.get("at_s") is not None:
+    if card.get("at_s") is not None and card.get("kind") != "product":
         gate(card.get("in_world") is True,
              "end card: kept in the world (lockup over the last story frame), not a cut to a plain card",
              warn_only=True)
@@ -39,7 +39,7 @@ def check_screens(p, gate, report):
                  f" (now '{s.get('handled') or ''}')")
         else:
             report("PASS", f"real_screens: {f} lists no other companies' names")
-        gate(bool(s.get("shown_facts")), f"real_screens: {f} lists the facts it shows (times, counts)")
+        gate(bool(s.get("shown_facts")), f"real_screens: {f} lists the facts it shows (times, counts), or 'none shown'")
 
     facts = " ".join(x for s in screens for x in (s.get("shown_facts") or []))
     if not facts:

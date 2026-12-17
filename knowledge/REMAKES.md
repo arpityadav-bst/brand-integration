@@ -53,8 +53,10 @@ If the original already shows the brand, its old brand moment is a slot too: mov
 
 ## 4. Change as little as possible
 Usually the turn, the line either side of it, and a detail added inside shots that already exist (the anchor, the echo).
-- No new character whose job is to bring or explain the product. No added beat that only shows it.
-- Keep the hook line and the payoff promise. Keep the length within about 10%.
+- No new character whose job is to bring or explain the product. No added beat that only shows it, except a product ending after the
+  story (WHAT-IT-IS.md).
+- Keep the hook line and the payoff promise; the hook changes only when step 4c shows a new one holds viewers better. Log both in `beat_map`, as
+  `change` or `add`. Keep the length within about 10%.
 - Fill `beat_map`, one row per original beat: `original_s`, `original`, `action` (`keep`, `detail`, `change`, `cut`, or `add`
   for a new beat), `new`. `detail` means the same beat with something small added in the set. The gate warns when more
   than half the beats are `change`, `cut` or `add`: that is a new video.

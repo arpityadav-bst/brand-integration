@@ -86,7 +86,10 @@ def check_claims(p, b, gate, report):
     dur = p.get("duration_s")
     if card.get("at_s") is not None and dur:
         hold = dur - card["at_s"]
-        if hold < 2.5:
+        if card.get("kind") == "product":
+            if not 1.5 <= hold <= 3:
+                report("WARN", f"product ending: {hold:.1f} s; keep it about 2 s (WHAT-IT-IS.md)")
+        elif hold < 2.5:
             report("WARN", f"end card: on screen {hold:.1f} s; hold it at least 2.5 s (SHOT-NOTES.md)")
 
 
@@ -95,7 +98,7 @@ def ad_mentions(ans, recap, report):
     def says_ad(a):
         return AD_RE.search(DENIED.sub("", LEAD_NO.sub("", str(a or "").replace("\u2019", "'"))))
 
-    hits = [q for q, a in sorted(ans.items(), key=lambda kv: int(kv[0])) if says_ad(a)]
+    hits = [q for q, a in sorted(ans.items(), key=lambda kv: kv[0]) if says_ad(a)]
     if says_ad(recap):
         hits.append("recap")
     if hits:

@@ -1,16 +1,39 @@
 {
-  "_how": "Seat A intake, one per brand, reused for every video. Keys map to QUESTIONS.md 1 to 25 as listed in _questions. Mark anything you decided yourself with assumed: [key names].",
+  "_how": "Seat A intake, one per brand, reused for every video. Keys map to QUESTIONS.md 1 to 25 as listed in _questions. Mark anything you decided yourself with assumed: [key names]. campaign_goal is awareness, comments or views; product_kind, kind_words and heard_as are explained in knowledge/WHAT-IT-IS.md.",
   "_questions": {
-    "product_action": 1, "problem_before": 2, "change_after": 3, "takeaway": 4, "feature_focus": 5,
-    "recognition_asset": 6, "recognisable_without_logo": 7, "scene_colour": 8, "brand_devices": 9,
-    "name_spoken_as": 10, "natural_home": 11, "use_situation": 12, "buyer": 13, "user": 13,
-    "surprising_fact": 14, "customer_line": 15, "worlds_allowed": 16, "doubt_ok": 17, "joke_ok": 18,
-    "max_level": 19, "no_go": 20, "next_action": 21, "provable_claims": 22, "timely_hook": 23,
-    "proven_videos": 24, "not_us": 25
+    "product_action": 1,
+    "problem_before": 2,
+    "change_after": 3,
+    "takeaway": 4,
+    "feature_focus": 5,
+    "recognition_asset": 6,
+    "recognisable_without_logo": 7,
+    "scene_colour": 8,
+    "brand_devices": 9,
+    "name_spoken_as": 10,
+    "natural_home": 11,
+    "use_situation": 12,
+    "buyer": 13,
+    "user": 13,
+    "surprising_fact": 14,
+    "customer_line": 15,
+    "worlds_allowed": 16,
+    "doubt_ok": 17,
+    "joke_ok": 18,
+    "max_level": 19,
+    "no_go": 20,
+    "next_action": 21,
+    "provable_claims": 22,
+    "timely_hook": 23,
+    "proven_videos": 24,
+    "not_us": 25
   },
   "brand": "",
   "name_spoken_as": "",
+  "heard_as": [],
   "product_action": "",
+  "product_kind": "",
+  "kind_words": [],
   "problem_before": "",
   "change_after": "",
   "takeaway": "",
@@ -31,6 +54,7 @@
   "max_level": 3,
   "no_go": [],
   "next_action": "",
+  "campaign_goal": "",
   "provable_claims": [],
   "timely_hook": "",
   "proven_videos": [],
@@ -38,8 +62,40 @@
   "assumed": [],
   "identity": {
     "_how": "Optional. Owned by brand-integration and handed to the render skill, which maps it onto its own end card, captions and props. Leave empty and the render skill keeps its own look.",
-    "colours": [ { "hex": "", "role": "primary" }, { "hex": "", "role": "accent" }, { "hex": "", "role": "text" } ],
-    "fonts": [ { "name": "", "file": "", "role": "headline" } ],
-    "logos": [ { "path": "", "kind": "svg", "on": "light", "role": "lockup" }, { "path": "", "kind": "png", "on": "dark", "role": "mark" } ]
+    "colours": [
+      {
+        "hex": "",
+        "role": "primary"
+      },
+      {
+        "hex": "",
+        "role": "accent"
+      },
+      {
+        "hex": "",
+        "role": "text"
+      }
+    ],
+    "fonts": [
+      {
+        "name": "",
+        "file": "",
+        "role": "headline"
+      }
+    ],
+    "logos": [
+      {
+        "path": "",
+        "kind": "svg",
+        "on": "light",
+        "role": "lockup"
+      },
+      {
+        "path": "",
+        "kind": "png",
+        "on": "dark",
+        "role": "mark"
+      }
+    ]
   }
 }
