@@ -15,7 +15,7 @@ champion; ours is the challenger, and it has to win.**
 3. Each answers, as someone scrolling: where would you leave each one? Which would you send to a friend? What did you feel, and at which
    line? What is the name in it, and could another name sit there? Which one is better overall, and by a little or a lot? What is the best
    moment in the one you did **not** pick?
-4. Majority wins. Write it in `comparisons`.
+4. Majority wins. Write it in `comparisons`, and save the judges' replies word for word (`review/review_judges.md`).
 
 ## Then make the third one
 The best script is often neither. Take the winner, put in the best moments the judges named from the loser, fix every place they would

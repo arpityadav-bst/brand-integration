@@ -50,6 +50,9 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
    them, and the render skill applies them to captions, the end card and props. Only real logo files,
    never redrawn. Fill `campaign_goal`, `product_kind`, `kind_words` and `heard_as` (`knowledge/WHAT-IT-IS.md`).
 
+   **Keep every reply.** Scores, votes and rankings in the plan are copied from what the agents wrote, never estimated or filled in by the builder. The
+   reply itself is saved, word for word, in the video's `review/` folder. No reply: the step was not done; say so.
+
 2. **Get the story.** Copy `templates/integration-plan.json` to `plan.json`; every step from here fills a part of it. Two starting points, one
    middle. Write it in `origin`.
    - **A finished video** (`"existing video"`): read `knowledge/REMAKES.md`. Keep its art style, cast, voice and length, take its beats
@@ -66,7 +69,7 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
 
    **2b. Find the idea. Read `knowledge/IDEAS.md` and do all of it** before choosing anything below: read the video, read the
    brand for 15 odd truths, run the three minds (smart, clever, crazy) as separate fresh agents, put every idea through the
-   kill round, let a fresh jury rank the survivors, and show the user the top 3 to pick from. Fill the plan's `idea` block. An idea that
+   kill round, let a fresh jury rank the survivors (keep its replies as `review/review_ideas.md`), and show the user the top 3 to pick from. Fill the plan's `idea` block. An idea that
    still works with a rival's name in it is dead, at every level. Steps 3 to 10 only serve the chosen idea.
 
 3. **Choose the format, the level and the pattern.** Pick the `format` in `knowledge/FORMATS.md`; "in story" is
@@ -122,12 +125,13 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
      name goes instead, and Instagram captions: `knowledge/WHAT-IT-IS.md`.
    - **Pace** (`knowledge/PACE.md`): something new about every 3 s, listed in each beat's `changes_s`; at most one `hold`.
 
-   **4b. Is it better? Read `knowledge/BETTER.md` and do it.** The script you were given against yours: three fresh judges, both reading
+   **4b. Is it better? Read `knowledge/BETTER.md` and do it.** The script you were given against yours: three fresh judges (keep their replies as
+   `review/review_judges.md`), both reading
    orders. Then a third version from the best of both, which must beat the winner. Two rounds at most, then stop. The given version may
    win; then keep it. Fill `comparisons` and `version`. The one question for each other step is in that file too.
 
    **4c. The opening. Read `knowledge/OPENINGS.md` and do it**, on the version that won 4b. Keeping the current opening is a good answer; a new one is
-   used only if fresh viewers would rather stay for it. Fill `opening`.
+   used only if fresh viewers would rather stay for it. Fill `opening`; keep the replies as `review/review_opening.md`.
 
 5. **Answer seat B.** Fill `answers` 26 to 50 in the plan, as the director answering the brand. If an
    answer is weak ("they might not remember us"), change the plan, not the answer. After any re-cut or
@@ -167,8 +171,9 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
    round; if it still fails, do not ship: report to the user with the failing answers.
 
 10. **Is it really done?** Run the gate once more on the finished video, with everything:
-    `python scripts/check_plan.py <plan.json> --brief <brief.json> --viewer <review_viewer.json> --marketing <review_marketing.json> --final`.
-    It fails when a step was skipped: the script read, the safe-area check, the same-maker check, the voice check, or 73b on an `awareness` campaign. Only a PASS here is "done".
+    `python scripts/check_plan.py <plan.json> --brief <brief.json> --viewer <review_viewer.json> --marketing <review_marketing.json> --video <finished.mp4> --final`.
+    It fails when a step was skipped, when a reply was not kept, when answers are one line repeated, or when the plan does not describe this video. It warns
+    when a review looks older than the video. Only a PASS here is "done".
     **Report.** Tell the user in a few lines: level and pattern, the seconds of the anchor, turn, first
     name and echo, the three viewer "no" answers, whether the viewer recalled the name, and the answer to
     question 99, and whether the viewer knew what kind of thing it is (73b). For an existing video, also what changed, whether it got better, and where the original still wins. After posting, when a retention curve exists, re-run the gate with

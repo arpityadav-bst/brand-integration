@@ -32,6 +32,8 @@ Not benefits. Raw material. Write at least 15 short true things, then star those
 - the buyer's private thought they would not say aloud; the user's view (the dog, the PC, the parent)
 - what it would say if it could talk; its worst day; its weirdest true fact
 
+Use what the brief already holds: `surprising_fact`, `customer_line`, `brand_devices`, `scene_colour`, `timely_hook`, `proven_videos`, `feature_focus`.
+
 Mark any you are not sure of. Only true ones may reach the screen as facts; jokes must be plainly jokes.
 
 ## 3. Three minds, apart
@@ -69,7 +71,8 @@ Every idea faces these. One fail and it is out, however funny:
 5. **Obvious:** if it was in anyone's banned list, kill it.
 6. **Got it at once:** if it needs explaining, or depends on spotting a font, a colour mix or a code, a plain second beat must
    land for those who miss it. No such beat: kill it.
-7. **True and kind:** no false claim, nothing on the brief's `no_go`, nobody struggling is the joke.
+7. **True and kind:** no false claim, nothing on the brief's `no_go`, and inside what the brand allows: no joke at the product when `joke_ok` is false,
+   no doubter when `doubt_ok` is false, no world outside `worlds_allowed` (when it lists any), nothing that is `not_us`, nobody struggling is the joke.
 
 ## 5. Breed, then let strangers choose
 - Cross the survivors: a smart truth, told with a clever trick, pushed to a crazy size. The best ideas usually need all three.
@@ -84,5 +87,5 @@ Every idea faces these. One fail and it is out, however funny:
 ## Sources
 Ad tools: Goldenberg, Mazursky, Solomon 1999, Marketing Science 18(3): half of 200 award-winning ads fitted six such tools against
 2.5% of 200 ordinary ones; ideas from people taught them were rated more creative and best recalled a day later. Print and TV ads,
-not Shorts. Idea method: Deng, Brucks, Toubia 2026, arXiv 2602.20408 (it measured variety, not quality). Brand forgetting: System1,
-via Tomorrow& 2026: 21% of viewers could not name the brand of an ad they had just watched, so feeling alone is not enough.
+not Shorts. Idea method: Deng, Brucks, Toubia 2026, arXiv 2602.20408 (it measured variety, not quality). Brand forgetting: System1, 2025
+Super Bowl ads: 21% of viewers could not name the brand right after watching, so feeling alone is not enough.

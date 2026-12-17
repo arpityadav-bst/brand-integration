@@ -82,7 +82,7 @@ title, caption and description never do.
 ## Glimpses, not displays (research sweep, 17 Dec 2026)
 
 Seeing a brand makes some viewers leave, and more of them when it sits in the middle of the screen, set apart from
-the scene. Making it bigger does not persuade anyone (EVIDENCE.md). So, outside the turn:
+the scene. Making it bigger helps people remember it, but was not shown to persuade them (EVIDENCE.md). So, outside the turn:
 - A readable logo or label is on screen for about 1 s at a time, off-centre but inside the safe area (SHOT-NOTES.md), on a real object, and nobody looks at it.
   The object itself (the PC, the box) may stay in the set; it is the mark that comes and goes.
 - Never a logo, badge or watermark laid over the picture during the story.

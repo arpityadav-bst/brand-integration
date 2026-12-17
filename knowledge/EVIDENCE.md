@@ -5,17 +5,17 @@ Shorts, so it sets direction, not promises. Never quote these numbers as expecte
 
 | Finding | Source | Rule it supports |
 |---|---|---|
-| Brands tied to the plot do better on memory, attitude and intent than brands merely shown. Making the brand prominent helps memory, not persuasion | Babin et al. 2021, meta-analysis (abstract) [1] | Level 3 by default; a bigger logo is not a better integration |
-| Showing the brand makes people leave; more so when it is central and set apart from the scene. Size had no effect of its own. Many brief appearances beat a few long ones (leaving down 7.9% on average, model estimate) | Teixeira, Wedel, Pieters: 1,998 viewers, 31 TV ads, eye tracking (manuscript) [2] | Glimpses of about 1 s, off-centre, part of a real object |
-| Placing the brand NAME early, long or repeatedly lowers sharing. Drama, surprise and warmth raise it; product information lowers it | Tellis et al. 2019, 109 brands (press release) [3] | Name late and once; one message; at most one claim, on the end card |
+| Brands tied to the plot do better on memory, attitude and intent than brands merely shown. Making the brand prominent helps memory, with no clear harm to persuasion | Babin et al. 2021, meta-analysis (abstract) [1] | Level 3 by default; tie the brand to the plot before making it bigger |
+| Showing the brand makes people leave; more so when it is central and set apart from the scene. Size had no effect of its own. Many brief appearances beat a few long ones (leaving down 7.9% on average, model estimate; clear in only 12 of the 31 ads) | Teixeira, Wedel, Pieters: 1,998 viewers, 31 TV ads, eye tracking (manuscript) [2] | Glimpses of about 1 s, off-centre, part of a real object |
+| Placing the brand NAME early, long or repeatedly lowers sharing. Drama, surprise and warmth raise it; product information lowers it, except for new or expensive products | Tellis et al. 2019, 109 brands (press release) [3] | Name late and once; one message; at most one claim, on the end card |
 | Early brand appearance and personal endorsement lower engagement with sponsored videos. Openly marking them as sponsored raises it | Chen, Yan, Smith 2023 (abstract) [4] | The anchor is never addressed or praised; mark the post as sponsored |
-| A logo inside the scene lifted awareness; a logo laid over the picture reduced the lift. A brand sound in the first 2 s and a recurring character also lifted it | System1 and TikTok, 887 paid ads (vendor, via press) [5] | No floating logo in the story; a sound for the product; a recurring cast |
-| Opening a paid TikTok or Instagram video on product or brand messaging cut the share reaching 25% of it by 44%. Building to a payoff and ending on a positive high went with more views and awareness | Billion Dollar Boy 2026, 5,000 creator videos (agency's own data, via press) [6] | No message in the hook; the payoff ends warm |
+| A logo inside the scene lifted awareness; a logo laid over the picture reduced the lift. A brand sound in the first 2 s and a known brand character (a mascot) also lifted it | System1 and TikTok, 887 paid ads (vendor, via press) [5] | No floating logo in the story; a sound for the product. (A recurring cast is our own extension) |
+| Opening a TikTok or Instagram video on product or brand messaging cut the share reaching 25% of it by 44%. Building to a payoff and ending on a positive high went with more awareness and purchase intent [13] | Billion Dollar Boy 2026, 5,000 creator videos (agency's own data, via press) [6] | No message in the hook; the payoff ends warm |
 | Saying the brand name aloud was the strongest driver of linking the video to the brand; someone using the product also helped. Most creator content is branded too weakly | Kantar 2026, 15,000 sponsored creator videos (via press) [7] | A character says the name once at the turn; hands on the product |
-| Placements that feel out of place hurt the brand; ones that match how the story uses them persuade | Russell 2002 (abstract) [8] | The line belongs to that second of the story |
+| Placements that feel out of place hurt the brand; ones that match how the story uses them persuade (mismatched ones were remembered better) | Russell 2002 (abstract) [8] | The line belongs to that second of the story |
 | Hearing and seeing a brand together is remembered better than either alone, also while using a second screen | Ohio State 2015, 98 and 189 students, sports clips (university summary) [9] | Show it on the word that names it |
-| In sponsored YouTube videos, a longer sponsor part, feature lists and more brand mentions go with less engagement | Two studies, 598 and 1,296 videos (search summaries only) [10] | Short brand moment, one mention |
-| Engagement peaks at a good but not total fit between brand and video; a more visible sponsor gets fewer likes | Barcelos et al., preprint (abstract, via search summary) [11] | Relevant, not the whole topic |
+| In sponsored videos, a longer sponsor part, feature lists and more brand mentions go with less engagement | Two studies, 598 and 1,296 videos (abstracts) [10] | Short brand moment, one mention |
+| Engagement peaks at a good but not total fit between brand and video; a more visible sponsor gets fewer likes | Barcelos et al., preprint (abstract; probably the same 1,296 videos as in [10], so not extra support) [11] | Relevant, not the whole topic |
 | Entertainment and giving pros and cons went with more engagement; disclosure made no clear difference | Yang and Wang 2026, 457 fashion videos over 5 minutes, Bilibili [12] | One honest limit; open disclosure |
 
 
@@ -43,3 +43,7 @@ a competitor (it raised engagement in [12], but it is a legal and tone risk for 
 [10] https://www.tandfonline.com/doi/full/10.1080/10864415.2025.2515725 and https://link.springer.com/chapter/10.1007/978-3-032-20132-4_20
 [11] https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7372264
 [12] https://www.mdpi.com/0718-1876/21/7/212
+[13] https://www.agilitypr.com/pr-agency-news/new-billion-dollar-boy-research-reveals-how-creator-instinct-drives-brand-impact-on-social/
+
+Every link was opened again on 17 Dec 2026 and the claims above corrected where they said more than the source. Two pages were blocked
+([10] first link, [11]); their abstracts were read elsewhere.

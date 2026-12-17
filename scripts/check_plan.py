@@ -259,7 +259,8 @@ def main():
     ap.add_argument("--retention")
     ap.add_argument("--viewer")
     ap.add_argument("--marketing")
-    ap.add_argument("--final", action="store_true", help="is the video really done? needs --viewer and --marketing")
+    ap.add_argument("--final", action="store_true", help="is the video really done? needs --viewer, --marketing and --video")
+    ap.add_argument("--video", help="the finished video, for --final")
     a = ap.parse_args()
     global BASE
     BASE = os.path.dirname(os.path.abspath(a.brief))
@@ -278,11 +279,11 @@ def main():
         check_retention(a.retention, moments)
     seen = {}
     if a.viewer:
-        seen = review(a.viewer, 51, 75, must_no=(54, 60, 68), recall=plan.get("brand"), brief=brief)
+        seen["viewer"] = review(a.viewer, 51, 75, must_no=(54, 60, 68), recall=plan.get("brand"), brief=brief)
     if a.marketing:
-        review(a.marketing, 76, 100, must_yes=(96, 97))
+        seen["marketing"] = review(a.marketing, 76, 100, must_yes=(96, 97))
     if a.final:
-        check_final(plan, brief, a.viewer, a.marketing, seen, gate)
+        check_final(plan, brief, a, seen, gate, report)
     failed = results.count("FAIL")
     print(f"RESULT: {'PASS' if not failed else 'FAIL'} ({failed} fail, {results.count('WARN')} warn)")
     sys.exit(1 if failed else 0)

@@ -62,7 +62,8 @@ Usually the turn, the line either side of it, and a detail added inside shots th
   than half the beats are `change`, `cut` or `add`: that is a new video.
 
 ## 5. Better, not worse
-- Score the original and the remake the same way: the same viewer questions, separate fresh agents, the same frame rate.
+- Score the original and the remake the same way: the same viewer questions, separate fresh agents, the same frame rate. Save the original's
+  result as `review/review_original.md`.
 - Run the same-maker check (`reviews/REVIEWS.md`, section 3).
 - **It is only done if** the new version holds viewers at least as well (the second they would swipe away), answers 60
   and 68 with "No", and does better on 72 and 73 (name and what it does). If the story got worse, go back to the

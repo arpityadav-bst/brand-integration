@@ -17,7 +17,7 @@ A clever opening that loses them has failed. The opening you already have is the
    any full render. Text catches a wrong idea, stills catch a slow one.
 5. **A tie or a loss: the current opening stays.** One fix, one more stills check, then stop. The builder may not overrule it. If a whole-video
    test says the new one is better and the first 10 seconds say it is not, the first 10 seconds decide: those who left never see the rest.
-6. Fill the plan's `opening`: `kept_or_new`, `current_stay` and `new_stay` (average stay score of the last check that was run), and
+6. Save every viewer's reply in `review/review_opening.md`, word for word. Then fill the plan's `opening`: `kept_or_new`, `current_stay` and `new_stay` (average stay score of the last check that was run), and
    `swipe_points`, one `{what, answer}` for every place a viewer said they would leave: how it was fixed, or why it stays.
    A new opening changes the anchor and the echo: fill both again and repeat the swap test.
 

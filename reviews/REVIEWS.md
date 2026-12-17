@@ -151,6 +151,7 @@ rate), in either order, and nothing else:
 **Pass:** it says yes, and the only differences are ones in `beat_map`. Fix any other difference and run it again once.
 Save the reply as `review/review_same_maker.md`. Report its preference honestly, including when it prefers the original.
 
-All files of one video sit in the same `review/` folder: `check_plan.py --final` looks for them there.
+Never write, shorten or improve an answer for a reviewer; a missing or odd answer is asked again or reported. After the last render copy the video to
+`review/video.mp4` again if any review is repeated. All files of one video sit in the same `review/` folder: `check_plan.py --final` looks for them there.
 
 To score the original, run section 1 on it too, with its own fresh agent and the same questions.

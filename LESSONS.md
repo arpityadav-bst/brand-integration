@@ -3,6 +3,13 @@
 One entry per lesson, newest first: date, what happened (with numbers where they exist), and the rule
 or file it changed. A lesson that changes nothing says why.
 
+## 2026-12-17: could the skill fool itself?
+- Tried to pass with fake work: 25 times "fine" passed the viewer test, jury and judge scores could be typed in with no reply kept, an old review passed for a new video, and
+  a brand's "no jokes" was asked but never read. Nobody had done this on purpose; nothing would have noticed.
+- Changed: every reply is kept word for word; `--final` now needs `--video`, the kept replies and real answers, compares the plan's length with the video, and warns on old
+  reviews; IDEAS.md obeys what the brand allows. It still cannot prove that a fresh agent wrote a reply.
+- All outside sources opened again: all real, four of our summaries said more than the source, corrected.
+
 ## 2026-12-17: faces and key action under the app's buttons
 - In a batch of ten Shorts the text was placed well, but faces and key action sat under the buttons and the title, and no check noticed: the safe area was written for
   text only, and every reviewer watched a bare file without the app around it.

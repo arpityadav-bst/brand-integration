@@ -34,7 +34,7 @@ sentence of its own, with a full stop before it: there, `cleared_by` is only "[S
 the joke ("[Name], a [kind]. [Silly thing] not included."). Check captions, title and description the same way.
 
 ## The name must be heard right (brief: `heard_as`, plan: `voice_check.heard`)
-Text-to-speech swallows names. After the voice is made and before the render, run two different speech-to-text models and write what each heard for the name in
+Text-to-speech swallows names. Give the voice the brief's `name_spoken_as`. After the voice is made and before the render, run two different speech-to-text models and write what each heard for the name in
 `voice_check.heard`. If neither matches `heard_as`: respell it in the voice file only, or record again. In an existing video, first check how its own voice says it.
 
 ## Where the name goes when posting
