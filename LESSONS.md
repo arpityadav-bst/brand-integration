@@ -3,6 +3,11 @@
 One entry per lesson, newest first: date, what happened (with numbers where they exist), and the rule
 or file it changed. A lesson that changes nothing says why.
 
+## 2026-12-17: faces and key action under the app's buttons
+- In a batch of ten Shorts the text was placed well, but faces and key action sat under the buttons and the title, and no check noticed: the safe area was written for
+  text only, and every reviewer watched a bare file without the app around it.
+- Changed: SHOT-NOTES.md has one safe area for text and one for faces, product and action; REVIEWS.md 0b shades the covered parts on a frame sheet; `--final` asks for it.
+
 ## 2026-12-17: the opening, "what is it?", and what already works
 - Four remakes with endings the designer loved all brought the brand in late. New openings were made for all four. Two were worse than the old ones and were dropped.
   Why they got made matters more than that they failed: the old opening was not in the vote, and nobody was asked "would you stay?" before building. Added `OPENINGS.md`, step 4c.

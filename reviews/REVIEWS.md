@@ -22,6 +22,18 @@ Fix every stop and every scroll-away point it names, then render. On an `awarene
 (`knowledge/WHAT-IT-IS.md`); give it the product ending as a beat too, when there is one. For an existing video, fix only the points in beats you
 changed or added, and report the rest: they belong to the original. It does not replace the viewer test.
 
+## 0b. Safe-area check (right after the first render, 9:16 videos)
+
+Viewers who watch a bare file never see the app's buttons, so the viewer test cannot catch this. The builder makes a sheet with the
+covered parts shaded and looks at every frame (`SHOT-NOTES.md`, "The safe area"):
+
+`ffmpeg -i video.mp4 -vf "fps=2,scale=270:-2,drawbox=0:0:iw:ih*0.10:black@0.65:fill,drawbox=0:ih*0.75:iw:ih*0.25:black@0.65:fill,drawbox=iw*0.86:ih*0.50:iw*0.14:ih*0.25:black@0.65:fill,tile=8x4" review/safe_%02d.jpg`
+
+Text and the end card's lockup must end a little above the dark part, at 0.72. For each shot: is a face, a working hand, the product or the action that carries the story in the dark part, or behind a caption? Passing
+through for a moment is fine; a moment the story needs is not. Move the camera or the subject, render again, look again. Write in `review/review_safe_area.md`: the
+seconds you found, what you changed, and what stays with the reason (in an edit: what belongs to the original). Nothing found: say so, with the number
+of frames you looked at.
+
 ## 1. Viewer test (seat C, questions 51 to 75)
 
 The viewer must meet the brand the way a real viewer does, so this review is **blind** and runs in
@@ -92,7 +104,7 @@ not clear enough: change what happens on screen, not the words.
 
 ## 2. Marketing review (seat D, questions 76 to 100)
 
-**Give the reviewer:** the brief, the plan, the rendered video, the viewer review, and the retention
+**Give the reviewer:** the brief, the plan, the rendered video, the shaded sheet from 0b, the viewer review, and the retention
 curve if one exists.
 
 **Brief to paste (fill the paths):**
@@ -104,10 +116,12 @@ curve if one exists.
 > posting (81, 82, 84, 86, 90, 92 and the like), write "unknown until posted" and, if the plan states
 > an expectation, quote it as the plan's expectation; never make up a number. Questions 96 and 97 must
 > start with "Yes" or "No". The name is spoken at most once, at or after the turn: do not ask for more mentions. You may ask for the brand
-> to be seen earlier or more clearly, or for what it is to be clearer, not for it to be bigger or held longer. Write `{"answers": {"76": "...", ..., "100": "..."}}` to
+> to be seen earlier or more clearly, or for what it is to be clearer, not for it to be bigger or held longer. Look at the shaded sheet `<review/safe_*.jpg>`, the dark parts are
+> covered by the app: in 98, name any second where a face, the product or the key action is in a dark part. Write `{"answers": {"76": "...", ..., "100": "..."}}` to
 > `<work dir>/review/review_marketing.json`. No em dashes.
 
-**Pass:** all 25 answered; 96 (claims accurate) and 97 (the brand would repost it) start with "Yes".
+**Pass:** all 25 answered; 96 (claims accurate) and 97 (the brand would repost it) start with "Yes"; and 98 names no covered face, product or
+key action that the story needs (the script cannot read this, you do; in an edit the original's own shots are only reported).
 Run: `python scripts/check_plan.py plan.json --brief brief.json --marketing review/review_marketing.json`
 
 The marketing answers to 99 and 100 become the report line to the client and the lesson for
@@ -121,6 +135,7 @@ The marketing answers to 99 and 100 become the report line to the client and the
 | 96 or 97: other companies' names on a real screen | Cover them before the render, or get the brand to clear them (`real_screens.handled`) |
 | 97: a caption or time that disagrees with the screen | Match the caption to the screen |
 | 97: the brand is hard to see, or nobody can tell what it is | Make it clearer, not bigger: `knowledge/WHAT-IT-IS.md` |
+| 98: a face, the product or the key action under the app's buttons or title | Move the camera or the subject into the safe area, then repeat 0b |
 | 97: off-brand look or tone | Re-read the brief's `not_us` (question 25) and `identity`; fix the shot notes |
 | 97: a no-go shown | Remove it; it should have been caught at the gate, so add it to the brief's `no_go` |
 

@@ -109,7 +109,7 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
      A product that is suspected, used or knocked over is part of the story, not focus.
    - Every beat says whether the brand is in it, whether the brand is the focus, and whether the story
      moves; a beat where the brand is the focus must also move the story. Every brand beat gets a
-     `shot_note` the render skill can follow (position in frame, size, how long, lighting, sound).
+     `shot_note` the render skill can follow (position in frame, inside the safe area; size, how long, lighting, sound).
    - Every brand beat's `shot_note` covers the points in `knowledge/SHOT-NOTES.md`.
    - Log every change to the original story in `changes_to_story` with the reason.
    - Only claims from the brief's `provable_claims`, word for word, listed in `claims`. A claim-like
@@ -149,6 +149,10 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
    closest, and captions keep the original's look. **A scouted video with no story skill** goes to the video skill whose look is closest
    to the one chosen.
 
+   **After the first render, the safe-area check** (`reviews/REVIEWS.md`, section 0b): faces, the product and the key action are not under the app's buttons
+   or title. Save it as `review/review_safe_area.md` and fix it before the viewer test.
+   Repeat it, with a new sheet, after every later render that changes the picture.
+
 8. **Viewer test (seat C).** A fresh blind agent per `reviews/REVIEWS.md`, video only, no brand words.
    Run the gate with `--viewer`. On an `awareness` campaign a wrong or unsure 73b is a fail too, even when the script prints PASS (`--final` fails on it). On a fail, fix the beat named in REVIEWS.md and re-render; one fix
    round. If it still fails, do not ship: report to the user with the failing answers and a proposed
@@ -164,7 +168,7 @@ Paths in the steps below are relative to it unless they start with `scripts/` or
 
 10. **Is it really done?** Run the gate once more on the finished video, with everything:
     `python scripts/check_plan.py <plan.json> --brief <brief.json> --viewer <review_viewer.json> --marketing <review_marketing.json> --final`.
-    It fails when a step was skipped: the script read, the same-maker check, the voice check, or 73b on an `awareness` campaign. Only a PASS here is "done".
+    It fails when a step was skipped: the script read, the safe-area check, the same-maker check, the voice check, or 73b on an `awareness` campaign. Only a PASS here is "done".
     **Report.** Tell the user in a few lines: level and pattern, the seconds of the anchor, turn, first
     name and echo, the three viewer "no" answers, whether the viewer recalled the name, and the answer to
     question 99, and whether the viewer knew what kind of thing it is (73b). For an existing video, also what changed, whether it got better, and where the original still wins. After posting, when a retention curve exists, re-run the gate with

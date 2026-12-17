@@ -5,14 +5,29 @@ these are the points that decide whether the brand moment reads. Each comes from
 render (reel and diorama sessions, Dec 2026). The render skill may already enforce some of them; the
 note still names them so nothing is left to memory.
 
+## The safe area (9:16): what the app covers
+The app lays its own title, buttons and search bar over the video. A face or an action under them is not seen. Parts of the frame, from the top left:
+
+| What | Left to right (x) | Top to bottom (y) |
+|---|---|---|
+| **Text**, labels, logos, the end card's lockup | 0.08 to 0.92 | 0.10 to 0.72 |
+| **Faces, hands at work, the product or brand object, the action that carries the story** | 0.08 to 0.92 | 0.10 to 0.75, and below any text at the top (a two-line caption there ends at about 0.22, so start at 0.24) |
+| **Both, in the lower half** (y over 0.50) | stop at 0.86: the buttons are on the right | |
+
+- Backgrounds fill the whole frame. A body or a big prop may run out of the area; the face, the hands and the part that does something may not.
+- "Off-centre" always means off-centre **inside** this area. The anchor counts too: a brand object under the buttons has not been seen.
+- Plan it in the `shot_note`; test it on the render (REVIEWS.md, "Safe-area check"). In an edit of a finished video it covers what you add or change; the rest is
+  the original's, name it in the report.
+- The numbers were measured on one batch of Shorts. Apps move their buttons: look at a posted video now and then.
+
 ## The anchor (inside the hook)
-- In the set from the first seconds: off-centre, not named, not looked at, not lit as a pack shot.
+- In the set from the first seconds: off-centre inside the safe area, not named, not looked at, not lit as a pack shot.
 
 ## The product at the turn, name and payoff
 - Was already in the scene. It never pops in from nowhere or appears on its spoken word.
 - Is used: a hand on it, doing the thing the line says. Floating products and self-placing parts read as wrong.
 - Reads on a phone without being put on display: the product and the hand or face using it share the frame,
-  together filling 30% to 70% of it, the product a little off-centre. Never a speck, never cut by the frame
+  together filling 30% to 50% of it (up to about 40% under a caption at the top), the product a little off-centre, face, hands and product inside the safe area. Never a speck, never cut by the frame
   edge, never alone in the middle (it reads as a product shot).
 - Contrasts with the set: a product the colour of the table vanishes.
 - Stays the same in every shot (model, colour, size).
@@ -26,7 +41,7 @@ note still names them so nothing is left to memory.
 - The render waits until every logo and texture has loaded (one test showed a blank plate, another a
   pale flash in the hook).
 - Check the aspect ratio of the output frame (a squeezed render passed people and two reviews).
-- Text sits in the 9:16 safe area (x 0.08 to 0.92, y 0.10 to 0.72), one text element per zone, labels
+- Text sits in its safe area (the table above), one text element per zone, labels
   never over captions, and holds dead still once settled.
 - Check contrast of captions and brand-colour keywords against what is behind them.
 - Exact product names on screen; metaphors belong in the voice, with "like".
@@ -39,7 +54,8 @@ note still names them so nothing is left to memory.
 
 ## End card
 - Starts about 0.65 s after the last word and holds at least 2.5 s over a moving frame (a card up for
-  about 1 s failed a marketing review; the gate warns under 2.5 s). A product ending instead runs about 2 s, real footage, moving, with
+  about 1 s failed a marketing review; the gate warns under 2.5 s). A product ending instead runs about 2 s, real footage, moving, its
+  main action inside the safe area, with
   "[Name], a [kind]" and at most the line that clears up a joke (WHAT-IT-IS.md).
 - The brand name, the web address and at most one provable claim, word for word; never over an actor, the product or the last caption; on
   one shot only (jumping between two shots reads as a stutter).

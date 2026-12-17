@@ -56,7 +56,7 @@ When someone asks: the 2 s product ending, made once and joined to each video, i
 Never a full remake for this.
 
 For the product ending alone, the story is untouched, so there is no plan file, idea search, 4b or 4c. Do this: fill the brief; check the original for
-jokes that now read as claims; make the ending; watch it once with sound; then the viewer test (54, 60, 68 "No", 72 and 73b right), the same-maker check
+jokes that now read as claims; make the ending; watch it once with sound; the safe-area check on the ending; then the viewer test (54, 60, 68 "No", 72 and 73b right), the same-maker check
 (the ending is the only difference allowed) and the marketing review (take the plan out of its prompt, "no plan" where a
 question needs one; 96 and 97 must be "Yes"). Read the answers by hand against those rules. Anything that touches the story itself is an
 ordinary edit: REMAKES.md and the full gate.
