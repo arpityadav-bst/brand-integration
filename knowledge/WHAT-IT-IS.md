@@ -15,7 +15,8 @@ Brief: `product_kind` (one or two plain words: "mobile game") and `kind_words` (
 hold. The script only looks for the word, so read every 73b answer yourself.
 
 ## How to say it without an ad (plan: `what_it_is`)
-1. **`product ending`**: about 2 s of the real product moving, **after the story**, with "[Name], a [kind]" on it, then straight back to the first frame.
+1. **`product ending`**: about 2 s of the real product moving, **after the story**, with the name or logo on it, then straight back to the first frame.
+   Add the kind ("[Name], a [kind]") only when the footage alone does not show what it is, or 73b came back wrong without it. Gameplay shows a game; a box may not.
    The surest way in our test. On screen only, never spoken. It is the end card (`end_card.kind: "product"`), comes after the echo, has no "download" and no web
    address, and is the one end card that need not be in the world of the story. List the footage in `real_screens` like any product screen; with no times or counts in it, `shown_facts` is `["none shown"]`.
 2. **`character line`**: someone in the story says the kind in passing ("everyone in this game used to be somebody else"). Works
@@ -27,11 +28,12 @@ A shot of the product or a phone **inside** the story comes last: it did not tel
 Many viewers leave before the ending. So on an awareness campaign with a product ending, also fill `what_it_is.early`: what says it
 earlier (2, 3, or 4 in a silent video). Using both did not score higher with people who watched to the end; it is for those who do not.
 
-## Saying what it is turns jokes into claims (plan: `joke_as_claim`)
-As long as nobody knows it is a game, "added [a silly thing] to my base" is a joke. Say it is a game and viewers believe the game has it. List every
-invented thing shown or said: `{thing, real_feature, cleared_by}`, with the exact clearing sentence as `cleared_by`. On the end card it is a
-sentence of its own, with a full stop before it: there, `cleared_by` is only "[Silly thing] not included." If it is not real, change it or clear it up inside
-the joke ("[Name], a [kind]. [Silly thing] not included."). Check captions, title and description the same way.
+## Saying what it is can turn jokes into claims (plan: `joke_as_claim`)
+As long as nobody knows it is a game, "added [a silly thing] to my base" is a joke. Say it is a game and some viewers may believe the game has it. List every
+invented thing shown or said: `{thing, real_feature, could_pass_as_real}`. `could_pass_as_real` is true when a viewer could fairly think the product
+really has it: it is plausible, shown straight, with no exaggeration that marks it as a joke. **Then change the joke**: make it plainly impossible, push it
+further, or swap it for a real feature. **Never add a disclaimer** ("[Silly thing] not included", "not a real feature"): by the end the viewer has seen the
+whole joke, and a line explaining it reads like small print and spoils the ending. Check captions, title and description the same way.
 
 ## The name must be heard right (brief: `heard_as`, plan: `voice_check.heard`)
 Text-to-speech swallows names. Give the voice the brief's `name_spoken_as`. After the voice is made and before the render, run two different speech-to-text models and write what each heard for the name in
@@ -48,7 +50,7 @@ Format, topic and age were not separated, so the name may not be the cause, but 
 | **The video** | most of the work |
 | Instagram caption | there is no title, so the first words do its job: **the joke first, then the name and what it is**, before the "more" cut |
 
-Instagram: "[the joke in one line]. [Name] is a [kind], [silly thing] not included." Opening with the name is a WARN, not a fail: we have no
+Instagram: "[the joke in one line]. [Name] is a [kind]." No disclaimer. Opening with the name is a WARN, not a fail: we have no
 results against it there. Set the plan's `platform`. No URL anywhere.
 
 ## A finished video that only lacks this

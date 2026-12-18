@@ -3,6 +3,12 @@
 One entry per lesson, newest first: date, what happened (with numbers where they exist), and the rule
 or file it changed. A lesson that changes nothing says why.
 
+## 2026-12-18: no disclaimers at the end
+- Following the joke rule, two client videos ended on "[Name], a mobile game. [Silly thing] not included." The team asked for it out: by then the
+  viewer has seen the whole joke, and a line saying it is not real explains it after it landed, like small print.
+- Changed: a joke that could pass as a real feature is changed, never disclaimed (`could_pass_as_real` replaces `cleared_by`); a reviewer's question is
+  never answered with added copy; the kind on the product ending is optional, only when the footage does not show it or 73b failed without it.
+
 ## 2026-12-17: could the skill fool itself?
 - Tried to pass with fake work: 25 times "fine" passed the viewer test, jury and judge scores could be typed in with no reply kept, an old review passed for a new video, and
   a brand's "no jokes" was asked but never read. Nobody had done this on purpose; nothing would have noticed.

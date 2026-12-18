@@ -93,7 +93,7 @@ unread), counts as "Yes". Run:
 - 60 "Yes" about the product ending: shorten it or let it move more, once. Still "Yes": report it.
 - 60 "No", but it dragged somewhere: not a fail, a pace note (PACE.md).
 - 73b wrong or unsure: `knowledge/WHAT-IT-IS.md`. On an `awareness` campaign fix it before the video is reported done. An invented thing the viewer
-  takes for a real feature: clear it up (`joke_as_claim`).
+  takes for a real feature: change the joke, never add a line saying it is not real (`joke_as_claim`).
 - 68 "Yes" (felt tricked): the payoff was not set up. Plant the problem earlier, or drop a level.
 - 72 wrong or blank: make the label bigger or turn it to camera at the turn (within 4 words and
   1.5 s), add a character's mention at the turn only if no one says the name yet (never the narrator),
@@ -151,7 +151,8 @@ rate), in either order, and nothing else:
 **Pass:** it says yes, and the only differences are ones in `beat_map`. Fix any other difference and run it again once.
 Save the reply as `review/review_same_maker.md`. Report its preference honestly, including when it prefers the original.
 
-Never write, shorten or improve an answer for a reviewer; a missing or odd answer is asked again or reported. After the last render copy the video to
+A reviewer's question is the reviewer's own. Never add a line, caption or card only to answer one. If several readers share the doubt, change the
+story, shot or joke so it does not come up; if it is one reader's, note it and move on. Never write, shorten or improve an answer for a reviewer; a missing or odd answer is asked again or reported. After the last render copy the video to
 `review/video.mp4` again if any review is repeated. All files of one video sit in the same `review/` folder: `check_plan.py --final` looks for them there.
 
 To score the original, run section 1 on it too, with its own fresh agent and the same questions.

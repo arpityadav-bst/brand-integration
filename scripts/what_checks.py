@@ -72,10 +72,11 @@ def check_what(p, b, gate, report):
 
 def check_jokes(p, gate):
     j = p.get("joke_as_claim")
-    ok = isinstance(j, list) and all(isinstance(x, dict) and text(x.get("thing")) and isinstance(x.get("real_feature"), bool) for x in j)
-    gate(ok, "jokes: joke_as_claim lists each invented thing as {thing, real_feature, cleared_by} ([] when there is none)")
-    loose = [x["thing"] for x in j if not x["real_feature"] and not text(x.get("cleared_by"))] if ok else []
-    gate(not loose, "jokes: nothing invented can be taken for a real feature" + (f" (clear up: {loose})" if loose else ""), warn_only=PROVISIONAL)
+    ok = isinstance(j, list) and all(isinstance(x, dict) and text(x.get("thing")) and isinstance(x.get("real_feature"), bool)
+                                     and isinstance(x.get("could_pass_as_real"), bool) for x in j)
+    gate(ok, "jokes: joke_as_claim lists each invented thing as {thing, real_feature, could_pass_as_real} ([] when there is none)")
+    loose = [x["thing"] for x in j if not x["real_feature"] and x["could_pass_as_real"]] if ok else []
+    gate(not loose, "jokes: nothing invented could pass as a real feature" + (f" (change the joke, never add a disclaimer: {loose})" if loose else ""), warn_only=PROVISIONAL)
 
 
 def check_working(p, gate, report):
@@ -135,13 +136,11 @@ def shown_early(p, beat):
 
 
 def kind_line(line, b, p):
-    """End card lines that are not claims: '[Name], a [kind]' and the line that clears up a joke."""
+    """End card lines that are not claims: '[Name], a [kind]'."""
     brand, plain = name_re(p.get("brand")), norm(line)
     rest = norm(brand.sub("", line)) if brand else plain
     kind = norm(b.get("product_kind") or "")
-    jokes = p.get("joke_as_claim") if isinstance(p.get("joke_as_claim"), list) else []
-    cleared = [norm(x.get("cleared_by")) for x in jokes if isinstance(x, dict) and text(x.get("cleared_by"))]
-    return bool(kind) and re.sub(r"^(?:is )?(?:a|an|the) ", "", rest) == kind or plain in cleared
+    return bool(kind) and re.sub(r"^(?:is )?(?:a|an|the) ", "", rest) == kind
 
 
 def kind_known(ans, b):

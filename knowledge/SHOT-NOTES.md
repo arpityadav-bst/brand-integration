@@ -56,7 +56,7 @@ The app lays its own title, buttons and search bar over the video. A face or an 
 - Starts about 0.65 s after the last word and holds at least 2.5 s over a moving frame (a card up for
   about 1 s failed a marketing review; the gate warns under 2.5 s). A product ending instead runs about 2 s, real footage, moving, its
   main action inside the safe area, with
-  "[Name], a [kind]" and at most the line that clears up a joke (WHAT-IT-IS.md).
+  the name or logo, plus the kind only when the footage does not show it (WHAT-IT-IS.md). Never a disclaimer line.
 - The brand name, the web address and at most one provable claim, word for word; never over an actor, the product or the last caption; on
   one shot only (jumping between two shots reads as a stutter).
 
