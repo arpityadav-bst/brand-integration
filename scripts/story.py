@@ -51,10 +51,11 @@ def gameplay(beats, facts, illustrated, discovery=None):
     questions=[]
     for i,row in links:
         proof=row["play"]
-        require(proof,"fact visible_before action visible_result question","Player evidence")
+        require(proof,"fact visible_before action visible_result question instead","Player evidence")
         fact=proof["fact"]
         check(fact in row["facts"] and facts.get(fact,{}).get("verified") is True,
               "Player action needs a verified fact on the same beat")
+        check(facts[fact].get("move"),"A feature name cannot carry the story. Use a fact with a recorded move")
         before,action,result=visual_move(proof["visible_before"],proof["action"],proof["visible_result"],proof["question"],facts[fact])
         scene=norm(row["story"])
         pos=scene.find(action)
@@ -63,6 +64,10 @@ def gameplay(beats, facts, illustrated, discovery=None):
         def shows(quote,shots):
             return any(quote in norm(s["story"]) and fact in s["facts"] and s.get("story_moves") is True for s in shots)
         check(before in scene[:pos] or shows(before,beats[:i]),"Show the initial state before the action")
+        option=norm(proof["instead"])
+        seen=[norm(" ".join(s.get(k,"") for k in ("story","spoken","caption"))) for s in beats[:i+1]]
+        check(option not in (before,action,result) and any(option in s for s in seen),
+              "Show the option the player passed up, by the time of the move. Without it there is no choice")
         check(action not in result and result not in action and
               (result in scene[pos+len(action):] or shows(result,beats[i+1:])),
               "Show the consequence after the move with the same verified fact")
@@ -78,6 +83,16 @@ def gameplay(beats, facts, illustrated, discovery=None):
         check(norm(discovery["next_curiosity"]) in questions and
               norm(discovery["audience_question"])!=norm(discovery["next_curiosity"]),
               "Tie curiosity about playing to the cited beat, separate from the hook")
+
+
+def no_intro(beats, name):
+    """Readers left at the caption that introduced the game. The name rides on the move or on something in the shot."""
+    rex=name_re(name)
+    for i,beat in enumerate(beats,1):
+        check("play" in beat or not rex.search(beat.get("caption","")),
+              f"Beat {i} has a caption that introduces the game. Put the name on something in the shot or on the move itself")
+    check(any(rex.search(" ".join(beat.get(k,"") for k in ("story","spoken","caption"))) for beat in beats),
+          "Show the name inside the story")
 
 
 def story(b, p, root, scope, notes, full):
@@ -100,6 +115,7 @@ def story(b, p, root, scope, notes, full):
     require(discovery, "audience_question visible_outcome likely_inference next_curiosity", "Story")
     if b["category"]=="game":
         gameplay(p["beats"],b["facts"],p["representation"]=="illustration",discovery)
+        no_intro(p["beats"],b["brand"])
     check(p["representation"] in ("property", "screen", "illustration", "original", "footage"), "Unknown representation")
     assets(b, p, scope, root)
     end, hook = p["duration_s"], p["hook_end_s"]

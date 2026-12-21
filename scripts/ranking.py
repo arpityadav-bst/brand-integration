@@ -36,8 +36,12 @@ def ballot(order,receipt,*,inspect=False):
           "Give valid concerns for all three scripts")
     def remap(rows):
         return {letter:rows[str(i)] for i,letter in enumerate(order,1)}
+    curious=out.get("curiosity")
+    check(isinstance(curious,dict) and set(curious)==set("123") and set(curious.values())<={"PASS","HOLD"},
+          "Say PASS or HOLD on curiosity for each script")
     result=dict(session=receipt["session"],order=order,ranking=[order[i-1] for i in ranking],
-                reasons=remap(reasons),risks=remap(risks),margin=out["margin"],objection=out["objection"])
+                reasons=remap(reasons),risks=remap(risks),margin=out["margin"],objection=out["objection"],
+                curiosity=remap(curious))
     block=out.get("blocker")
     if out["objection"]:
         require(block,"scope code evidence","Explain the objection")
@@ -73,6 +77,8 @@ def decide(judges):
     first=[j["ranking"][0] for j in judges]
     check(any(first.count(k)>=2 for k in first),"No first-place majority. Keep the split decision.")
     winner=max("ABC",key=first.count)
+    check(sum(j["curiosity"][winner]=="PASS" for j in judges)>=2,
+          "The winning script leaves the judges curious about the story, not the product. Rework the idea before more reviews")
     for j in judges:
         if j["objection"]:
             check(isolated_loser(j,winner),"Script objection. "+j["blocker"]["evidence"])

@@ -129,6 +129,28 @@ def source(row, label, scope):
         check(row.get("expires", "") is None and text(row.get("valid_while")), f"{label} needs a validity condition")
 
 
+MOVES = 8
+STAGES = "before action result limit"
+
+
+def describe(row):
+    """A feature name alone tells a writer nothing about play. Give the whole move where one is recorded."""
+    move = row.get("move")
+    if not move:
+        return row["statement"]
+    return (f"{row['statement'].rstrip('.')}. Before: {move['before']} The player: {move['action']} "
+            f"What visibly changes: {move['result']} Limit: {move['limit']}")
+
+
+def moves(facts):
+    """Facts that can carry a game story: what the player does and what an observer then sees."""
+    found = {k: row["move"] for k, row in facts.items() if row.get("move") is not None}
+    for key, move in found.items():
+        require(move, STAGES, f"Move {key}")
+        check(len({norm(move[k]) for k in ("before", "action", "result")}) == 3, f"Move {key} needs three different stages")
+    return found
+
+
 def brief(b):
     require(b, "brand category market language edition campaign_goal product_kind product_action "
             "problem_before change_after takeaway recognition_asset natural_home use_situation "
@@ -147,6 +169,11 @@ def brief(b):
         require(row, "statement", key)
         source(row, key, scope)
     unique([x["statement"] for x in facts.values()], 15, "Observations")
+    found = moves(facts)
+    if b["category"] == "game":
+        check(len(found) >= MOVES, f"Need {MOVES} moves from public sources, each with {STAGES.replace(' ', ', ')}. "
+              f"Found {len(found)}. A feature name cannot carry a story")
+        unique([x["action"] for x in found.values()], MOVES, "Moves")
     check(sum(x.get("distinctive") is True for x in facts.values()) >= 3,
           "Find three distinctive facts. No exclusivity claim is needed.")
     check(set(b["provable_claims"]) <= {x["statement"] for x in facts.values() if x.get("claim_allowed") is True},

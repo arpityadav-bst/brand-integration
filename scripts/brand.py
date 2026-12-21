@@ -6,7 +6,7 @@ import argparse
 import json
 import random
 from pathlib import Path
-from policy import (BASE, MINDS, PROFILES, STYLE, LENSES, POLICY, brief, check, digest,
+from policy import (BASE, MINDS, PROFILES, STYLE, LENSES, POLICY, brief, check, describe, digest,
                     file_id, questions, read, require, source_id, text)
 from creative import Records, explore, eliminate, ballot, chosen, selected_facts
 
@@ -27,7 +27,7 @@ def script_perception(script, story_key, p, b):
     refs = {k for beat in p["beats"] for k in beat["facts"]}
     return dict(promise_id=digest([story_key, script]), perception=script["perceived_promise"],
                 interest_reason=script["interest_reason"],
-                facts={k: b["facts"][k]["statement"] for k in sorted(refs)})
+                facts={k: describe(b["facts"][k]) for k in sorted(refs)})
 
 
 def verify_promise(review, confirmation):
@@ -40,9 +40,9 @@ def template(kind):
         return dict(id="", platform="", method="", recipe="", evidence=[], source_mode="", campaign_source="")
     if kind == "source":
         return dict(statement="", distinctive=False, claim_allowed=False, source="", scope=["", "", ""],
-                    checked_on="", verified=False, permission="", permitted=False, expires=None, valid_while="")
+                    checked_on="", verified=False, permission="", permitted=False, expires=None, valid_while="", move=None)
     if kind == "asset":
-        return dict(template("source"), file="", sha256="", type="", platforms=[], cleared=False)
+        return dict({k: v for k, v in template("source").items() if k != "move"}, file="", sha256="", type="", platforms=[], cleared=False)
     if kind == "receipt":
         return dict(role="", job="", session="", isolated=None, started="", finished="", input_id="", output={})
     name = "brand-brief" if kind == "brief" else "integration-plan"
@@ -75,10 +75,24 @@ def game_check(slot):
     if purpose(slot) == "demonstration":
         return ("Game demonstration. Show the starting game state, the player's move and its visible "
                 "in-game result in order. A caption, camera reveal or personal reaction alone cannot prove the effect.")
-    return ("Game story. Can a stranger identify the specific game activity and see why it changes the player's behavior? "
-            "Speech or on-screen words can identify it. Show the setup, player action and personal consequence. "
-            "A generic reaction or private notes alone are insufficient. No gameplay change is required unless "
-            "the story implies a gameplay effect. Then show the game state, move and resulting change.")
+    return ("Game story. Can a stranger identify the specific game activity, see the choice the player faces, the move, "
+            "and what that move changes in the game, before the ending? Speech or on-screen words can identify the "
+            "activity. The choice and the change must be seen. A personal consequence can follow and carry the feeling. "
+            "A generic reaction, a result nobody sees or private notes alone are insufficient.")
+
+
+CURIOUS = (" Ask yourself what you would now want to try or find out in the product itself, and which moment made you "
+           "want it. Interest in the joke, the characters or the trend alone does not count.")
+
+
+CAUSE = ("Keep the people, props and trend. Replace the activity with an ordinary alternative. "
+         "If the same decision and payoff still work, rethink the cause. Show what the audience "
+         "might want to try, discover or experience through the outcome. A closing question alone cannot do this.")
+
+JURY_TASK = ("Rank by interest, credibility, feeling and what you would share. In each reason say what, "
+             "if anything, you would want to explore about the product and which moment earned it. "
+             "Exclude pitches where only the unrelated gag or relationship matters. "
+             "Return ranking, last_tied, eligible and reasons.")
 
 
 def product_context(b,slot):
@@ -88,13 +102,13 @@ def product_context(b,slot):
           "Select verified, permitted product details")
     return dict(purpose=mode,goal=b["campaign_goal"],situation=b["use_situation"],
                 before=b["problem_before"],action=b["product_action"],after=b["change_after"],
-                evidence={k:v["statement"] for k,v in facts.items()})
+                evidence={k:describe(v) for k,v in facts.items()})
 
 
 def packet(b, slot, lens):
     focus, boundary, _ = PROFILES[b["category"]]
     selected=selected_facts(b,slot)
-    observations={k:b["facts"][k]["statement"] for k in selected}
+    observations={k:describe(b["facts"][k]) for k in selected}
     return dict(task=LENSES[lens], question=focus, evidence_limit=boundary, treatment=STYLE,
                 direction=slot["recipe"], platform=slot["platform"],
                 brief={k: b.get(k) for k in ("brand", "product_kind", "audience", "campaign_goal", "market",
@@ -102,7 +116,7 @@ def packet(b, slot, lens):
                        "no_go", "not_us", "provable_claims")},
                 observations=observations,
                 context={k:v for k,v in product_context(b,slot).items() if k!="evidence"},
-                start="Only observations are evidence. Identify a real choice, visible change and unknowns. A story can exaggerate a reaction to that choice. A demonstration needs proof of its result. In either form, remove cues implying unsupported features, even with a skit label. What would a stranger want to try or experience?",
+                start="Use verified observations. Vary the details, dilemmas and emotions where the brief allows. Exaggerate reactions freely. Prove implied features and demonstrated effects. "+CAUSE,
                 distinctive=[k for k in selected if b["facts"][k].get("distinctive") is True],
                 exercise="Four perspectives, three obvious exclusions, twelve short titles. Expand three different stories. In entry show what someone wants or risks. In turn show the verified detail changing the outcome. In retell capture why a friend would share it. Remove the name mentally. If the product detail can also disappear, rebuild the idea. Preserve the recipe.")
 
@@ -166,7 +180,7 @@ def run(a):
         material=packet(b,slot,a.lens)
         if game:
             material["question"]=criterion
-            material["exercise"]+=" Quote visible_before, player_action and visible_result in shot order. Write any essential on-screen or spoken words into the scene. Keep player_question within the verified fact."
+            material["exercise"]+=" Quote visible_before, player_action and visible_result in shot order. Write any essential on-screen or spoken words into the scene. Keep player_question within the verified fact. Stand on a fact that records a move. Show the other option the player had, so a viewer sees a choice they could make too, and show what the move changed before the ending. Never spend a shot or caption only on introducing the game."
             limits={k:f["unsupported_phrases"] for k,f in selected_facts(b,slot).items() if f.get("unsupported_phrases")}
             if limits:
                 material["unsupported_phrases"]=limits
@@ -187,7 +201,7 @@ def run(a):
         token = records.bind("kill")
         pitches = [{"id": k, "pitch": v["pitch"]} for k, v in kill["pool"].items()]
         random.Random(token).shuffle(pitches)
-        return dict(result, next_role="jury", input_id=token, material=pitches)
+        return dict(result, next_role="jury", input_id=token, material=pitches, task=JURY_TASK)
     finalists = ballot(records, kill)
     if a.action == "jury":
         return dict(result, qualified=finalists, selection_id=records.bind("jury"))

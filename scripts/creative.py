@@ -64,6 +64,7 @@ def exercise(out, lens, facts, game=False):
         require(x, "title story entry turn feeling retell fact", lens)
         check(x["title"] in titles and x["fact"] in facts, f"{lens} needs a real title and sourced fact")
         if game:
+            check(facts[x["fact"]].get("move"),f"{lens} stands on a feature name. Use a fact with a recorded move")
             require(x,"visible_before player_action visible_result player_question",lens)
             before,action,result=visual_move(x["visible_before"],x["player_action"],x["visible_result"],
                                              x["player_question"],facts[x["fact"]])
