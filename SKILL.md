@@ -11,6 +11,14 @@ Work only to the requested stopping point. An audit is read-only. Use the availa
 
 Use the V3 policy and review procedure. Read the bundled craft guidance from 62d306c only as needed. Its old end cards, universal swap rule, habitual game prompts, campaign defaults, fixed timing gates and copy prescriptions do not govern this version. Never substitute V2’s overall verdict for V3 checks. Missing or changed source means hold.
 
+## Independent reviews
+
+When the user authorizes reviews, use a fresh reviewer in the environment running this skill. In Claude Code use a new isolated Agent session. In Codex use a fresh subagent without parent history (`fork_turns="none"`) when permitted. In other hosts use an equivalent isolated session. Follow explicit user choices and existing run bindings. For offline-only work use a genuinely offline worker. Never switch services or start a separate CLI automatically.
+
+- Before reserving work, confirm the host can isolate context, return a distinct session ID and handle the material. For a finished video confirm visual access and same-session follow-up. If a capability is missing, preserve the draft and report the single missing step. Never substitute self-review.
+- Start one session per independent judgment. Pass only the approved role instructions, material and response shape. Exclude parent messages, files, expected answers and previous opinions from blind sessions. No tools or project browsing for reviewers. Supply approved images directly. Give a blind viewer neutral media alone first. Record the unaided recap before asking follow-ups in that same session. The separate marketing reviewer gets only the evidence required by its role.
+- Keep the original response, actual host, model and session identity in the caller's records. Preserve holds and spending limits. With Shorts Maker use its existing tickets once. Never add another review for the same role.
+
 ## Decide what matters
 
 With only a short brief, `python -B scripts/brand.py concept BRIEF.json` returns a draft boundary. Use the supplied identity and truthful context to propose a provisional script and shot list. A travel creator can plan a trip using neutral props without claiming a stay. Never invent amenities, testimonials or property visuals. Preserve the complete evidence and review requirements for qualified production.
