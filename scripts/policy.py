@@ -1,0 +1,189 @@
+"""Shared local Brand Integration rules. No provider or production dependencies."""
+import hashlib
+import json
+import re
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+HOME = Path(__file__).resolve().parents[1]
+BASE = HOME
+BASE_HASH = "e6a6719c6cad21589c561029fda04402001fcdb951fce885d0cdcd01810d0044"
+POLICY = "brand-integration-v3.0"
+PROFILES = {
+    "game": (
+        "What move would someone try, and what visibly changes?",
+        "Separate actual mechanics from illustration. Verify every implied action, reward and consequence.",
+        "What could a player actually do here? Which result did the clip imply?"
+    ),
+    "travel": (
+        "What would staying at this particular property feel like? What detail proves it?",
+        "Use authorized property material. Distinguish nearby attractions from the stay. Verify access, inclusions, distances and season. Never promise a sighting.",
+        "What would a guest expect on site or included in the stay? What belonged to the surrounding area?"
+    ),
+    "software": (
+        "What task can the viewer repeat on the shown version and plan?",
+        "Use real, cleared screens. Check access, actions and results. Redact private data before sharing.",
+        "What task, result and access level would a user reasonably expect?"
+    ),
+    "other": (
+        "What would someone believe they can experience, do or obtain?",
+        "Discovery only until the category, appropriate evidence, representation and review needs are resolved.",
+        "Which expectations require evidence or specialist review?"
+    ),
+}
+MINDS = ("smart", "clever", "crazy")
+LENSES = {
+    "smart": "Start with a real dilemma for this audience. Show what a sensible person expects, then a verified detail that changes their decision. Try different stakes.",
+    "clever": "Set a prediction the viewer can test. Use a visual clue, sound or repeated gesture whose meaning changes because of a product detail. Pay it off in the shot.",
+    "crazy": "Push a reaction, scale or point of view to an absurd extreme. Keep the real capability ordinary and accurate. The joke must reveal why the real change matters."
+}
+STYLE = (
+    "Show a recognizable detail early during real action. Place the readable name naturally while the story moves. "
+    "Preserve the payoff and a visual callback. No promotional pause, final name, forced question, CTA, brand suffix or end card. "
+    "Show the consequence and leave a genuine reason to explore. Preserve required disclosures."
+)
+
+
+def check(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def text(x):
+    return isinstance(x, str) and x.strip().casefold() not in {
+        "", "unknown", "pending", "todo", "tbd", "?", "placeholder", "fill", "none", "n/a"
+    }
+
+
+def require(row, fields, where):
+    check(isinstance(row, dict), f"{where} must be an object")
+    missing = [k for k in fields.split() if not text(row.get(k))]
+    check(not missing, f"{where} needs {', '.join(missing)}")
+
+
+def norm(s):
+    return " ".join(s.casefold().split())
+
+
+def unique(items, minimum, label):
+    check(isinstance(items, list) and len(items) >= minimum and all(map(text, items))
+          and len({norm(x) for x in items}) == len(items), f"{label} needs {minimum} or more distinct entries")
+
+
+def digest(obj):
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False, allow_nan=False,
+                                     separators=(",", ":")).encode()).hexdigest()
+
+
+def file_id(path):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1048576), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def source_id():
+    """Pin the bundled sources from 62d306c before using the shared helpers."""
+    names = ["QUESTIONS.md", "templates/brand-brief.json", "templates/integration-plan.json"]
+    names += ["scripts/" + name + ".py" for name in
+              "idea_checks plan_shape remake_checks screen_checks turn_checks version_checks what_checks".split()]
+    names += [p.relative_to(BASE).as_posix() for folder in ("knowledge", "reviews")
+              for p in (BASE / folder).glob("*.md")]
+    h = hashlib.sha256()
+    for name in sorted(names):
+        h.update(name.encode() + b"\0" + (BASE / name).read_bytes().replace(b"\r\n", b"\n") + b"\0")
+    check(h.hexdigest() == BASE_HASH, "Bundled Brand Integration references changed. Restore the matching release.")
+    modules = ("brand", "concerns", "creative", "opening", "policy", "ranking", "story")
+    return digest([POLICY, BASE_HASH, {name: file_id(HOME / "scripts" / (name + ".py")) for name in modules}])
+
+
+def distinct_keys(pairs):
+    obj = dict(pairs)
+    check(len(obj) == len(pairs), "Duplicate JSON key")
+    return obj
+
+
+def read(path):
+    obj = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=distinct_keys)
+    check(isinstance(obj, dict), f"Expected a JSON object in {path.name}")
+    return obj
+
+
+def local(root, name):
+    check(text(name) and not name.startswith(("/", "\\")) and ":" not in name, "Expected a relative asset path")
+    path = (root / name).resolve()
+    check(root.resolve() in path.parents and path.is_file(), f"Unavailable local asset {name}")
+    return path
+
+
+def source(row, label, scope):
+    require(row, "source checked_on permission", label)
+    check(row.get("scope") == scope, f"{label} belongs to another brand, market or version")
+    check(row.get("verified") is True and row.get("permitted") is True, f"{label} needs verified, permitted evidence")
+    today = datetime.now(timezone.utc).date()
+    check(date.fromisoformat(row["checked_on"]) <= today, f"{label} has a future verification date")
+    if row.get("expires"):
+        check(date.fromisoformat(row["expires"]) >= today, f"{label} has expired")
+    else:
+        check(row.get("expires", "") is None and text(row.get("valid_while")), f"{label} needs a validity condition")
+
+
+def brief(b):
+    require(b, "brand category market language edition campaign_goal product_kind product_action "
+            "problem_before change_after takeaway recognition_asset natural_home use_situation "
+            "next_action audience name_spoken_as", "Brief")
+    check(b["category"] in PROFILES, "Use game, travel, software or other")
+    check(b["campaign_goal"] in ("awareness", "views", "comments"), "Specify a campaign goal")
+    check(type(b.get("max_level")) is int and 1 <= b["max_level"] <= 4, "Set max_level from 1 to 4")
+    for k in ("kind_words", "heard_as"):
+        unique(b[k], 1, k)
+    for k in ("no_go", "assumed", "provable_claims"):
+        unique(b[k], 0, k)
+    scope = [b[k] for k in ("brand", "market", "edition")]
+    facts = b.get("facts")
+    check(isinstance(facts, dict) and len(facts) >= 15, "Need 15 sourced observations. Return evidence gaps, never pad.")
+    for key, row in facts.items():
+        require(row, "statement", key)
+        source(row, key, scope)
+    unique([x["statement"] for x in facts.values()], 15, "Observations")
+    check(sum(x.get("distinctive") is True for x in facts.values()) >= 3,
+          "Find three distinctive facts. No exclusivity claim is needed.")
+    check(set(b["provable_claims"]) <= {x["statement"] for x in facts.values() if x.get("claim_allowed") is True},
+          "Only explicitly approved sourced wording may be used as a claim")
+    check(isinstance(b["assets"], dict), "Provide an asset map, empty if no assets")
+    check(b.get("specialist_review") in ("required", "cleared", "unneeded"), "Resolve specialist review needs")
+    if b["specialist_review"] == "cleared":
+        require(b, "specialist_evidence", "Brief")
+    return scope
+
+
+def questions(role):
+    ranges = {"intake": (1, 25), "director": (26, 50), "viewer": (51, 75), "marketing": (76, 100)}
+    lo, hi = ranges[role]
+    result = {}
+    for line in (BASE / "QUESTIONS.md").read_text(encoding="utf-8-sig").splitlines():
+        match = re.match(r"^(\d+)(b?)\.\s+(.+)", line)
+        if match and lo <= int(match[1]) <= hi:
+            result[match[1] + match[2]] = match[3].split("→")[0].strip()
+    if role == "intake":
+        result.update({"1": "What could someone actually do, experience or obtain?",
+                       "2": "What did the person want or feel before this moment?",
+                       "3": "What changes, and what would an observer see or hear?",
+                       "4": "What should the audience remember afterwards?"})
+    if role == "director":
+        result["37"] = "What breaks with a named rival, or which verified detail would a supporting role lose?"
+    if role == "viewer":
+        result.update({"52": "Who or what holds your attention, if anything?",
+                       "56": "What is someone trying to do or experience?",
+                       "61": "Which detail mattered, and what did it change?",
+                       "63": "What feeling, if any, kept you watching?",
+                       "67": "Did the outcome feel earned or forced?",
+                       "73": "What did this make you think you could actually do, experience or get?",
+                       "74": "Would you look it up? Why or why not?",
+                       "75": "Would you want another story like this?"})
+    if role == "marketing":
+        result["98"] = "Any conflict with the audience, identity or UI covering a face, key action, text or product?"
+    check(set(map(str, range(lo, hi + 1))) <= result.keys() and
+          (role != "viewer" or "73b" in result), "Missing source questions")
+    return result

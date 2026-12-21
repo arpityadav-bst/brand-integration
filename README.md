@@ -1,35 +1,50 @@
-# brand-integration
+# Brand Integration V3
 
-A Claude skill that weaves a brand into any short-video story so the brand is **seen early and said
-late**, instead of an ad at the end that only a few viewers reach.
+Make a brand part of a short video's story. Start with an idea, script, trend reference or existing edit. The skill helps develop a premise, compare versions and check what viewers understand about the product.
 
-The brand has to earn its place with a clever idea: if a rival's name fits just as well, the plan fails.
+**Preview branch.** The original skill remains on [main](https://github.com/arpityadav-bst/brand-integration/tree/main) while V3 awaits a complete video pilot.
 
-**Two ways to start:** a finished video (keeps its style and cast), or a new one (a brand plus trending videos, an idea or a script).
-Any video-making skill can call it ("run brand integration"). Then it:
+## Install
 
-1. fills a brand brief from 25 intake questions, plus the campaign's goal: awareness, comments or views,
-2. reads what already gets views in that brand's own campaign, then the video or the trend: why people watch, and what must not change,
-3. finds the idea: three minds work apart (smart, clever, crazy), weak ideas are killed, a fresh jury ranks the rest, you pick,
-4. writes the plan around it: the brand is seen early, the story turns on it, it is named once, it comes back at the end,
-5. keeps the pace: something new about every 3 seconds,
-6. checks itself: blind judges compare the version it was given with its own, then a third made from the best of both,
-7. tests the opening: a new one is used only if fresh viewers would rather stay for it than for the current one,
-8. makes sure viewers learn what the product is, not only its name, and that no joke passes for a real feature,
-9. gates the plan with a checker (`scripts/check_plan.py`) and hands shot notes to the render skill,
-10. runs a blind viewer test and a marketing review on the finished video.
+Clone this branch into a new skill folder. Pick the command for your host. Use Python 3.10 or newer. The checks use the standard library and run without Shorts Maker or API keys.
 
-Start with [SKILL.md](SKILL.md). The rules are in [knowledge/](knowledge), first
-[PRINCIPLES.md](knowledge/PRINCIPLES.md) and [IDEAS.md](knowledge/IDEAS.md); the outside research is in
-[EVIDENCE.md](knowledge/EVIDENCE.md), the 100 questions in [QUESTIONS.md](QUESTIONS.md), and a worked example (made-up brand) in
-[examples/brook-cat-drama](examples/brook-cat-drama).
+### Claude Code
 
-Try the gate (Python 3, no installs):
-
-```
-python scripts/check_plan.py examples/brook-cat-drama/plan.json --brief examples/brook-cat-drama/brief.json
+```sh
+git clone --branch v3 --single-branch https://github.com/arpityadav-bst/brand-integration.git "$HOME/.claude/skills/brand-integration-v3"
 ```
 
-**Status:** December 2026, usable but not proven. Finished videos have been remade with it and tested with AI viewers, not yet with real
-views. The newest steps (what already works, the opening test, "what is it?") have not been used on a full video yet, so two of the new checks only
-warn for now (see [LESSONS.md](LESSONS.md)).
+### Codex
+
+```sh
+git clone --branch v3 --single-branch https://github.com/arpityadav-bst/brand-integration.git "$HOME/.codex/skills/brand-integration-v3"
+```
+
+If that destination already exists, keep your current installation and try the branch in a separate folder. Start a fresh session and name Brand Integration V3 explicitly.
+
+## Try it
+
+> Use Brand Integration V3 to suggest three ways a travel creator could introduce a resort using only a packing list. We have no property photos or verified amenities. Stop at the concepts.
+
+A short brief is enough for provisional ideas. For a factual plan, bring approved evidence. Games, travel and software have category checks. Other products start with discovery.
+
+From this folder you can inspect the template or question set without starting any reviews.
+
+```sh
+python -B -X utf8 scripts/brand.py template brief
+python -B -X utf8 scripts/brand.py questions viewer
+```
+
+The host supplies creative work and authorized independent reviews. The Python commands validate local records. A blind reader describes what the story implies. The host checks those expectations against evidence, including any feature a viewer could reasonably infer from a joke. No command renders, publishes or calls an AI provider.
+
+See [the skill](SKILL.md), [record formats](references/records.md) and [review procedure](references/reviews.md). Keep campaign files outside this repository.
+
+## Existing projects
+
+The [original skill at 62d306c](https://github.com/arpityadav-bst/brand-integration/tree/62d306c19fa33dcafdd7f5dde586bbf5aa6ec272) remains available for existing work. Its checker and example still run here.
+
+```sh
+python -B scripts/check_plan.py examples/brook-cat-drama/plan.json --brief examples/brook-cat-drama/brief.json
+```
+
+Finish open projects with the version that started them. Start a new V3 project for new work. Earlier approvals and review records do not grant V3 clearance.
