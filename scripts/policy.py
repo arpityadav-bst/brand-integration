@@ -122,7 +122,7 @@ def source(row, label, scope):
     check(row.get("scope") == scope, f"{label} belongs to another brand, market or version")
     check(row.get("verified") is True and row.get("permitted") is True, f"{label} needs verified, permitted evidence")
     today = datetime.now(timezone.utc).date()
-    check(date.fromisoformat(row["checked_on"]) <= today, f"{label} has a future verification date")
+    check(date.fromisoformat(row["checked_on"]) <= max(today, date.today()), f"{label} has a future verification date")
     if row.get("expires"):
         check(date.fromisoformat(row["expires"]) >= today, f"{label} has expired")
     else:
