@@ -23,7 +23,7 @@ With only a short brief, `python -B scripts/brand.py concept BRIEF.json` returns
 
 ## Use the smallest relevant step
 
-For an illustrated before-and-after test, mentally play the scene once with captions hidden before drafting variants. Use the same landmarks and test conditions on both sides of the move. Make the decisive cue occur only after its cause. Check what changes in colors, objects and motion imply about ownership, cost or reward. Remove unsupported implications even from an explanatory diagram. Use the existing critique for uncertain meaning.
+For games use the [purpose chosen before drafting](references/records.md). A story must connect a recognizable activity to a visible change in the player's behavior. A demonstration or implied gameplay effect must show the move changing the game. For an illustrated demonstration, check the scene with captions hidden. Keep landmarks and conditions consistent. Show the cause before its effect. Check what colors, objects and motion imply about ownership, cost or reward.
 
 Run `python -B -X utf8 scripts/brand.py` from this skill's directory with the action in [the local record contract](references/records.md). The command reads local inputs and returns JSON. It invokes no agents or providers. Never load the full reference collection into each job. Pass only the inputs needed for the current role.
 

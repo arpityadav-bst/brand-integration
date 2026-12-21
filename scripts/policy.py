@@ -11,7 +11,7 @@ BASE_HASH = "e6a6719c6cad21589c561029fda04402001fcdb951fce885d0cdcd01810d0044"
 POLICY = "brand-integration-v3.0"
 PROFILES = {
     "game": (
-        "What move would someone try, and what visibly changes?",
+        "What can someone do in this game, and why does it matter to the player?",
         "Separate actual mechanics from illustration. Verify every implied action, reward and consequence.",
         "What could a player actually do here? Which result did the clip imply?"
     ),

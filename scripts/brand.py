@@ -62,10 +62,27 @@ def template(kind):
     return obj
 
 
-def product_context(b,slot):
-    direction=slot.get("direction")
-    mode=direction.get("purpose","story") if isinstance(direction,dict) else "story"
+def purpose(slot):
+    direction=slot.get("direction", {})
+    check(isinstance(direction,dict), "Expected a direction object")
+    mode=direction.get("purpose","story")
     check(mode in ("story","demonstration"),"Choose a story or demonstration")
+    return mode
+
+
+def game_check(slot):
+    """Use the bound purpose without revealing the expected action or verdict."""
+    if purpose(slot) == "demonstration":
+        return ("Game demonstration. Show the starting game state, the player's move and its visible "
+                "in-game result in order. A caption, camera reveal or personal reaction alone cannot prove the effect.")
+    return ("Game story. Can a stranger identify the specific game activity and see why it changes the player's behavior? "
+            "Speech or on-screen words can identify it. Show the setup, player action and personal consequence. "
+            "A generic reaction or private notes alone are insufficient. No gameplay change is required unless "
+            "the story implies a gameplay effect. Then show the game state, move and resulting change.")
+
+
+def product_context(b,slot):
+    mode=purpose(slot)
     facts=selected_facts(b,slot)
     check(facts and all(x.get("verified") is True and x.get("permitted") is True for x in facts.values()),
           "Select verified, permitted product details")
@@ -144,10 +161,12 @@ def run(a):
         check(not slot.get("campaign_source"), "Remove unselected campaign context")
     binding = digest([version, {k: v for k, v in b.items() if k != "assets"}, slot])
     game = b["category"] == "game" and (version == current or slot.get("script_review")=="ranked")
+    criterion = game_check(slot) if game else ""
     if a.action == "packet":
         material=packet(b,slot,a.lens)
         if game:
-            material["exercise"]+=" Quote visible_before, player_action and visible_result in shot order from the visual story. Show the player changing the first state on screen. A camera reveal or a caption alone cannot do this. Keep player_question within the fact, including implied control and precision."
+            material["question"]=criterion
+            material["exercise"]+=" Quote visible_before, player_action and visible_result in shot order. Write any essential on-screen or spoken words into the scene. Keep player_question within the verified fact."
             limits={k:f["unsupported_phrases"] for k,f in selected_facts(b,slot).items() if f.get("unsupported_phrases")}
             if limits:
                 material["unsupported_phrases"]=limits
@@ -158,7 +177,7 @@ def run(a):
         from creative import exercise
         for lens in MINDS:
             exercise(records.take(lens, binding, independent=False), lens, selected_facts(b,slot),game)
-        return dict(result, input_ids={k: records.bind(k) for k in MINDS},combined_id=records.bind(*MINDS))
+        return dict(result, input_ids={k: records.bind(k) for k in MINDS},combined_id=records.bind(*MINDS),game_check=criterion)
     raw = explore(records, b, slot, binding,game)
     if a.action == "minds":
         return dict(result, next_role="kill", input_id=records.bind(*raw),
@@ -194,7 +213,7 @@ def run(a):
     chosen(records, kill, finalists, p, b)
     spoken = story(b, p, root, scope, result["notes"], a.action != "story")
     if a.action == "story":
-        return dict(result, next_role="script comparisons")
+        return dict(result, next_role="script comparisons", game_check=criterion)
     ranked=slot.get("script_review")=="ranked"
     check(ranked==(len(p["comparisons"])==1 and p["comparisons"][0].get("method")=="ranked"),
           "Keep the comparison method chosen before drafting")
@@ -220,7 +239,10 @@ def run(a):
     story_key = digest([binding, records.bind("jury", *roles), {k: v for k, v in p.items()
                         if k not in ("title", "description", "voice_check")}])
     if a.action == "plan":
-        return dict(result, input_id=story_key, next_role="script", script_task=SCRIPT_TASK)
+        task = SCRIPT_TASK
+        if game:
+            task += " What did the player do and what changed for them or in play? Count only cues the audience can see or hear."
+        return dict(result, input_id=story_key, next_role="script", script_task=task)
     script = records.take("script", story_key, roles)
     perception = script_perception(script, story_key, p, b)
     if a.action == "script":
@@ -238,7 +260,7 @@ def run(a):
     used = {key: b["assets"][key] for key in p["assets_used"]}
     marketing_id = digest([viewer_id, records.bind("viewer"), p, used])
     if a.action == "viewer":
-        return dict(result, next_role="marketing", input_id=marketing_id, category_check=PROFILES[b["category"]][2] +
+        return dict(result, next_role="marketing", input_id=marketing_id, category_check=(criterion or PROFILES[b["category"]][2]) +
                     " Separate staged reactions from what viewers expect the product to do. Verify implied features even in labeled skits.")
     review = records.take("marketing", marketing_id, ["viewer"])
     marketing(review, b)
