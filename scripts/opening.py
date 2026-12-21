@@ -20,7 +20,7 @@ def rating(x):
     return type(x) in (int,float) and 1<=x<=10
 
 
-def decide(source,method,ask,stills):
+def decide(source,method,ask,stills,fits=None):
     """ask returns the original output or None while the named job is pending."""
     current=beats(source,10)
     original=ask("opening",dict(task="Rate likelihood of staying from 1 to 10. Record score, strong_claim_or_question and swipe_points.",
@@ -40,11 +40,12 @@ def decide(source,method,ask,stills):
         return keep
     local_mode=method=="local-with-critiques"
     roles=["opening-"+k for k in MINDS]
-    drafts=[ask(role,dict(task=LENSES[lens]+" Return two options as timed opening beat lists or leave=true with reason. Keep the same timing, ending and ten-second boundary.",
+    drafts=[ask(role,dict(task=LENSES[lens]+" Return two options as timed opening beat lists or leave=true with reason. Keep the same timing, ending and ten-second boundary. Keep any starting state, choice, move and product name the story shows.",
                 opening=current,ending=beats(source)[-1]),["opening"],not local_mode) for lens,role in zip(MINDS,roles)]
     if any(d is None for d in drafts):
         return
     options=[current]
+    dropped=False
     for row in drafts:
         if row.get("leave") is True:
             check(text(row.get("reason")) and not row.get("options"),"Explain why the opening should stay")
@@ -58,7 +59,9 @@ def decide(source,method,ask,stills):
                       all(isinstance(after[k],str) for k in after.keys()-{"start_s","end_s"}),"Invalid opening option")
                 if i==len(source["beats"])-1 or before["end_s"]!=source["beats"][i]["end_s"]:
                     check(before==after,"Keep the ending and partial beat intact")
-            if opt not in options:
+            if fits and not fits(opt):
+                dropped=True
+            elif opt not in options:
                 options.append(opt)
     if local_mode:
         replies=[ask(role+"-critique",dict(task="Check this opening exercise. Give verdict PASS or HOLD and reason.",
@@ -68,7 +71,7 @@ def decide(source,method,ask,stills):
         check(all(x.get("verdict")=="PASS" and text(x.get("reason")) for x in replies),"Opening critique unresolved")
         roles=[k+"-critique" for k in roles]
     if len(options)==1:
-        check(all(d.get("leave") is True for d in drafts),"Duplicate alternatives. Give a real choice or leave it")
+        check(dropped or all(d.get("leave") is True for d in drafts),"Duplicate alternatives. Give a real choice or leave it")
         return keep
     random.Random(digest(options)).shuffle(options)
     def compare(role,items,after):
@@ -124,12 +127,12 @@ def images(folder,options):
     return result
 
 
-def verify(p,folder,method,records):
+def verify(p,folder,method,records,guard=None):
     info=p["opening"]
     source=read(folder/"records/opening-source.json") if info["kept_or_new"]=="new" else p
     def replay(role,material,after,blind):
         return records.take(role,digest(material),after or ["jury"],independent=blind)
-    result=decide(source,method,replay,lambda options:images(folder,options))
+    result=decide(source,method,replay,lambda options:images(folder,options),guard and guard(source["beats"]))
     for k in ("kept_or_new","current_stay","new_stay"):
         check(info.get(k)==result.get(k),"Use the verified opening decision and scores")
     check(set(result["points"])<={x["what"] for x in info["swipe_points"]},"Address every reported swipe point")

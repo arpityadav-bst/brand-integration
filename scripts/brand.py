@@ -77,7 +77,7 @@ def game_check(slot):
                 "in-game result in order. A caption, camera reveal or personal reaction alone cannot prove the effect.")
     return ("Game story. Can a stranger identify the specific game activity, see the choice the player faces, the move, "
             "and what that move changes in the game, before the ending? Speech or on-screen words can identify the "
-            "activity. The choice and the change must be seen. A personal consequence can follow and carry the feeling. "
+            "activity. The choice can be seen or heard. The change must be seen. A personal consequence can follow and carry the feeling. "
             "A generic reaction, a result nobody sees or private notes alone are insufficient.")
 
 
@@ -225,7 +225,8 @@ def run(a):
               p["already_working"]["source"] == slot["campaign_source"], "Missing selected campaign evidence")
     check(p["idea"]["jury"]["selection_id"] == records.bind("jury"), "Selection changed")
     chosen(records, kill, finalists, p, b)
-    spoken = story(b, p, root, scope, result["notes"], a.action != "story")
+    choice = purpose(slot) == "story"
+    spoken = story(b, p, root, scope, result["notes"], a.action != "story", choice)
     if a.action == "story":
         return dict(result, next_role="script comparisons", game_check=criterion)
     ranked=slot.get("script_review")=="ranked"
@@ -245,7 +246,9 @@ def run(a):
     report=concerns.collect(p["comparisons"],p["version"],original["beats"])
     if report["issues"]:
         concerns.validate(report,read(folder/"resolutions.json"),original["beats"],b["facts"])
-    roles = verify(p, folder, slot["method"], records)
+    from story import opening_guard
+    guard = (lambda beats: opening_guard(beats, b["facts"], p["representation"] == "illustration", b["brand"], choice)) if game else None
+    roles = verify(p, folder, slot["method"], records, guard)
     if ranked:
         from creative import moment
         check(all(records.ends[r]<=moment(records.raw["opening"]["started"]) for r in ranking.ROLES),
@@ -260,7 +263,7 @@ def run(a):
     script = records.take("script", story_key, roles)
     perception = script_perception(script, story_key, p, b)
     if a.action == "script":
-        return dict(result, **perception, remaining="Compare each reasonable expectation to its source. Hold unclear or unsupported claims. Cite the fact and explain the boundary in promise.json evidence.")
+        return dict(result, **perception, remaining="Compare each reasonable expectation to its source. Hold unclear or unsupported claims. Check the play shown against the recorded move, including its limit. Cite the fact and explain the boundary in promise.json evidence.")
     verify_promise(perception, read(folder / "promise.json"))
     if spoken:
         heard = p.get("voice_check", {}).get("heard", [])

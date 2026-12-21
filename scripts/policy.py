@@ -138,8 +138,9 @@ def describe(row):
     move = row.get("move")
     if not move:
         return row["statement"]
-    return (f"{row['statement'].rstrip('.')}. Before: {move['before']} The player: {move['action']} "
-            f"What visibly changes: {move['result']} Limit: {move['limit']}")
+    parts = [("", row["statement"]), ("Before: ", move["before"]), ("The player: ", move["action"]),
+             ("What visibly changes: ", move["result"]), ("Limit: ", move["limit"])]
+    return " ".join(label + part.strip().rstrip(".") + "." for label, part in parts)
 
 
 def moves(facts):
@@ -173,7 +174,7 @@ def brief(b):
     if b["category"] == "game":
         check(len(found) >= MOVES, f"Need {MOVES} moves from public sources, each with {STAGES.replace(' ', ', ')}. "
               f"Found {len(found)}. A feature name cannot carry a story")
-        unique([x["action"] for x in found.values()], MOVES, "Moves")
+        unique([x["action"] + " > " + x["result"] for x in found.values()], MOVES, "Moves")
     check(sum(x.get("distinctive") is True for x in facts.values()) >= 3,
           "Find three distinctive facts. No exclusivity claim is needed.")
     check(set(b["provable_claims"]) <= {x["statement"] for x in facts.values() if x.get("claim_allowed") is True},

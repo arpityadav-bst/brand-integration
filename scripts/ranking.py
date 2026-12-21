@@ -6,8 +6,8 @@ from opening import beats
 ORDERS=("ABC","BCA","CAB")
 ROLES=("rank1","rank2","rank3")
 GUIDANCE=('A suggestion about taste, pacing or style belongs in reasons. Reserve objection for a concrete '
-          'misleading claim, unreadable or broken story, safety problem or lost product meaning. A story can '
-          'earn curiosity emotionally. Flag cues implying real features. Lack of access to facts alone is no objection. Put explanations only in reasons. '
+          'misleading claim, unreadable or broken story, safety problem or lost product meaning. '
+          'Tag interruption on any line, spoken or written, whose only job is to introduce the product. Flag cues implying real features. Lack of access to facts alone is no objection. Put explanations only in reasons. '
           'Use exact tag strings in risks, for example {"1":["claim"],"2":[],"3":["pacing"]}. '
           'If objecting, include blocker with scope script, premise or shared, code and evidence. '
           'Use code claim, clarity, safety or meaning. Use premise only if all three scripts fail because of that specific idea. Shared means the source, brief or format is unsafe for alternatives too.')

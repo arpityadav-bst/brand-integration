@@ -44,14 +44,14 @@ def assets(b, p, scope, root):
             local(root, logo["path"])
 
 
-def gameplay(beats, facts, illustrated, discovery=None):
+def gameplay(beats, facts, illustrated, discovery=None, choice=True):
     """Check the visible evidence link locally. Independent readers judge its meaning."""
     links=[(i,row) for i,row in enumerate(beats) if "play" in row]
     check(links,"Show one verified player choice before the ending")
     questions=[]
     for i,row in links:
         proof=row["play"]
-        require(proof,"fact visible_before action visible_result question instead","Player evidence")
+        require(proof,"fact visible_before action visible_result question","Player evidence")
         fact=proof["fact"]
         check(fact in row["facts"] and facts.get(fact,{}).get("verified") is True,
               "Player action needs a verified fact on the same beat")
@@ -64,10 +64,14 @@ def gameplay(beats, facts, illustrated, discovery=None):
         def shows(quote,shots):
             return any(quote in norm(s["story"]) and fact in s["facts"] and s.get("story_moves") is True for s in shots)
         check(before in scene[:pos] or shows(before,beats[:i]),"Show the initial state before the action")
-        option=norm(proof["instead"])
-        seen=[norm(" ".join(s.get(k,"") for k in ("story","spoken","caption"))) for s in beats[:i+1]]
-        check(option not in (before,action,result) and any(option in s for s in seen),
-              "Show the option the player passed up, by the time of the move. Without it there is no choice")
+        if choice:
+            require(proof,"instead","Player choice")
+            option=norm(proof["instead"])
+            words=lambda s: norm(" ".join(s.get(k,"") for k in ("spoken","caption")))
+            seen=[norm(s["story"])+" "+words(s) for s in beats[:i]]+[scene[:pos],words(row)]
+            check(len(option.split())>1 and all(option not in s and s not in option for s in (before,action,result))
+                  and any(option in s for s in seen),
+                  "Show the option the player passed up, by the time of the move. Without it there is no choice")
         check(action not in result and result not in action and
               (result in scene[pos+len(action):] or shows(result,beats[i+1:])),
               "Show the consequence after the move with the same verified fact")
@@ -86,16 +90,35 @@ def gameplay(beats, facts, illustrated, discovery=None):
 
 
 def no_intro(beats, name):
-    """Readers left at the caption that introduced the game. The name rides on the move or on something in the shot."""
+    """Readers left at the caption that introduced the game. The name rides on the move, its result or a thing in the shot."""
     rex=name_re(name)
+    results=[]
     for i,beat in enumerate(beats,1):
-        check("play" in beat or not rex.search(beat.get("caption","")),
+        caption=norm(beat.get("caption",""))
+        moving="play" in beat or any(r in norm(beat["story"]) for r in results)
+        if "play" in beat:
+            results.append(norm(beat["play"].get("visible_result","")) or "\0")
+        check(moving or not rex.search(caption) or caption in norm(beat.get("spoken","")),
               f"Beat {i} has a caption that introduces the game. Put the name on something in the shot or on the move itself")
     check(any(rex.search(" ".join(beat.get(k,"") for k in ("story","spoken","caption"))) for beat in beats),
           "Show the name inside the story")
 
 
-def story(b, p, root, scope, notes, full):
+def opening_guard(beats, facts, illustrated, name, choice=True):
+    """A rewritten opening may not lose the state, the choice or the name the story needs."""
+    def fits(option):
+        cut=[dict(b,**{k:new[k] for k in ("story","spoken","caption")}) if new["end_s"]==b["end_s"] else b
+             for b,new in zip(beats,option)]+list(beats[len(option):])
+        try:
+            gameplay(cut,facts,illustrated,choice=choice)
+            no_intro(cut,name)
+        except ValueError:
+            return False
+        return True
+    return fits
+
+
+def story(b, p, root, scope, notes, full, choice=True):
     errors = valid_types(p, b)
     check(not errors, " | ".join(errors))
     check(b["category"] != "other" and b["specialist_review"] != "required", "Discovery only. Resolve category or specialist review.")
@@ -114,7 +137,7 @@ def story(b, p, root, scope, notes, full):
     discovery = p["discovery"]
     require(discovery, "audience_question visible_outcome likely_inference next_curiosity", "Story")
     if b["category"]=="game":
-        gameplay(p["beats"],b["facts"],p["representation"]=="illustration",discovery)
+        gameplay(p["beats"],b["facts"],p["representation"]=="illustration",discovery,choice)
         no_intro(p["beats"],b["brand"])
     check(p["representation"] in ("property", "screen", "illustration", "original", "footage"), "Unknown representation")
     assets(b, p, scope, root)
