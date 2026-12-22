@@ -288,8 +288,8 @@ def conflict(q,answer):
 
 
 def ad_joke(p):
-    """The film itself says "ads" on screen in its first three seconds, as a joke about ads."""
-    return any(b["start_s"] < 3 and re.search(r"\bads?\b", b.get("caption") or "", re.I) for b in p["beats"])
+    """The film talks about ads in general in its first three seconds. A label such as "#ad" or "paid ad" is no joke."""
+    return any(b["start_s"] < 3 and re.search(r"(?<!#)\bads\b", b.get("caption") or "", re.I) for b in p["beats"])
 
 
 def viewer(doc, b, notes, plan):
