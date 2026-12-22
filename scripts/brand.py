@@ -274,7 +274,7 @@ def run(a):
     if a.action == "media":
         return dict(result, next_role="viewer", input_id=viewer_id)
     response = records.take("viewer", viewer_id, ["script"])
-    viewer(response, b, result["notes"])
+    viewer(response, b, result["notes"], p)
     used = {key: b["assets"][key] for key in p["assets_used"]}
     marketing_id = digest([viewer_id, records.bind("viewer"), p, used])
     if a.action == "viewer":

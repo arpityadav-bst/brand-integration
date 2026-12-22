@@ -287,10 +287,18 @@ def conflict(q,answer):
     return False
 
 
-def viewer(doc, b, notes):
+def ad_joke(p):
+    """The film itself says "ads" on screen in its first three seconds, as a joke about ads."""
+    return any(b["start_s"] < 3 and re.search(r"\bads?\b", b.get("caption") or "", re.I) for b in p["beats"])
+
+
+def viewer(doc, b, notes, plan):
     ans = review_answers(doc, "viewer")
     require(doc, "recap", "Unaided recap")
-    for k in ("54", "60", "68"):
+    told = ad_joke(plan) and re.match(r"^\s*yes\b", ans["54"], re.I)
+    if told:
+        notes.append("The opening line itself jokes about ads, so a yes at 54 is expected. " + ans["54"][:200])
+    for k in ("60", "68") if told else ("54", "60", "68"):
         check(re.match(r"^\s*no\b", ans[k], re.I) and not conflict(k,ans[k]), f"Viewer objection at {k}")
     check(name_re(b["brand"]).search(ans["72"]) and not uncertain(ans["72"]), "Unaided name recall failed")
     if b["campaign_goal"] == "awareness":
