@@ -300,6 +300,8 @@ def viewer(doc, b, notes, plan):
         notes.append("The opening line itself jokes about ads, so a yes at 54 is expected. " + ans["54"][:200])
     for k in ("60", "68") if told else ("54", "60", "68"):
         check(re.match(r"^\s*no\b", ans[k], re.I) and not conflict(k,ans[k]), f"Viewer objection at {k}")
+    for k, meaning in (("child", "a 12 year old would not follow it"), ("like", "an ordinary person would not enjoy it")):
+        check(re.match(r"^\s*yes\b", ans[k], re.I), f"Viewer says {meaning}: {ans[k][:200]}")
     check(name_re(b["brand"]).search(ans["72"]) and not uncertain(ans["72"]), "Unaided name recall failed")
     if b["campaign_goal"] == "awareness":
         check(kind_known(ans, b) and not uncertain(ans["73b"]), "Wrong or uncertain category for awareness")

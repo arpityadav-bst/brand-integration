@@ -11,7 +11,11 @@ from policy import (BASE, MINDS, PROFILES, STYLE, LENSES, POLICY, brief, check, 
 from creative import Records, explore, eliminate, ballot, chosen, selected_facts
 
 
-SCRIPT_TASK = ("Read only the timed story. Return hook, progression, retell and curiosity as PASS or HOLD. "
+SCRIPT_TASK = ("Read only the timed story. Return hook, progression, retell, curiosity, child and like as PASS or HOLD. "
+               "child: a 12 year old who never heard of this product, format or joke follows every step the first time "
+               "and could say what happened and why. If any step needs outside knowledge or is not explained by the one before, HOLD. "
+               "like: an ordinary person scrolling would stay to the end and be glad they did, not just find it clear. "
+               "In child_retell tell the story as that child would, and name the first moment they would get lost, or none. "
                "Explain concrete failures and give interest_reason. In perceived_promise say what a viewer "
                "would reasonably expect from the product and which words or visuals suggest it. Separate "
                "obvious acting from implied features. Report uncertainty or no promise plainly. "
@@ -19,9 +23,9 @@ SCRIPT_TASK = ("Read only the timed story. Return hook, progression, retell and 
 
 
 def script_perception(script, story_key, p, b):
-    require(script, "perceived_promise interest_reason", "Blind script")
-    check(all(script.get(k) == "PASS" for k in ("hook", "progression", "retell", "curiosity")),
-          "Unresolved blind script issue")
+    require(script, "perceived_promise interest_reason child_retell", "Blind script")
+    held = [k for k in ("hook", "progression", "retell", "curiosity", "child", "like") if script.get(k) != "PASS"]
+    check(not held, "Unresolved blind script issue: " + ", ".join(held))
     if "truth" in script:
         check(script["truth"] == "PASS", "Unresolved earlier truth objection")
     refs = {k for beat in p["beats"] for k in beat["facts"]}

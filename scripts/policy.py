@@ -209,7 +209,10 @@ def questions(role):
                        "67": "Did the outcome feel earned or forced?",
                        "73": "What did this make you think you could actually do, experience or get?",
                        "74": "Would you look it up? Why or why not?",
-                       "75": "Would you want another story like this?"})
+                       "75": "Would you want another story like this?",
+                       "child": "Would a 12 year old who never heard of this follow every step the first time? Start with Yes or No, "
+                                "then name the first moment they would get lost, if any.",
+                       "like": "Would an ordinary person scrolling watch this to the end and be glad they did? Start with Yes or No, then say why."})
     if role == "marketing":
         result["98"] = "Any conflict with the audience, identity or UI covering a face, key action, text or product?"
     check(set(map(str, range(lo, hi + 1))) <= result.keys() and
