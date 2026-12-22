@@ -1,32 +1,24 @@
-# Brand Integration V3
+# Brand Integration
 
 Make a brand part of a short video's story. Start with an idea, script, trend reference or existing edit. The skill helps develop a premise, compare versions and check what viewers understand about the product.
 
-**Preview branch.** The original skill remains on [main](https://github.com/arpityadav-bst/brand-integration/tree/main) while V3 awaits a complete video pilot.
+It works alone, and [Blue AI Shorts Maker](https://github.com/arpityadav-bst/blueai-shorts-maker) uses it to make whole films.
 
 ## Install
 
-Clone this branch into a new skill folder. Pick the command for your host. Use Python 3.10 or newer. The checks use the standard library and run without Shorts Maker or API keys.
-
-### Claude Code
+Use Python 3.10 or newer. The checks use the standard library and need no API keys. For Codex use `.codex` instead of `.claude`.
 
 ```sh
-git clone --branch v3 --single-branch https://github.com/arpityadav-bst/brand-integration.git "$HOME/.claude/skills/brand-integration-v3"
+git clone https://github.com/arpityadav-bst/brand-integration.git "$HOME/.claude/skills/brand-integration"
 ```
 
-### Codex
-
-```sh
-git clone --branch v3 --single-branch https://github.com/arpityadav-bst/brand-integration.git "$HOME/.codex/skills/brand-integration-v3"
-```
-
-If that destination already exists, keep your current installation and try the branch in a separate folder. Start a fresh session and name Brand Integration V3 explicitly.
+If you already have an older copy there, rename that folder first. Then start a fresh session.
 
 ## Try it
 
-> Use Brand Integration V3 to suggest three ways a travel creator could introduce a resort using only a packing list. We have no property photos or verified amenities. Stop at the concepts.
+> Use brand-integration to suggest three ways a travel creator could introduce a resort using only a packing list. We have no property photos or verified amenities. Stop at the concepts.
 
-A short brief is enough for provisional ideas. For a factual plan, bring approved evidence. Games, travel and software have category checks. Other products start with discovery.
+A short brief is enough for provisional ideas. For a factual plan, bring approved evidence. Games, travel, software and ordinary products (general) have their own checks. Health, money, alcohol and gambling stay in discovery until a person clears them.
 
 From this folder you can inspect the template or question set without starting any reviews.
 
@@ -47,4 +39,4 @@ The [original skill at 62d306c](https://github.com/arpityadav-bst/brand-integrat
 python -B scripts/check_plan.py examples/brook-cat-drama/plan.json --brief examples/brook-cat-drama/brief.json
 ```
 
-Finish open projects with the version that started them. Start a new V3 project for new work. Earlier approvals and review records do not grant V3 clearance.
+Finish open projects with the version that started them. Earlier approvals and review records do not clear new work.

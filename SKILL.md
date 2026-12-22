@@ -1,9 +1,9 @@
 ---
-name: brand-integration-v3
+name: brand-integration
 description: "Develop or audit natural brand integration in short videos, existing edits, scripts and trend adaptations. Use for evidence-backed ideas, Smart/Clever/Crazy, story structure, non-salesy recognition, viewer interpretation or marketing review. Use standalone or with Shorts Maker. Never starts scouting, rendering, publishing or a paid review."
 ---
 
-# Brand Integration V3
+# Brand Integration
 
 Use the bundled Python checks for local decisions and handoffs. Synthetic records cannot establish audience response, playback quality or release approval.
 
@@ -27,7 +27,7 @@ With only a short brief, `python -B scripts/brand.py concept BRIEF.json` returns
 - Choose the role the story can carry within the brief. For a setting or prop, name the verified detail that makes the experience specific. For a plot device or character, replacing it with a rival must break a meaningful beat. Remove it and say what is lost. Hide the name and logo and check whether the story still earns attention.
 - Preserve the selected source. Adapt pacing to the actual stakes, comprehension and consequence. Explain departures using evidence, the changed beat and how the rhythm survives. Keep the original for edits, preserve style and duration unless explicitly changed, and compare against it. Read [remake guidance](knowledge/REMAKES.md) only for existing films.
 - During drafting, pair the first visible clue with the moment that changes its meaning. The opening should leave a real surprise or question for the story to resolve. Use the chosen jury reason when available. Interest in a joke alone can hide a missing product connection. Show the specific discovery, experience or decision that the verified detail makes possible. A quiet reaction or callback can finish the story. No sales break, repeated closing name, forced CTA or caption suffix. Keep necessary disclosures and introduce the name naturally during the action.
-- For games verify each inferred mechanic. For travel distinguish the property from namesakes and nearby attractions. Use cleared property evidence. Never imply included access, amenities or sightings without proof. For software verify real UI, plan, version and privacy. Other categories can proceed through discovery only until suitable checks exist.
+- For games verify each inferred mechanic. For travel distinguish the property from namesakes and nearby attractions. Use cleared property evidence. Never imply included access, amenities or sightings without proof. For software verify real UI, plan, version and privacy. An ordinary product such as food, clothes or a local service uses general: show what it really does and joke about feelings and sizes, never results. Health, money, alcohol, gambling and anything else stay in discovery until a person clears them.
 
 ## Use the smallest relevant step
 

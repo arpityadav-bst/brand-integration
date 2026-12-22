@@ -138,6 +138,7 @@ def concept(b):
         "travel":"Use a traveler's plan, packing list or question. Name the supplied place naturally. Use neutral props only. No claimed visit, property likeness, amenity, access, distance, inclusion or wildlife promise.",
         "game":"Use a player dilemma. Keep unverified moves, rewards, branded characters and imitated gameplay out.",
         "software":"Use a task or frustration. Keep invented screens, results, plan benefits and savings out.",
+        "general":"Use an ordinary moment the product belongs in. Keep results, comparisons, health, money and savings out.",
         "other":"Use an audience question. Keep product benefits and personal endorsements out until supported."
     }
     return dict(stage="concept",status="DRAFT_ONLY",clearance=False,identity=supplied,

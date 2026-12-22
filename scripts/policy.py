@@ -25,12 +25,21 @@ PROFILES = {
         "Use real, cleared screens. Check access, actions and results. Redact private data before sharing.",
         "What task, result and access level would a user reasonably expect?"
     ),
+    "general": (
+        "What does this ordinary product do in a normal day, and for whom does it matter?",
+        "Show only what the product really does. A joke may exaggerate a feeling, a size or a reaction, never the result of using it. No health, money, safety or comparison claim.",
+        "What would a buyer expect to get or to happen after buying? Which part was plainly a joke?"
+    ),
     "other": (
         "What would someone believe they can experience, do or obtain?",
         "Discovery only until the category, appropriate evidence, representation and review needs are resolved.",
         "Which expectations require evidence or specialist review?"
     ),
 }
+# An ordinary product stops here when one of these words describes it. A person decides, not the skill.
+REGULATED = re.compile(r"\b(medicines?|medical|medication|drugs?|pharmacy|pills?|supplements?|vitamins?|health(?:care)?|therapy|clinics?|diets?|weight loss|cures?|"
+                       r"loans?|banks?|banking|insurance|invest(?:ing|ments?)|trading|crypto|mortgages?|alcohol|beers?|wines?|whisk(?:e?y|ies)|vodka|liquor|"
+                       r"gambling|betting|casinos?|lottery|tobacco|cigarettes?|vapes?|weapons?|guns?)\b", re.I)
 MINDS = ("smart", "clever", "crazy")
 LENSES = {
     "smart": "Start with a real dilemma for this audience. Show what a sensible person expects, then a verified detail that changes their decision. Try different stakes.",
@@ -156,7 +165,11 @@ def brief(b):
     require(b, "brand category market language edition campaign_goal product_kind product_action "
             "problem_before change_after takeaway recognition_asset natural_home use_situation "
             "next_action audience name_spoken_as", "Brief")
-    check(b["category"] in PROFILES, "Use game, travel, software or other")
+    check(b["category"] in PROFILES, "Use game, travel, software, general or other")
+    if b["category"] == "general" and b.get("specialist_review") != "cleared":
+        words = " ".join([b["product_kind"], b["product_action"], b["change_after"], b["takeaway"], *b["kind_words"], *b["provable_claims"]])
+        hit = REGULATED.search(words)
+        check(not hit, f"The word '{hit and hit[0]}' may need a specialist. Use category other, or set specialist_review to cleared and write in specialist_evidence who decided and why")
     check(b["campaign_goal"] in ("awareness", "views", "comments"), "Specify a campaign goal")
     check(type(b.get("max_level")) is int and 1 <= b["max_level"] <= 4, "Set max_level from 1 to 4")
     for k in ("kind_words", "heard_as"):
