@@ -45,8 +45,9 @@ def decide(source,method,ask,stills,fits=None):
     if any(d is None for d in drafts):
         return
     options=[current]
+    origin={}
     dropped=False
-    for row in drafts:
+    for lens,row in zip(MINDS,drafts):
         if row.get("leave") is True:
             check(text(row.get("reason")) and not row.get("options"),"Explain why the opening should stay")
             continue
@@ -61,14 +62,20 @@ def decide(source,method,ask,stills,fits=None):
                     check(before==after,"Keep the ending and partial beat intact")
             if fits and not fits(opt):
                 dropped=True
-            elif opt not in options:
-                options.append(opt)
+            else:
+                origin.setdefault(digest(opt),set()).add(lens)
+                if opt not in options:
+                    options.append(opt)
     if local_mode:
         replies=[ask(role+"-critique",dict(task="Check this opening exercise. Give verdict PASS or HOLD and reason.",
                     opening=current,exercise=draft),[role],True) for role,draft in zip(roles,drafts)]
         if any(x is None for x in replies):
             return
-        check(all(x.get("verdict")=="PASS" and text(x.get("reason")) for x in replies),"Opening critique unresolved")
+        check(all(x.get("verdict") in ("PASS","HOLD") and text(x.get("reason")) for x in replies),"Opening critique unresolved")
+        held={lens for lens,x in zip(MINDS,replies) if x["verdict"]=="HOLD"}
+        if held:  # As with ideas, a held exercise is out. The approved ones and the current opening remain.
+            dropped=True
+            options=[o for o in options if o==current or origin[digest(o)]-held]
         roles=[k+"-critique" for k in roles]
     if len(options)==1:
         check(dropped or all(d.get("leave") is True for d in drafts),"Duplicate alternatives. Give a real choice or leave it")
