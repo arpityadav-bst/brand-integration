@@ -226,6 +226,9 @@ def questions(role):
                        "child": "Would a 12 year old who never heard of this follow every step the first time? Start with Yes or No, "
                                 "then name the first moment they would get lost, if any.",
                        "like": "Would an ordinary person scrolling watch this to the end and be glad they did? Start with Yes or No, then say why."})
+        # QUESTIONS.md asks these about the first three seconds. By the end anybody can tell which kind of thing the film is for.
+        for k in ("51", "52", "53", "54", "55"):
+            result[k] = "Thinking only of the first three seconds, before you knew the rest: " + result[k]
     if role == "marketing":
         result["98"] = "Any conflict with the audience, identity or UI covering a face, key action, text or product?"
     check(set(map(str, range(lo, hi + 1))) <= result.keys() and
