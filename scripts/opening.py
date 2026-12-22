@@ -30,6 +30,8 @@ def decide(source,method,ask,stills,fits=None):
     points=[]
     def swipes(reply):
         row=reply["swipe_points"]
+        if isinstance(row,list):  # a small record says the same as a quote, keep every word of it
+            row=[" ".join(f"{k} {v}." for k,v in x.items()) if isinstance(x,dict) and x else x for x in row]
         check(isinstance(row,list) and all(map(text,row)),"List swipe points as short quotes")
         points.extend(row)
     swipes(original)
