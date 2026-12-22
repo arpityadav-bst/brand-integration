@@ -174,7 +174,8 @@ def run(a):
     else:
         check(not slot.get("campaign_source"), "Remove unselected campaign context")
     binding = digest([version, {k: v for k, v in b.items() if k != "assets"}, slot])
-    game = b["category"] == "game" and (version == current or slot.get("script_review")=="ranked")
+    game = b["category"] == "game" and (version == current or slot.get("script_review")=="ranked"
+                                        or any(f.get("move") for f in b["facts"].values()))
     criterion = game_check(slot) if game else ""
     if a.action == "packet":
         material=packet(b,slot,a.lens)
