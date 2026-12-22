@@ -71,18 +71,33 @@ def isolated_loser(j,winner):
             block["code"] not in j["risks"][winner])
 
 
-def decide(judges):
+def split_choice(judges,choice):
+    """Three judges, three favourites, nobody objecting. No extra vote. The user picks, or the best combined order wins."""
+    require(choice,"winner by authority reason","Split decision")
+    check(choice["winner"] in ("A","B","C") and choice["by"] in ("user","delegated"),"Name the script and who chose it")
+    check(not any(j["objection"] for j in judges),"A split with an objection stays on hold")
+    if choice["by"]=="delegated":
+        total={k:sum(j["ranking"].index(k) for j in judges) for k in "ABC"}
+        best=[k for k in total if total[k]==min(total.values())]
+        check(best==[choice["winner"]],"A delegated pick takes the single best combined order. Ask the user instead")
+    return choice["winner"]
+
+
+def decide(judges,choice=None):
     check([j["order"] for j in judges]==list(ORDERS),"Rotate the three reading positions")
     unique([j["session"] for j in judges],3,"Independent script judges")
     first=[j["ranking"][0] for j in judges]
-    check(any(first.count(k)>=2 for k in first),"No first-place majority. Keep the split decision.")
-    winner=max("ABC",key=first.count)
+    split=not any(first.count(k)>=2 for k in first)
+    check(split or choice is None,"A majority already decided. Remove split.json")
+    check(not split or choice is not None,"No first-place majority. Keep the split decision. "
+          "Record the choice in split.json with winner, by, authority and reason")
+    winner=split_choice(judges,choice) if split else max("ABC",key=first.count)
     check(sum(j["curiosity"][winner]=="PASS" for j in judges)>=2,
           "The winning script leaves the judges curious about the story, not the product. Rework the idea before more reviews")
     for j in judges:
         if j["objection"]:
             check(isolated_loser(j,winner),"Script objection. "+j["blocker"]["evidence"])
-    return dict(stage="script",method="ranked",winner=winner,judges=judges)
+    return dict(stage="script",method="ranked",winner=winner,judges=judges,**({"split":choice} if split else {}))
 
 
 def check_revision(original,target,correction):
@@ -100,8 +115,8 @@ def verify(p,folder,records):
     for role,order,scripts in panels(versions):
         records.take(role,digest(scripts),["jury"])
         judges.append(ballot(order,records.raw[role],inspect=True))
-    expected=decide(judges)
-    check(p["version"]==expected["winner"],"Use the actual first-place majority")
+    expected=decide(judges,read(folder/"split.json") if (folder/"split.json").is_file() else None)
+    check(p["version"]==expected["winner"],"Use the decided winner")
     notes=p["comparisons"][0]["kept_from_loser"]
     check(set(notes)==set("ABC")-{p["version"]} and all(text(v) for v in notes.values()),
           "Account for both losing scripts")
