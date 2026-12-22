@@ -46,6 +46,12 @@ def decide(source,method,ask,stills,fits=None):
                 opening=current,ending=beats(source)[-1]),["opening"],not local_mode) for lens,role in zip(MINDS,roles)]
     if any(d is None for d in drafts):
         return
+    fixed={i for i,x in enumerate(current) if i==len(source["beats"])-1 or x["end_s"]!=source["beats"][i]["end_s"]}
+    def restore(row):  # the ending and a partial beat are never up for rewriting, so the original stands
+        if not fixed or not isinstance(row.get("options"),list) or not all(isinstance(o,list) and len(o)==len(current) for o in row["options"]):
+            return row
+        return dict(row,options=[[current[i] if i in fixed else x for i,x in enumerate(o)] for o in row["options"]])
+    drafts=[restore(d) for d in drafts]
     options=[current]
     origin={}
     dropped=False
@@ -56,12 +62,10 @@ def decide(source,method,ask,stills,fits=None):
         check(isinstance(row["options"],list) and len(row["options"])==2,"Supply two alternatives or leave it")
         for opt in row["options"]:
             check(isinstance(opt,list) and len(opt)==len(current),"Preserve opening timing")
-            for i,(before,after) in enumerate(zip(current,opt)):
+            for before,after in zip(current,opt):
                 check(set(before)==set(after) and text(after["story"]) and
                       all(before[k]==after[k] for k in ("start_s","end_s")) and
                       all(isinstance(after[k],str) for k in after.keys()-{"start_s","end_s"}),"Invalid opening option")
-                if i==len(source["beats"])-1 or before["end_s"]!=source["beats"][i]["end_s"]:
-                    check(before==after,"Keep the ending and partial beat intact")
             if fits and not fits(opt):
                 dropped=True
             else:
