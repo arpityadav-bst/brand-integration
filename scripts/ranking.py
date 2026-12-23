@@ -29,7 +29,9 @@ def ballot(order,receipt,*,inspect=False):
           "Objection or missing margin. Preserve this ballot.")
     check(isinstance(ranking,list) and all(type(i) is int for i in ranking)
           and sorted(ranking)==[1,2,3],"Need a complete ranking without ties or abstentions")
-    reasons,risks=out["reasons"],out["risks"]
+    # A stray field with nothing in it says nothing. One with words in it still stops the ballot.
+    filled=lambda rows: {k:v for k,v in rows.items() if k in "123" or v} if isinstance(rows,dict) else rows
+    reasons,risks=filled(out["reasons"]),filled(out["risks"])
     require(reasons,"1 2 3","Explain each script")
     check(isinstance(risks,dict) and set(reasons)==set(risks)==set("123") and
           all(isinstance(tags,list) and all(isinstance(t,str) and t in PATTERNS for t in tags) for tags in risks.values()),

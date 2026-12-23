@@ -170,7 +170,13 @@ def explore(records, b, slot, binding, game=False):
                 exercise(results[lens],lens,facts,game)
                 name = lens+"-recheck"
                 review = records.take(name,digest([records.bind(key),change]),[key])
-                check("items" in review and not exclusions(review,lens), "Correction unresolved")
+                # Only the corrected idea has to pass. Whatever either reader held stays out.
+                fixed = lens+str(change["index"])
+                check("items" in review, "Correction unresolved")
+                again = exclusions(review,lens)
+                check(fixed not in again, "Correction unresolved")
+                before = {k:v for k,v in exclusions(critique,lens).items() if k != fixed}
+                records.excluded.update({**again,**before})
                 raw.append(name)
             else:
                 records.excluded.update(exclusions(critique,lens))
@@ -181,7 +187,12 @@ def explore(records, b, slot, binding, game=False):
 
 
 def eliminate(records, raw):
-    kill = records.take("kill", records.bind(*raw), raw, independent=False)
+    return cut(records.take("kill", records.bind(*raw), raw, independent=False), records.excluded)
+
+
+def cut(kill, excluded):
+    """The rules for one elimination. Also run before it is filed, so a slip can still be edited."""
+    require(kill, "control", "Elimination")
     pool = kill["pool"]
     check(isinstance(pool, dict) and len(pool) >= 5, "Need five anonymous pitch options including a control")
     unique([x["pitch"] for x in pool.values()], 5, "Pitches")
@@ -191,7 +202,7 @@ def eliminate(records, raw):
     for key, row in kill["decisions"].items():
         require(row, "reason", key)
         check(type(row["keep"]) is bool, f"{key} needs a decision")
-        check(key not in records.excluded or not row["keep"], f"Cannot retain held idea {key}")
+        check(key not in excluded or not row["keep"], f"Cannot retain held idea {key}")
     for key, row in pool.items():
         check(len(key) == 1 and key in "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "Use neutral single-letter pitch IDs")
         if key == kill["control"]:

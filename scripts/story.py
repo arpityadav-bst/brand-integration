@@ -9,7 +9,7 @@ from remake_checks import check_remake, check_weave
 from screen_checks import check_screens
 from turn_checks import check_turn, check_claims
 from version_checks import check_scout, check_comparisons, ORIGINS
-from what_checks import check_opening, check_working, check_voice, kind_known, kept_opening
+from what_checks import check_opening, check_working, check_voice, kind_known, kept_opening, UNSURE, words
 
 SALES = re.compile(r"\b(link in bio|promo code|discount|on sale|buy now|book now|download now|"
                    r"install now|try it now|follow us|search for us|visit us)\b|https?://|www\.", re.I)
@@ -287,6 +287,17 @@ def conflict(q,answer):
     return False
 
 
+PLATFORM = re.compile(r"\b(?:phones?|mobile|computers?|pc|consoles?|tablets?|platforms?|devices?|browsers?|real gameplay)\b", re.I)
+
+
+def kind_named(answer, b):
+    """73b. Doubt about the platform alone is no doubt about the kind: "A game, I cannot tell if for phone or computer" passes."""
+    names = lambda x: any(re.search(rf"\b{re.escape(k)}s?\b", x, re.I) for k in words(b.get("kind_words")))
+    parts = re.split(r"(?<=[.!?])\s+", str(answer).replace("\u2019", "'"))
+    rest = " ".join(x for x in parts if not (UNSURE.search(x) and PLATFORM.search(x) and not names(x)))
+    return kind_known({"73b": rest}, b) and not uncertain(rest)
+
+
 def ad_joke(p):
     """The film talks about ads in general in its first three seconds. A label such as "#ad" or "paid ad" is no joke."""
     return any(b["start_s"] < 3 and re.search(r"(?<!#)\bads\b", b.get("caption") or "", re.I) for b in p["beats"])
@@ -304,7 +315,7 @@ def viewer(doc, b, notes, plan):
         check(re.match(r"^\s*yes\b", ans[k], re.I), f"Viewer says {meaning}: {ans[k][:200]}")
     check(name_re(b["brand"]).search(ans["72"]) and not uncertain(ans["72"]), "Unaided name recall failed")
     if b["campaign_goal"] == "awareness":
-        check(kind_known(ans, b) and not uncertain(ans["73b"]), "Wrong or uncertain category for awareness")
+        check(kind_named(ans["73b"], b), "Wrong or uncertain category for awareness")
     notes.append("Interest is diagnostic. " + ans["74"][:200])
 
 
