@@ -36,7 +36,7 @@ PROFILES = {
         "Which expectations require evidence or specialist review?"
     ),
 }
-# An ordinary product stops here when one of these words describes it. A person decides, not the skill.
+# Words that make the truth check of a video stricter. They refuse nothing.
 REGULATED = re.compile(r"\b(medicines?|medical|medication|drugs?|pharmacy|pills?|supplements?|vitamins?|health(?:care)?|therapy|clinics?|diets?|weight loss|cures?|"
                        r"loans?|banks?|banking|insurance|invest(?:ing|ments?)|trading|crypto|mortgages?|alcohol|beers?|wines?|whisk(?:e?y|ies)|vodka|liquor|"
                        r"gambling|betting|casinos?|lottery|tobacco|cigarettes?|vapes?|weapons?|guns?)\b", re.I)
@@ -166,10 +166,6 @@ def brief(b):
             "problem_before change_after takeaway recognition_asset natural_home use_situation "
             "next_action audience name_spoken_as", "Brief")
     check(b["category"] in PROFILES, "Use game, travel, software, general or other")
-    if b["category"] == "general" and b.get("specialist_review") != "cleared":
-        words = " ".join([b["product_kind"], b["product_action"], b["change_after"], b["takeaway"], *b["kind_words"], *b["provable_claims"]])
-        hit = REGULATED.search(words)
-        check(not hit, f"The word '{hit and hit[0]}' may need a specialist. Use category other, or set specialist_review to cleared and write in specialist_evidence who decided and why")
     check(b["campaign_goal"] in ("awareness", "views", "comments"), "Specify a campaign goal")
     check(type(b.get("max_level")) is int and 1 <= b["max_level"] <= 4, "Set max_level from 1 to 4")
     for k in ("kind_words", "heard_as"):

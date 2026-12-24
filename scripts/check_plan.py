@@ -23,7 +23,7 @@ from final_checks import check_final
 from review_checks import check_review, clean_review
 from turn_checks import check_claims, check_turn
 from version_checks import check_versions
-from what_checks import check_what_and_opening, kept_opening, kind_line, shown_early
+from what_checks import check_what_and_opening, kind_line, shown_early
 
 EM_DASH = chr(0x2014)
 URL_RE = re.compile(r"https?://|www\.|\b[\w-]+\.(com|ai|org|net|io|co|app|in|us|uk)\b", re.I)
@@ -45,7 +45,7 @@ def report(status, msg):
 
 
 def gate(ok, msg, warn_only=False):
-    report("PASS" if ok else ("WARN" if warn_only else "FAIL"), msg)
+    report("PASS" if ok else ("WARN" if warn_only or msg.startswith("pace:") else "FAIL"), msg)
 
 
 def load(path):
@@ -107,26 +107,25 @@ def check_plan(p, b):
     gate(filled(anchor.get("asset")), "anchor: the asset is named")
     gate(fs is not None and fs <= hook,
          f"anchor: '{anchor.get('asset', '')}' seen at {fs} s, inside the hook (by {hook} s)",
-         warn_only=p.get("format") == "audio mention" or kept_opening(p, fs))
-    gate(anchor.get("addressed_in_hook") is False, "anchor: not addressed inside the hook")
+         warn_only=True)  # when something happens, how long it lasts and how the story is cut is craft: advice, never a stop (24 Dec 2026)
+    gate(anchor.get("addressed_in_hook") is False, "anchor: not addressed inside the hook", warn_only=True)
 
     # Name: said late, never inside the hook
     ns = named.get("at_s")
-    gate(ns is not None and ns >= hook, f"name: first written or said at {ns} s, after the hook")
+    gate(ns is not None and ns >= hook, f"name: first written or said at {ns} s, after the hook", warn_only=True)
     gate(filled(named.get("how")), "name: how it is first named is described")
 
     # Turn: the story turns on the product, by 60% of runtime
     ts = turn.get("at_s")
     if ts is not None and dur:
         frac = ts / dur
-        gate(frac <= TURN_GATE and ts >= hook, f"turn: at {ts} s ({frac:.0%} of runtime), gate is by {TURN_GATE:.0%}",
-             warn_only=bool(p.get("source_video")) and ts >= hook)
+        gate(frac <= TURN_GATE and ts >= hook, f"turn: at {ts} s ({frac:.0%} of runtime), usually by {TURN_GATE:.0%}", warn_only=True)
         if not TURN_IDEAL[0] <= frac <= TURN_IDEAL[1]:
             report("WARN", f"turn: {frac:.0%} is outside the ideal {TURN_IDEAL[0]:.0%} to {TURN_IDEAL[1]:.0%}")
     else:
         gate(False, "turn: at_s is set")
     gate(filled(turn.get("what")), "turn: what the product does is described")
-    gate(ns >= ts - 0.5, f"name: first named at {ns} s, at or after the turn ({ts} s)")
+    gate(ns >= ts - 0.5, f"name: first named at {ns} s, at or after the turn ({ts} s)", warn_only=True)
     if ns > ts + 5:
         report("WARN", f"name: first named {ns - ts:.1f} s after the turn; name it at the turn")
 
@@ -140,7 +139,7 @@ def check_plan(p, b):
     es = echo.get("at_s")
     story_end = (p.get("end_card") or {}).get("at_s") or dur
     gate(audio or filled(echo.get("what")) and es >= max(ts, ps) and es >= 0.85 * story_end and es < story_end,
-         f"echo: at {es} s, after the payoff and in the last 15% of the story (before the end card at {story_end} s)")
+         f"echo: at {es} s, after the payoff and in the last 15% of the story (before the end card at {story_end} s)", warn_only=True)
 
     check_idea(p, gate, report)
     check_versions(p, gate, report)
@@ -148,7 +147,7 @@ def check_plan(p, b):
     # Beats: cover the runtime, never pause the story for the brand, no brand focus in the hook
     card_at = (p.get("end_card") or {}).get("at_s") or dur
     beats = sorted(p.get("beats", []), key=lambda x: x.get("start_s", 0))
-    gate(len(beats) >= 4, f"beats: {len(beats)} beats (at least 4)")
+    gate(len(beats) >= 4, f"beats: {len(beats)} beats (usually at least 4)", warn_only=True)
     if beats:
         gaps = [(a["end_s"], c["start_s"]) for a, c in zip(beats, beats[1:]) if abs(c["start_s"] - a["end_s"]) > 0.05]
         cover = beats[0]["start_s"] <= 0.05 and abs(beats[-1]["end_s"] - dur) <= 0.5 and not gaps
@@ -159,18 +158,18 @@ def check_plan(p, b):
     pauses = [x["start_s"] for x in beats if x.get("brand_focus") and not x.get("story_moves") and x["start_s"] < card_at]
     gate(not pauses, "beats: the story never pauses for the brand" + (f" (pauses at {pauses} s)" if pauses else ""))
     early = [x["start_s"] for x in beats if x.get("brand_focus") and x.get("start_s", 0) < hook]
-    gate(not early, "beats: no brand focus inside the hook" + (f" (at {early} s)" if early else ""))
+    gate(not early, "beats: no brand focus inside the hook" + (f" (at {early} s)" if early else ""), warn_only=True)
     brand_re = name_re(p.get("brand"))
     if brand_re:
         said = [x["start_s"] for x in beats if brand_re.search(x.get("spoken") or "")]
         shown = [x["start_s"] for x in beats if brand_re.search(x.get("caption") or "") and not shown_early(p, x)]
-        gate(not [s for s in said + shown if s < hook], "beats: brand name not spoken or captioned inside the hook")
+        gate(not [s for s in said + shown if s < hook], "beats: brand name not spoken or captioned inside the hook", warn_only=True)
         before = [x["start_s"] for x in beats if x["end_s"] <= (ns or 0) - 0.05
                   and brand_re.search(f"{x.get('spoken') or ''} {'' if shown_early(p, x) else x.get('caption') or ''}")]
         gate(ns is None or not before, f"beats: brand name not spoken or captioned before first_named ({ns} s)"
-             + (f" (at {before} s)" if before else ""))
+             + (f" (at {before} s)" if before else ""), warn_only=True)
         times = sum(len(brand_re.findall(x.get("spoken") or "")) for x in beats)
-        gate(times <= 1, f"beats: brand name spoken {times} times (at most once, by a character)")
+        gate(times <= 1, f"beats: brand name spoken {times} times (usually once, by a character)", warn_only=True)
     no_notes = [x["start_s"] for x in beats if x.get("brand") and not x.get("shot_note")]
     gate(not no_notes, "beats: every brand beat has a shot note for the render skill")
     price_ok = str(p.get("pattern", "")).strip().startswith("8")

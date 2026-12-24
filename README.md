@@ -18,7 +18,7 @@ If you already have an older copy there, rename that folder first. Then start a 
 
 > Use brand-integration to suggest three ways a travel creator could introduce a resort using only a packing list. We have no property photos or verified amenities. Stop at the concepts.
 
-A short brief is enough for provisional ideas. For a factual plan, bring approved evidence. Games, travel, software and ordinary products (general) have their own checks. Health, money, alcohol and gambling stay in discovery until a person clears them.
+A short brief is enough for provisional ideas. For a factual plan, bring approved evidence. Games, travel, software and ordinary products (general) have their own checks. Health, money and alcohol brands use general too, and the truth check is then stricter about promises.
 
 From this folder you can inspect the template or question set without starting any reviews.
 

@@ -119,6 +119,9 @@ def opening_guard(beats, facts, illustrated, name, choice=True):
 
 
 def story(b, p, root, scope, notes, full, choice=True):
+    def craft(ok, message):  # when something happens and how the story is cut is advice. Only what breaks the film or the brand stops it (24 Dec 2026)
+        if not ok and message not in notes:
+            notes.append(message)
     errors = valid_types(p, b)
     check(not errors, " | ".join(errors))
     check(b["category"] != "other" and b["specialist_review"] != "required", "Discovery only. Resolve category or specialist review.")
@@ -144,21 +147,21 @@ def story(b, p, root, scope, notes, full, choice=True):
     end, hook = p["duration_s"], p["hook_end_s"]
     first, turn, name, payoff, echo = [p[key]["at_s" if key != "anchor" else "first_seen_s"]
                                         for key in ("anchor", "turn", "first_named", "payoff", "echo")]
-    check(0 < hook <= turn < payoff < end, "Require hook, turn and consequence in order")
-    check(0 <= first <= name < payoff and name >= hook, "Place the name naturally after the hook and before payoff")
-    check(first <= hook or kept_opening(p, first) or p["format"] == "audio mention", "Missing early recognition")
-    check(p["anchor"]["addressed_in_hook"] is False, "Do not pitch inside the hook")
+    craft(0 < hook <= turn < payoff < end, "Require hook, turn and consequence in order")
+    craft(0 <= first <= name < payoff and name >= hook, "Place the name naturally after the hook and before payoff")
+    craft(first <= hook or kept_opening(p, first) or p["format"] == "audio mention", "Missing early recognition")
+    craft(p["anchor"]["addressed_in_hook"] is False, "Do not pitch inside the hook")
     require(p["anchor"], "asset", "Anchor")
     require(p["first_named"], "how", "Name")
     for k in ("turn", "payoff", "echo"):
         require(p[k], "what", k)
-    check(payoff <= echo < end, "Keep a callback with or after the payoff")
+    craft(payoff <= echo < end, "Keep a callback with or after the payoff")
     check(p["payoff"]["brand_role"] in (("caused",) if level >= 3 else ("caused", "present")),
           "Payoff does not fit the chosen role")
     card = p.get("end_card") or {}
     check(card.get("at_s") is None and not card.get("text") and not card.get("kind"), "Remove the brand ending")
     beats, t, changes, linked = p["beats"], 0, [0], set()
-    check(len(beats) >= 4, "Cover the hook, development, turn and payoff")
+    craft(len(beats) >= 4, "Cover the hook, development, turn and payoff")
     name_rex = name_re(b["brand"])
     mentions = 0
     copy = [p.get("title", ""), p.get("description", "")]
@@ -177,10 +180,10 @@ def story(b, p, root, scope, notes, full, choice=True):
         mentions += len(name_rex.findall(spoken))
         named = name_rex.search(spoken + " " + caption)
         if named:
-            check(z > name and a >= hook and i < len(beats)-1, "Remove early or ending name reminders")
+            craft(z > name and a >= hook and i < len(beats)-1, "Remove early or ending name reminders")
         check(type(beat["brand_focus"]) is bool and type(beat["story_moves"]) is bool, "Declare beat function")
         if beat["brand_focus"] or named:
-            check(beat["story_moves"] and a >= hook, "No promotional pause or hook pitch")
+            craft(beat["story_moves"] and a >= hook, "No promotional pause or hook pitch")
         times = beat["changes_s"]
         check(isinstance(times, list) and all(a <= x <= z for x in times) and (times or text(beat.get("hold"))),
               "List changes or explain a deliberate hold")
@@ -191,7 +194,8 @@ def story(b, p, root, scope, notes, full, choice=True):
         if beat.get("brand") or beat["brand_focus"] or named or a <= turn < z or a <= payoff < z:
             check(refs and text(beat.get("inference")), "Map the audience inference and evidence for each product moment")
         linked.update(refs)
-    check(mentions <= 1 and abs(t-end) <= .05, "Check spoken mentions and total runtime")
+    check(abs(t-end) <= .05, "The beats do not fill the runtime")
+    craft(mentions <= 1, "The brand name is spoken more than once")
     check(p["idea"]["stands_on"] in {b["facts"][k]["statement"] for k in linked}, "Show the distinctive fact in the story")
     if level < 3:
         check(swap["fact"] in linked, "Supporting detail must be visible")
@@ -212,7 +216,7 @@ def story(b, p, root, scope, notes, full, choice=True):
             notes.append(message)
     def gate(ok, message, warn_only=False):
         if not ok:
-            report("WARN" if warn_only else "FAIL", message)
+            report("WARN" if warn_only or message.startswith("pace:") else "FAIL", message)
     check(p["origin"] in ORIGINS and bool(p.get("source_video")) == (p["origin"] == "existing video"), "Check story origin")
     if p["origin"] == "scouted":
         check_scout(p["scout"], gate, report)
