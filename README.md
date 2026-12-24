@@ -1,4 +1,6 @@
-# Brand Integration
+<img src="https://raw.githubusercontent.com/arpityadav-bst/arpityadav-bst/main/art/banner-brand-integration.webp" width="100%" alt="Brand Integration. Seen early, said late: put a product inside the story, not on top of it" />
+
+**[Used by Blue AI Shorts Maker](https://github.com/arpityadav-bst/blueai-shorts-maker)** &nbsp; **[More of my work](https://appyships.pages.dev)**
 
 Make a brand part of a short video's story. Start with an idea, script, trend reference or existing edit. The skill helps develop a premise, compare versions and check what viewers understand about the product.
 
