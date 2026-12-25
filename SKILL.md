@@ -1,9 +1,11 @@
 ---
 name: brand-integration
-description: "Develop or audit natural brand integration in short videos, existing edits, scripts and trend adaptations. Use for evidence-backed ideas, Smart/Clever/Crazy, story structure, non-salesy recognition, viewer interpretation or marketing review. Use standalone or with Shorts Maker. Never starts scouting, rendering, publishing or a paid review."
+description: "Develop or audit natural brand integration in short videos, existing edits, scripts and trend adaptations. Use for evidence-backed ideas, Smart/Clever/Crazy, story structure, non-salesy recognition, viewer interpretation or marketing review. Use standalone or with Shorts Maker. For \"make N videos for BRAND\" use blueai-shorts-maker. Never starts scouting, rendering, publishing or a paid review."
 ---
 
 # Brand Integration
+
+**What Blue AI Shorts Maker uses of this skill.** For "make N videos for BRAND" only the brief check (`scripts/brand.py brief`): that skill has its own pages for ideas, scripts and readers. The rest here serves an audit, a single script, or a film somebody steers step by step.
 
 Use the bundled Python checks for local decisions and handoffs. Synthetic records cannot establish audience response, playback quality or release approval.
 
